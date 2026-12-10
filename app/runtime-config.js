@@ -1,0 +1,1 @@
+window.SYNERGY_RUNTIME = window.SYNERGY_RUNTIME || {"refreshEndpoint": "https://synergy-market.netlify.app/", "canonicalUrl": "https://synergy-market.netlify.app/", "refreshStatusUrl": "app/refresh-status.json"};

@@ -1,0 +1,15 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+  Cache-Control: public, max-age=300
+
+/app/*
+  Cache-Control: no-cache
+
+/
+  Cache-Control: no-store
+
+/*.html
+  Cache-Control: no-store

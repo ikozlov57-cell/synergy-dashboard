@@ -1,0 +1,16 @@
+{
+  "state": "error",
+  "requested_at": "2026-12-09T19:53:07.041Z",
+  "started_at": "2026-12-09T19:53:13.514554+00:00",
+  "finished_at": "2026-12-09T19:59:44.894003+00:00",
+  "updated_at": "2026-12-09T19:59:57.734449+00:00",
+  "message": "Данные обновлены, но публикация не удалась: Netlify HTTP 403: {\"error\":\"Account credit usage exceeded - new deploys are blocked until credits are added\"}",
+  "new_hypotheses": [
+    "H-133",
+    "H-134"
+  ],
+  "hypothesis_count": 2,
+  "deploy_url": "https://synergy-market.netlify.app/",
+  "checked": "2026-12-09T19:53:16+00:00",
+  "partial": true
+}

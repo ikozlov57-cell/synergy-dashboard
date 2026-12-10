@@ -1,0 +1,1761 @@
+[
+  {
+    "name": "Smart Ranking · топ-30",
+    "url": "https://edtechs.ru/api/edtech/",
+    "kind": "rank",
+    "group": "Рейтинг"
+  },
+  {
+    "name": "Smart Ranking · индекс",
+    "url": "https://edtechs.ru/indeks/",
+    "kind": "index",
+    "group": "Рейтинг"
+  },
+  {
+    "name": "Smart Ranking · публикации",
+    "url": "https://edtechs.ru/",
+    "kind": "ednews",
+    "group": "Рейтинг"
+  },
+  {
+    "name": "HolonIQ · образование",
+    "url": "https://www.holoniq.com/education",
+    "kind": "holon",
+    "group": "Исследования"
+  },
+  {
+    "name": "HolonIQ · смежные рынки",
+    "url": "https://www.holoniq.com/",
+    "kind": "holon",
+    "group": "Исследования"
+  },
+  {
+    "name": "Business Incognita",
+    "url": "https://t.me/s/businessincognita",
+    "kind": "tg",
+    "group": "Телеграм",
+    "reports": true,
+    "access": "Telegram client API or bot admin"
+  },
+  {
+    "name": "Экспертосфера",
+    "url": "https://t.me/s/expertosphere",
+    "kind": "tg",
+    "group": "Телеграм",
+    "reports": true,
+    "access": "Telegram client API or bot admin"
+  },
+  {
+    "name": "Forbes Education Russia",
+    "url": "https://t.me/s/forbes_education",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "Образование, которое мы заслужили",
+    "url": "https://t.me/s/ru_education",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "Эдтехно - образование",
+    "url": "https://t.me/s/edtexno",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "School of Education",
+    "url": "https://t.me/s/schoolofeducation",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "VK Education",
+    "url": "https://t.me/s/vkeducation_about",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "Тренды образования",
+    "url": "https://t.me/s/edtrends",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "Education Scaling Club",
+    "url": "https://t.me/s/scalingclub",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "ИТ в образовании",
+    "url": "https://t.me/s/new_edu",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "Михаил Мягков – образование и технологии",
+    "url": "https://t.me/s/max_ed",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "Технологии образования",
+    "url": "https://t.me/s/educational_techno",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "Digital Tools for Creative Education",
+    "url": "https://t.me/s/toolsforedutainment",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "Frontier",
+    "url": "https://t.me/s/frontier_trends",
+    "kind": "tg",
+    "group": "Телеграм",
+    "reports": true,
+    "access": "Telegram client API or bot admin"
+  },
+  {
+    "name": "EdTech по полочкам",
+    "url": "https://t.me/s/skillboxmedia_edtech",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "Образование 4.0",
+    "url": "https://t.me/s/skillbox_media_education",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "Цифровое образование",
+    "url": "https://t.me/s/DigEd",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "Новости образования РФ",
+    "url": "https://t.me/s/EdInform",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "Замышляев - Future learning",
+    "url": "https://t.me/s/futurelearning",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "EdTechHack",
+    "url": "https://t.me/s/EdTechHack",
+    "kind": "tg",
+    "group": "Телеграм"
+  },
+  {
+    "name": "HolonIQ · искусственный интеллект",
+    "url": "https://www.holoniq.com/notes/ai-in-education-this-quarter---q32026",
+    "kind": "page",
+    "group": "Публикации"
+  },
+  {
+    "name": "HolonIQ · инвестиции",
+    "url": "https://www.holoniq.com/notes/education-funding-q3-2026-venture-pulls-back-buyers-lean-in",
+    "kind": "page",
+    "group": "Публикации"
+  },
+  {
+    "name": "HolonIQ · Северная Европа",
+    "url": "https://www.holoniq.com/notes/2026-nordic-baltic-edtech-50",
+    "kind": "page",
+    "group": "Публикации"
+  },
+  {
+    "name": "Авито и Smart Ranking · репетиторы",
+    "url": "https://edtechs.ru/analitika-i-intervyu/rynok-repetitorskih-uslug-v-2026-godu-trend-report-avito-uslug-i-smart-ranking/",
+    "kind": "page",
+    "group": "Публикации"
+  },
+  {
+    "name": "Smart Ranking · квартальный отчёт",
+    "url": "https://edtechs.ru/analitika-i-intervyu/domashnee-obuchenie-vpervye-stalo-samym-bystrorastushchim-segmentom-na-edtech-rynke/",
+    "kind": "page",
+    "group": "Публикации"
+  },
+  {
+    "name": "Коммерсантъ · приём",
+    "url": "https://www.kommersant.ru/doc/9092347",
+    "kind": "page",
+    "group": "Публикации"
+  },
+  {
+    "name": "Дубай · разрешения",
+    "url": "https://web.khda.gov.ae/en/Services/Higher-Education-Parent-Services/Higher-Education-Parent-Services-1",
+    "kind": "page",
+    "group": "Регуляторы"
+  },
+  {
+    "name": "Казахстан · лицензии",
+    "url": "https://www.gov.kz/services/3278?lang=ru",
+    "kind": "page",
+    "group": "Регуляторы"
+  },
+  {
+    "name": "Турция · закон о вузах",
+    "url": "https://www.yokak.gov.tr/documents/mevzuatlar/1.5.2547.pdf",
+    "kind": "pdf",
+    "group": "Регуляторы"
+  },
+  {
+    "name": "Skillbox · программы",
+    "url": "https://skillbox.ru/courses/neural-networks/",
+    "kind": "page",
+    "group": "Публикации"
+  },
+  {
+    "name": "Нетология · программы",
+    "url": "https://netology.ru/programs/neyrosety-for-all",
+    "kind": "page",
+    "group": "Публикации"
+  },
+  {
+    "name": "Яндекс Практикум · программы",
+    "url": "https://practicum.yandex.ru/blog/kak-obuchayetsya-neyroset/",
+    "kind": "page",
+    "group": "Публикации"
+  },
+  {
+    "name": "Каталог каналов",
+    "url": "https://vc.ru/education/366009-90-telegram-kanalov-pro-edtech-i-obrazovanie",
+    "kind": "catalog",
+    "group": "Справочные источники"
+  },
+  {
+    "name": "Госуслуги · поступление",
+    "url": "https://www.gosuslugi.ru/vuzonline",
+    "kind": "page",
+    "group": "Справочные источники"
+  },
+  {
+    "name": "Коммерсантъ · рынок",
+    "url": "https://www.kommersant.ru/doc/8710485",
+    "kind": "page",
+    "group": "Справочные источники"
+  },
+  {
+    "name": "Smart Ranking · экзамены",
+    "url": "https://smartranking.ru/ru/analytics/edtechs/vyruchka-onlajn-shkol-dlya-podgotovki-k-ekzamenam-vyrosla-na-50/",
+    "kind": "page",
+    "group": "Справочные источники"
+  },
+  {
+    "name": "AdIndex · онлайн-образование",
+    "url": "https://adindex.ru/news/tendencies/2026/05/6/344824.phtml",
+    "kind": "page",
+    "group": "Справочные источники"
+  },
+  {
+    "name": "Similarweb · посещаемость",
+    "url": "https://www.similarweb.com/",
+    "kind": "catalog",
+    "group": "Справочные источники"
+  },
+  {
+    "name": "СПАРК · отчётность",
+    "url": "https://spark-interfax.ru/",
+    "kind": "catalog",
+    "group": "Справочные источники"
+  },
+  {
+    "name": "Объясняем.рф · правила приёма олимпиадников",
+    "url": "https://xn--90aivcdt6dxbc.xn--p1ai/articles/news/vstupili-v-silu-novye-pravila-postupleniya-v-vuzy-dlya-pobediteley-olimpiad/",
+    "kind": "page",
+    "group": "Регуляторы"
+  },
+  {
+    "name": "Всемирный банк · охват высшим образованием",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SE.TER.ENRR?format=json&mrnev=1&per_page=400",
+    "kind": "wb-enrol",
+    "group": "Международные данные"
+  },
+  {
+    "name": "ЮНЕСКО · признание квалификаций",
+    "url": "https://www.unesco.org/en/higher-education/global-convention/states-parties",
+    "kind": "unesco-parties",
+    "group": "Международные данные"
+  },
+  {
+    "name": "Открытие иностранного кампуса",
+    "url": "https://www.ugc.gov.in/e-book/UGC_Regulation/files/basic-html/page586.html",
+    "kind": "page",
+    "group": "Регуляторы"
+  },
+  {
+    "name": "Аккредитация совместной программы",
+    "url": "https://www2.mqa.gov.my/Mqr/English/ecarianakr.cfm",
+    "kind": "page",
+    "group": "Регуляторы"
+  },
+  {
+    "name": "Перечень одобренных программ",
+    "url": "https://www.cue.or.ke/index.php?Itemid=253&catid=13&id=22%3Aapproved-academic-programmes&option=com_content&view=article",
+    "kind": "page",
+    "group": "Регуляторы"
+  },
+  {
+    "name": "Проверка партнёра и программы",
+    "url": "https://www.gov.br/mec/pt-br/politica-regulacao-supervisao-educacao-superior/cadastro-nacional-de-cursos-e-ies",
+    "kind": "page",
+    "group": "Регуляторы"
+  },
+  {
+    "name": "Регистрация в высшем образовании",
+    "url": "https://online.hea.org.zm/uploads/1793221138844-131701801.pdf",
+    "kind": "pdf",
+    "group": "Регуляторы"
+  },
+  {
+    "name": "Синергия · ОАЭ · Бакалавриат",
+    "url": "https://web.khda.gov.ae/en/Education-Directory/Higher-Education/Higher-Education-Details?CenterID=502970",
+    "kind": "page",
+    "group": "Международные конкуренты"
+  },
+  {
+    "name": "Middlesex University · ОАЭ · Бакалавриат",
+    "url": "https://www.mdx.ac.ae/courses/course-list/course-detail/ba-honours-international-business",
+    "kind": "page",
+    "group": "Международные конкуренты"
+  },
+  {
+    "name": "Middlesex University · ОАЭ · MBA",
+    "url": "https://www.mdx.ac.ae/news/april-and-september-2026-intakes-now-open",
+    "kind": "page",
+    "group": "Международные конкуренты"
+  },
+  {
+    "name": "Amity University · ОАЭ · Бакалавриат",
+    "url": "https://web.khda.gov.ae/en/education-directory/Higher-Education/Higher-Education-Details?CenterID=737",
+    "kind": "page",
+    "group": "Международные конкуренты"
+  },
+  {
+    "name": "Monash University · Малайзия · Бакалавриат",
+    "url": "https://www.monash.edu.my/study/undergraduate/business/bachelor-business-commerce",
+    "kind": "page",
+    "group": "Международные конкуренты"
+  },
+  {
+    "name": "Monash University · Малайзия · Магистратура",
+    "url": "https://www.monash.edu.my/study/postgraduate-and-research/business/master-international-business",
+    "kind": "page",
+    "group": "Международные конкуренты"
+  },
+  {
+    "name": "Heriot-Watt University · Малайзия · Бакалавриат",
+    "url": "https://www.hw.ac.uk/malaysia/study/undergraduate/bachelor-business-administration-hons",
+    "kind": "page",
+    "group": "Международные конкуренты"
+  },
+  {
+    "name": "Heriot-Watt University · Малайзия · MBA",
+    "url": "https://www.hw.ac.uk/malaysia/study/postgraduate/master-business-administration-mba",
+    "kind": "page",
+    "group": "Международные конкуренты"
+  },
+  {
+    "name": "University of Nottingham · Китай · Бакалавриат",
+    "url": "https://www.nottingham.edu.cn/en/business/programmes/undergraduate-courses/undergraduate-courses.aspx",
+    "kind": "page",
+    "group": "Международные конкуренты"
+  },
+  {
+    "name": "University of Nottingham · Китай · Магистратура",
+    "url": "https://www.nottingham.edu.cn/en/Study-with-us/Postgraduate-taught/Courses/Prospectus.aspx?id=20aff045-bf56-40b2-a45b-311bac5034c9&language=en-GB",
+    "kind": "page",
+    "group": "Международные конкуренты"
+  },
+  {
+    "name": "Amity University · Узбекистан · Бакалавриат",
+    "url": "https://amity.uz/en/pages/programme/107",
+    "kind": "page",
+    "group": "Международные конкуренты"
+  },
+  {
+    "name": "Синергия · руководство",
+    "url": "https://edtechs.ru/company/19/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "19"
+  },
+  {
+    "name": "Синергия · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%A3%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82+%D0%A1%D0%B8%D0%BD%D0%B5%D1%80%D0%B3%D0%B8%D1%8F%22+OR+%22%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%86%D0%B8%D1%8F+%D0%A1%D0%B8%D0%BD%D0%B5%D1%80%D0%B3%D0%B8%D1%8F%22+OR+%22%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82%D0%B0+%D0%A1%D0%B8%D0%BD%D0%B5%D1%80%D0%B3%D0%B8%D1%8F%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "19",
+    "aliases": [
+      "Университет Синергия",
+      "Корпорация Синергия",
+      "университета Синергия"
+    ]
+  },
+  {
+    "name": "Skyeng · руководство",
+    "url": "https://edtechs.ru/company/154/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "154"
+  },
+  {
+    "name": "Skyeng · публикации",
+    "url": "https://news.google.com/rss/search?q=%22Skyeng%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "154",
+    "aliases": [
+      "Skyeng",
+      "Скайенг"
+    ]
+  },
+  {
+    "name": "Яндекс Практикум · руководство",
+    "url": "https://edtechs.ru/company/9/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "9"
+  },
+  {
+    "name": "Яндекс Практикум · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81+%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "9",
+    "aliases": [
+      "Яндекс Практикум",
+      "Яндекс Практикума",
+      "Яндекс.Практикум"
+    ]
+  },
+  {
+    "name": "Фоксфорд · руководство",
+    "url": "https://edtechs.ru/company/84/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "84"
+  },
+  {
+    "name": "Фоксфорд · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%A4%D0%BE%D0%BA%D1%81%D1%84%D0%BE%D1%80%D0%B4%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "84",
+    "aliases": [
+      "Фоксфорд",
+      "Алгоритмика"
+    ]
+  },
+  {
+    "name": "Учи.ру и Тетрика · руководство",
+    "url": "https://edtechs.ru/company/232/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "232"
+  },
+  {
+    "name": "Учи.ру и Тетрика · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%A3%D1%87%D0%B8.%D1%80%D1%83%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "232",
+    "aliases": [
+      "Учи.ру",
+      "Тетрика"
+    ]
+  },
+  {
+    "name": "Умскул · руководство",
+    "url": "https://edtechs.ru/company/109/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "109"
+  },
+  {
+    "name": "Умскул · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%A3%D0%BC%D1%81%D0%BA%D1%83%D0%BB%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "109",
+    "aliases": [
+      "Умскул"
+    ]
+  },
+  {
+    "name": "Skillbox · руководство",
+    "url": "https://edtechs.ru/company/124/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "124"
+  },
+  {
+    "name": "Skillbox · публикации",
+    "url": "https://news.google.com/rss/search?q=%22Skillbox%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "124",
+    "aliases": [
+      "Skillbox",
+      "Скилбокс"
+    ]
+  },
+  {
+    "name": "GetCourse · руководство",
+    "url": "https://edtechs.ru/company/5/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "5"
+  },
+  {
+    "name": "GetCourse · публикации",
+    "url": "https://news.google.com/rss/search?q=%22GetCourse%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "5",
+    "aliases": [
+      "GetCourse",
+      "Геткурс"
+    ]
+  },
+  {
+    "name": "Академия ТОП · руководство",
+    "url": "https://edtechs.ru/company/136/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "136"
+  },
+  {
+    "name": "Академия ТОП · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%90%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%8F+%D0%A2%D0%9E%D0%9F%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "136",
+    "aliases": [
+      "Академия ТОП",
+      "академии ТОП",
+      "колледж ТОП"
+    ]
+  },
+  {
+    "name": "100балльный репетитор · руководство",
+    "url": "https://edtechs.ru/company/213/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "213"
+  },
+  {
+    "name": "100балльный репетитор · публикации",
+    "url": "https://news.google.com/rss/search?q=%22100%D0%B1%D0%B0%D0%BB%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9+%D1%80%D0%B5%D0%BF%D0%B5%D1%82%D0%B8%D1%82%D0%BE%D1%80%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "213",
+    "aliases": [
+      "100балльный репетитор",
+      "100балльного репетитора"
+    ]
+  },
+  {
+    "name": "Актион Университет · руководство",
+    "url": "https://edtechs.ru/company/11/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "11"
+  },
+  {
+    "name": "Актион Университет · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%90%D0%BA%D1%82%D0%B8%D0%BE%D0%BD+%D0%A3%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "11",
+    "aliases": [
+      "Актион Университет",
+      "Актион-Университет"
+    ]
+  },
+  {
+    "name": "iSpring · руководство",
+    "url": "https://edtechs.ru/company/7/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "7"
+  },
+  {
+    "name": "iSpring · публикации",
+    "url": "https://news.google.com/rss/search?q=%22iSpring%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "7",
+    "aliases": [
+      "iSpring",
+      "Айспринг"
+    ]
+  },
+  {
+    "name": "Школково · руководство",
+    "url": "https://edtechs.ru/company/228/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "228"
+  },
+  {
+    "name": "Школково · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%A8%D0%BA%D0%BE%D0%BB%D0%BA%D0%BE%D0%B2%D0%BE%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "228",
+    "aliases": [
+      "Школково"
+    ]
+  },
+  {
+    "name": "MAXIMUM Education · руководство",
+    "url": "https://edtechs.ru/company/10/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "10"
+  },
+  {
+    "name": "MAXIMUM Education · публикации",
+    "url": "https://news.google.com/rss/search?q=%22MAXIMUM+Education%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "10",
+    "aliases": [
+      "MAXIMUM Education",
+      "MAXIMUM Education"
+    ]
+  },
+  {
+    "name": "TutorPlace · руководство",
+    "url": "https://edtechs.ru/company/209/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "209"
+  },
+  {
+    "name": "TutorPlace · публикации",
+    "url": "https://news.google.com/rss/search?q=%22TutorPlace%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "209",
+    "aliases": [
+      "TutorPlace",
+      "Туторплейс"
+    ]
+  },
+  {
+    "name": "Московский институт психоанализа · руководство",
+    "url": "https://edtechs.ru/company/260/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "260"
+  },
+  {
+    "name": "Московский институт психоанализа · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%B8%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82+%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "260",
+    "aliases": [
+      "институт психоанализа",
+      "института психоанализа"
+    ]
+  },
+  {
+    "name": "Инфоурок · руководство",
+    "url": "https://edtechs.ru/company/18/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "18"
+  },
+  {
+    "name": "Инфоурок · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%98%D0%BD%D1%84%D0%BE%D1%83%D1%80%D0%BE%D0%BA%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "18",
+    "aliases": [
+      "Инфоурок"
+    ]
+  },
+  {
+    "name": "Нетология · руководство",
+    "url": "https://edtechs.ru/company/3/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "3"
+  },
+  {
+    "name": "Нетология · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%9D%D0%B5%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "3",
+    "aliases": [
+      "Нетология",
+      "Нетологии"
+    ]
+  },
+  {
+    "name": "Онлайн-школа №1 · руководство",
+    "url": "https://edtechs.ru/company/187/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "187"
+  },
+  {
+    "name": "Онлайн-школа №1 · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D1%88%D0%BA%D0%BE%D0%BB%D0%B0+%E2%84%961%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "187",
+    "aliases": [
+      "Онлайн-школа №1",
+      "Онлайн-школа № 1",
+      "Онлайн-школы №1"
+    ]
+  },
+  {
+    "name": "Академия Эдюсон · руководство",
+    "url": "https://edtechs.ru/company/48/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "48"
+  },
+  {
+    "name": "Академия Эдюсон · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%AD%D0%B4%D1%8E%D1%81%D0%BE%D0%BD%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "48",
+    "aliases": [
+      "Эдюсон",
+      "Eduson"
+    ]
+  },
+  {
+    "name": "ЕГЭLAND · руководство",
+    "url": "https://edtechs.ru/company/212/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "212"
+  },
+  {
+    "name": "ЕГЭLAND · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%95%D0%93%D0%ADLAND%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "212",
+    "aliases": [
+      "ЕГЭLAND",
+      "ЕГЭЛЭНД",
+      "ЕГЭЛенд"
+    ]
+  },
+  {
+    "name": "Московский международный университет · руководство",
+    "url": "https://edtechs.ru/company/261/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "261"
+  },
+  {
+    "name": "Московский международный университет · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9+%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "261",
+    "aliases": [
+      "Московский международный университет",
+      "Московского международного университета"
+    ]
+  },
+  {
+    "name": "IThub · руководство",
+    "url": "https://edtechs.ru/company/88/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "88"
+  },
+  {
+    "name": "IThub · публикации",
+    "url": "https://news.google.com/rss/search?q=%22IThub%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "88",
+    "aliases": [
+      "IThub",
+      "Айтихаб"
+    ]
+  },
+  {
+    "name": "Ultimate Education · руководство",
+    "url": "https://edtechs.ru/company/127/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "127"
+  },
+  {
+    "name": "Ultimate Education · публикации",
+    "url": "https://news.google.com/rss/search?q=%22Ultimate+Education%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "127",
+    "aliases": [
+      "Ultimate Education"
+    ]
+  },
+  {
+    "name": "Академия Ukids · руководство",
+    "url": "https://edtechs.ru/company/196/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "196"
+  },
+  {
+    "name": "Академия Ukids · публикации",
+    "url": "https://news.google.com/rss/search?q=%22Ukids%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "196",
+    "aliases": [
+      "Ukids",
+      "Юкидс"
+    ]
+  },
+  {
+    "name": "Сотка · руководство",
+    "url": "https://edtechs.ru/company/211/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "211"
+  },
+  {
+    "name": "Сотка · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D1%88%D0%BA%D0%BE%D0%BB%D0%B0+%D0%A1%D0%BE%D1%82%D0%BA%D0%B0%22+OR+%22%D1%88%D0%BA%D0%BE%D0%BB%D0%B0+%D0%A1%D0%BE%D1%82%D0%BA%D0%B0%22+OR+%22%D0%A1%D0%BE%D1%82%D0%BA%D0%B0+%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D0%BB%D0%B0%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "211",
+    "aliases": [
+      "онлайн-школа Сотка",
+      "школа Сотка",
+      "Сотка запустила"
+    ]
+  },
+  {
+    "name": "МФЮА · руководство",
+    "url": "https://edtechs.ru/company/262/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "262"
+  },
+  {
+    "name": "МФЮА · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%9C%D0%A4%D0%AE%D0%90%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "262",
+    "aliases": [
+      "МФЮА"
+    ]
+  },
+  {
+    "name": "Точка знаний · руководство",
+    "url": "https://edtechs.ru/company/218/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "218"
+  },
+  {
+    "name": "Точка знаний · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%A2%D0%BE%D1%87%D0%BA%D0%B0+%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8%D0%B9%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "218",
+    "aliases": [
+      "Точка знаний",
+      "Точки знаний"
+    ]
+  },
+  {
+    "name": "NeoFamily · руководство",
+    "url": "https://edtechs.ru/company/193/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "193"
+  },
+  {
+    "name": "NeoFamily · публикации",
+    "url": "https://news.google.com/rss/search?q=%22NeoFamily%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "193",
+    "aliases": [
+      "NeoFamily",
+      "Неофэмили"
+    ]
+  },
+  {
+    "name": "Websoft · руководство",
+    "url": "https://edtechs.ru/company/22/",
+    "kind": "company-head",
+    "group": "Руководители компаний",
+    "companyKey": "22"
+  },
+  {
+    "name": "Websoft · публикации",
+    "url": "https://news.google.com/rss/search?q=%22Websoft%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "22",
+    "aliases": [
+      "Websoft",
+      "Вебсофт"
+    ]
+  },
+  {
+    "name": "Российский университет кооперации · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9+%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82+%D0%BA%D0%BE%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B8%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a1",
+    "aliases": [
+      "Российский университет кооперации",
+      "Российского университета кооперации"
+    ]
+  },
+  {
+    "name": "Университет Иннополис · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%A3%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82+%D0%98%D0%BD%D0%BD%D0%BE%D0%BF%D0%BE%D0%BB%D0%B8%D1%81%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a2",
+    "aliases": [
+      "Университет Иннополис",
+      "Университета Иннополис"
+    ]
+  },
+  {
+    "name": "Yudaev School · публикации",
+    "url": "https://news.google.com/rss/search?q=%22Yudaev+School%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a3",
+    "aliases": [
+      "Yudaev School",
+      "Yudaev school",
+      "школа Юдаева"
+    ]
+  },
+  {
+    "name": "PRO-Здоровье · публикации",
+    "url": "https://news.google.com/rss/search?q=%22PRO-%D0%97%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8C%D0%B5%22+OR+%22%D0%9F%D0%A0%D0%9E-%D0%97%D0%94%D0%9E%D0%A0%D0%9E%D0%92%D0%AC%D0%95+%D0%BD%D1%83%D1%82%D1%80%D0%B8%D1%86%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a4",
+    "aliases": [
+      "PRO-Здоровье",
+      "ПРО-ЗДОРОВЬЕ нутрициологии"
+    ]
+  },
+  {
+    "name": "MarketGuru · публикации",
+    "url": "https://news.google.com/rss/search?q=%22MarketGuru%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a5",
+    "aliases": [
+      "MarketGuru",
+      "МаркетГуру"
+    ]
+  },
+  {
+    "name": "3D Club · публикации",
+    "url": "https://news.google.com/rss/search?q=%223D+Club%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a6",
+    "aliases": [
+      "3D Club",
+      "3DClub",
+      "3Д Клаб"
+    ]
+  },
+  {
+    "name": "DISKILL · публикации",
+    "url": "https://news.google.com/rss/search?q=%22DISKILL%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a7",
+    "aliases": [
+      "DISKILL",
+      "Дискилл"
+    ]
+  },
+  {
+    "name": "Хорошкола · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%A5%D0%BE%D1%80%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D0%B0%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a8",
+    "aliases": [
+      "Хорошкола",
+      "Хорошколы",
+      "Хорошколе"
+    ]
+  },
+  {
+    "name": "Международная школа (НОЧУ БСО) · публикации",
+    "url": "https://news.google.com/rss/search?q=%22International+School+of+Moscow%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a9",
+    "aliases": [
+      "International School of Moscow",
+      "НОЧУ БСО Международная школа"
+    ]
+  },
+  {
+    "name": "Британская международная школа · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%91%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F+%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F+%D1%88%D0%BA%D0%BE%D0%BB%D0%B0%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a10",
+    "aliases": [
+      "Британская международная школа",
+      "Британской международной школы"
+    ]
+  },
+  {
+    "name": "Павловская гимназия · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F+%D0%B3%D0%B8%D0%BC%D0%BD%D0%B0%D0%B7%D0%B8%D1%8F%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a11",
+    "aliases": [
+      "Павловская гимназия",
+      "Павловской гимназии"
+    ]
+  },
+  {
+    "name": "Школа «Президент» · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D1%88%D0%BA%D0%BE%D0%BB%D0%B0+%D0%9F%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82+%D0%96%D1%83%D0%BA%D0%BE%D0%B2%D0%BA%D0%B0%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a12",
+    "aliases": [
+      "школа Президент Жуковка",
+      "школы Президент Жуковка"
+    ]
+  },
+  {
+    "name": "Школа сотрудничества · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%A8%D0%BA%D0%BE%D0%BB%D0%B0+%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a13",
+    "aliases": [
+      "Школа сотрудничества",
+      "Школы сотрудничества"
+    ]
+  },
+  {
+    "name": "Сёма · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9+%D1%86%D0%B5%D0%BD%D1%82%D1%80+%D0%A1%D1%91%D0%BC%D0%B0%22+OR+%22%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D1%85+%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%BE%D0%B2+%D0%A1%D1%91%D0%BC%D0%B0%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a14",
+    "aliases": [
+      "детский центр Сёма",
+      "детских центров Сёма"
+    ]
+  },
+  {
+    "name": "Бэби-клуб · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%91%D1%8D%D0%B1%D0%B8-%D0%BA%D0%BB%D1%83%D0%B1%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a15",
+    "aliases": [
+      "Бэби-клуб",
+      "Бэби-клуба"
+    ]
+  },
+  {
+    "name": "Бала-сити · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%91%D0%B0%D0%BB%D0%B0-%D0%A1%D0%B8%D1%82%D0%B8%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a16",
+    "aliases": [
+      "Бала-Сити",
+      "Bala City"
+    ]
+  },
+  {
+    "name": "ХГК «Содействие» · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%A5%D0%93%D0%9A+%D0%A1%D0%BE%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B5%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a17",
+    "aliases": [
+      "ХГК Содействие",
+      "Художественно-гуманитарный колледж Содействие"
+    ]
+  },
+  {
+    "name": "Московский городской открытый колледж · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B9+%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8B%D0%B9+%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%B4%D0%B6%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a18",
+    "aliases": [
+      "Московский городской открытый колледж",
+      "Московского городского открытого колледжа"
+    ]
+  },
+  {
+    "name": "Колледж КИУ · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%9A%D0%BE%D0%BB%D0%BB%D0%B5%D0%B4%D0%B6+%D0%9A%D0%98%D0%A3%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a19",
+    "aliases": [
+      "Колледж КИУ",
+      "Колледжа КИУ"
+    ]
+  },
+  {
+    "name": "Школа управления СКОЛКОВО · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D1%88%D0%BA%D0%BE%D0%BB%D0%B0+%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F+%D0%A1%D0%BA%D0%BE%D0%BB%D0%BA%D0%BE%D0%B2%D0%BE%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a20",
+    "aliases": [
+      "школа управления Сколково",
+      "школы управления Сколково",
+      "школе управления Сколково"
+    ]
+  },
+  {
+    "name": "ИМИСП · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%98%D0%9C%D0%98%D0%A1%D0%9F%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a21",
+    "aliases": [
+      "ИМИСП"
+    ]
+  },
+  {
+    "name": "ИБДА Президентской академии · публикации",
+    "url": "https://news.google.com/rss/search?q=%22%D0%98%D0%91%D0%94%D0%90%22&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "company-news",
+    "group": "Новости о конкурентах",
+    "companyKey": "a22",
+    "aliases": [
+      "ИБДА",
+      "Институт бизнеса и делового администрирования"
+    ]
+  },
+  {
+    "name": "руИНН · отчётность",
+    "url": "https://ruinn.ru/",
+    "kind": "catalog",
+    "group": "Справочные источники"
+  },
+  {
+    "name": "Audit-it · бухотчётность",
+    "url": "https://www.audit-it.ru/buh_otchet/",
+    "kind": "catalog",
+    "group": "Справочные источники"
+  },
+  {
+    "name": "ВШЭ · Образование в цифрах 2026",
+    "url": "https://issek.hse.ru/mirror/pubs/share/1196008207.pdf",
+    "kind": "pdf",
+    "group": "Свободные исследования"
+  },
+  {
+    "name": "ВШЭ · Индикаторы образования 2026",
+    "url": "https://issek.hse.ru/mirror/pubs/share/1134488920.pdf",
+    "kind": "pdf",
+    "group": "Свободные исследования"
+  },
+  {
+    "name": "Smart Ranking · бесплатные EdTech-отчеты",
+    "url": "https://smartranking.ru/ru/researchshop/?free=true",
+    "kind": "web",
+    "group": "Свободные исследования"
+  },
+  {
+    "name": "BusinesStat · демо EdTech",
+    "url": "https://businesstat.ru/demo/edtech-russia-market-report-demo.pdf",
+    "kind": "pdf",
+    "group": "Свободные исследования"
+  },
+  {
+    "name": "Карта образовательных трендов 2026",
+    "url": "https://akuksa.ru/Edu_map_2026.pdf",
+    "kind": "pdf",
+    "group": "Свободные исследования"
+  },
+  {
+    "name": "UNESCO · GEM Report 2026",
+    "url": "https://www.unesco.org/reports/gem-report/en/2026",
+    "kind": "web",
+    "group": "Свободные исследования"
+  },
+  {
+    "name": "Brighteye · Learning & Work Funding 2026",
+    "url": "https://www.brighteyevc.com/sidekick-posts/the-european-learning-work-funding-report-2026",
+    "kind": "web",
+    "group": "Свободные исследования"
+  },
+  {
+    "name": "Круги Громова · открытые ИТ-отчеты",
+    "url": "https://www.russianbi.ru/",
+    "kind": "web",
+    "group": "Свободные исследования"
+  },
+  {
+    "name": "Reach Capital · EdTech market update (2025)",
+    "url": "https://www.reachcapital.com/wp-content/uploads/2025/12/Oppenheimer-EdTech-Market-Update-February-2025-v2.pdf",
+    "kind": "pdf",
+    "group": "Свободные исследования"
+  },
+  {
+    "name": "World Bank · Education and Skills",
+    "url": "https://www.worldbank.org/en/topic/education",
+    "kind": "web",
+    "group": "Свободные исследования"
+  },
+  {
+    "name": "RBC · Образование",
+    "url": "https://trends.rbc.ru/trends/education",
+    "kind": "rss",
+    "group": "СМИ",
+    "feed": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
+    "filter": "образован|обучени|вуз|университет|школ|студент|колледж|edtech|едтех|репетитор|егэ|огэ|олимпиад|педагог|учител|академи|институт|бакалавр|магистр|аспирант|просвещ|компетенц|переподготов|квалификац|онлайн-курс"
+  },
+  {
+    "name": "ТАСС · Образование",
+    "url": "https://tass.ru/obrazovanie",
+    "kind": "rss",
+    "group": "СМИ",
+    "feed": "https://tass.ru/rss/v2.xml?section=obrazovanie",
+    "filter": "образован|обучени|вуз|университет|школ|студент|колледж|edtech|едтех|репетитор|егэ|огэ|олимпиад|педагог|учител|академи|институт|бакалавр|магистр|аспирант|просвещ|компетенц|переподготов|квалификац|онлайн-курс"
+  },
+  {
+    "name": "Коммерсантъ · Новости",
+    "url": "https://www.kommersant.ru/",
+    "kind": "rss",
+    "group": "СМИ",
+    "feed": "https://www.kommersant.ru/RSS/news.xml",
+    "filter": "образован|обучени|вуз|университет|школ|студент|колледж|edtech|едтех|репетитор|егэ|огэ|олимпиад|педагог|учител|академи|институт|бакалавр|магистр|аспирант|просвещ|компетенц|переподготов|квалификац|онлайн-курс"
+  },
+  {
+    "name": "Lenta.ru · Социальная сфера",
+    "url": "https://lenta.ru/rubrics/economics/social/",
+    "kind": "rss",
+    "group": "СМИ",
+    "feed": "https://lenta.ru/rss/news",
+    "filter": "образован|обучени|вуз|университет|школ|студент|колледж|edtech|едтех|репетитор|егэ|огэ|олимпиад|педагог|учител|академи|институт|бакалавр|магистр|аспирант|просвещ|компетенц|переподготов|квалификац|онлайн-курс"
+  },
+  {
+    "name": "Известия · Образование",
+    "url": "https://iz.ru/rubric/obrazovanie",
+    "kind": "rss",
+    "group": "СМИ",
+    "feed": "https://iz.ru/xml/rss/all.xml",
+    "filter": "образован|обучени|вуз|университет|школ|студент|колледж|edtech|едтех|репетитор|егэ|огэ|олимпиад|педагог|учител|академи|институт|бакалавр|магистр|аспирант|просвещ|компетенц|переподготов|квалификац|онлайн-курс"
+  },
+  {
+    "name": "Интерфакс · Академия",
+    "url": "https://academia.interfax.ru/ru/news/",
+    "kind": "rss",
+    "group": "СМИ",
+    "feed": "https://www.interfax.ru/rss.asp",
+    "filter": "образован|обучени|вуз|университет|школ|студент|колледж|edtech|едтех|репетитор|егэ|огэ|олимпиад|педагог|учител|академи|институт|бакалавр|магистр|аспирант|просвещ|компетенц|переподготов|квалификац|онлайн-курс"
+  },
+  {
+    "name": "CNews · Образование",
+    "url": "https://www.cnews.ru/book/%D0%9E%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%B2_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8",
+    "kind": "rss",
+    "group": "СМИ",
+    "feed": "https://www.cnews.ru/inc/rss/news.xml",
+    "filter": "образован|обучени|вуз|университет|школ|студент|колледж|edtech|едтех|репетитор|егэ|огэ|олимпиад|педагог|учител|академи|институт|бакалавр|магистр|аспирант|просвещ|компетенц|переподготов|квалификац|онлайн-курс"
+  },
+  {
+    "name": "VC.ru · Образование",
+    "url": "https://vc.ru/education",
+    "kind": "rss",
+    "group": "СМИ",
+    "feed": "https://vc.ru/rss",
+    "filter": "образован|обучени|вуз|университет|школ|студент|колледж|edtech|едтех|репетитор|егэ|огэ|олимпиад|педагог|учител|академи|институт|бакалавр|магистр|аспирант|просвещ|компетенц|переподготов|квалификац|онлайн-курс"
+  },
+  {
+    "name": "RB.ru",
+    "url": "https://rb.ru/",
+    "kind": "rss",
+    "group": "СМИ",
+    "feed": "https://rb.ru/feeds/news/",
+    "filter": "образован|обучени|вуз|университет|школ|студент|колледж|edtech|едтех|репетитор|егэ|огэ|олимпиад|педагог|учител|академи|институт|бакалавр|магистр|аспирант|просвещ|компетенц|переподготов|квалификац|онлайн-курс"
+  },
+  {
+    "name": "Digital Russia · Образование",
+    "url": "https://d-russia.ru/category/obrazovanie",
+    "kind": "rss",
+    "group": "СМИ",
+    "feed": "https://d-russia.ru/feed",
+    "filter": "образован|обучени|вуз|университет|школ|студент|колледж|edtech|едтех|репетитор|егэ|огэ|олимпиад|педагог|учител|академи|институт|бакалавр|магистр|аспирант|просвещ|компетенц|переподготов|квалификац|онлайн-курс"
+  },
+  {
+    "name": "360.ru · Новости",
+    "url": "https://360.ru/",
+    "kind": "rss",
+    "group": "СМИ",
+    "feed": "https://360.ru/rss/",
+    "filter": "образован|обучени|вуз|университет|школ|студент|колледж|edtech|едтех|репетитор|егэ|огэ|олимпиад|педагог|учител|академи|институт|бакалавр|магистр|аспирант|просвещ|компетенц|переподготов|квалификац|онлайн-курс"
+  },
+  {
+    "name": "Forbes · Образование",
+    "url": "https://www.forbes.ru/education/",
+    "kind": "page",
+    "group": "СМИ"
+  },
+  {
+    "name": "МЕЛ · Новости",
+    "url": "https://mel.fm/novosti",
+    "kind": "page",
+    "group": "СМИ"
+  },
+  {
+    "name": "Рамблер · Образование",
+    "url": "https://news.rambler.ru/education/",
+    "kind": "page",
+    "group": "СМИ"
+  },
+  {
+    "name": "Tadviser · Онлайн-образование",
+    "url": "https://www.tadviser.ru/index.php/%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F:%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_(%D1%80%D1%8B%D0%BD%D0%BE%D0%BA_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8)",
+    "kind": "page",
+    "group": "СМИ"
+  },
+  {
+    "name": "СберПро · Образование",
+    "url": "https://sber.pro/tags/?tag=%D0%9E%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5",
+    "kind": "page",
+    "group": "СМИ"
+  },
+  {
+    "name": "BUSINESS · Образование",
+    "url": "https://gazetabiznes.ru/news/obrazovanie/",
+    "kind": "page",
+    "group": "СМИ"
+  },
+  {
+    "name": "TechCrunch",
+    "url": "https://techcrunch.com/",
+    "kind": "rss",
+    "group": "СМИ · мир",
+    "feed": "https://techcrunch.com/feed/",
+    "filter": "educat|edtech|university|college|school|student|teacher|learning|academic|curricul|exam|tutor|campus|degree|admission|classroom|tuition|scholarship"
+  },
+  {
+    "name": "EdTech Innovation Hub",
+    "url": "https://www.edtechinnovationhub.com/news/",
+    "kind": "rss",
+    "group": "СМИ · мир",
+    "feed": "https://www.edtechinnovationhub.com/news?format=rss"
+  },
+  {
+    "name": "Coursera · Блог",
+    "url": "https://blog.coursera.org/",
+    "kind": "rss",
+    "group": "СМИ · мир",
+    "feed": "https://blog.coursera.org/feed/"
+  },
+  {
+    "name": "NYT · Education",
+    "url": "https://www.nytimes.com/international/section/education",
+    "kind": "rss",
+    "group": "СМИ · мир",
+    "feed": "https://rss.nytimes.com/services/xml/rss/nyt/Education.xml"
+  },
+  {
+    "name": "NBC News · Education",
+    "url": "https://www.nbcnews.com/news/education",
+    "kind": "rss",
+    "group": "СМИ · мир",
+    "feed": "https://www.nbcnews.com/rss",
+    "filter": "educat|edtech|university|college|school|student|teacher|learning|academic|curricul|exam|tutor|campus|degree|admission|classroom|tuition|scholarship"
+  },
+  {
+    "name": "CNN · Science",
+    "url": "https://edition.cnn.com/science",
+    "kind": "rss",
+    "group": "СМИ · мир",
+    "feed": "http://rss.cnn.com/rss/edition.rss",
+    "filter": "educat|edtech|university|college|school|student|teacher|learning|academic|curricul|exam|tutor|campus|degree|admission|classroom|tuition|scholarship"
+  },
+  {
+    "name": "THE · Academic News",
+    "url": "https://www.timeshighereducation.com/academic/news",
+    "kind": "page",
+    "group": "СМИ · мир"
+  },
+  {
+    "name": "Bloomberg · Europe",
+    "url": "https://www.bloomberg.com/europe",
+    "kind": "page",
+    "group": "СМИ · мир"
+  },
+  {
+    "name": "India.com · Education",
+    "url": "https://www.india.com/topic/education-news/",
+    "kind": "page",
+    "group": "СМИ · мир"
+  },
+  {
+    "name": "Market.us · EdTech",
+    "url": "https://market.us/report/edtech-market/",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "Straits Research · EdTech",
+    "url": "https://straitsresearch.com/report/education-technology-market",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "Grand View Research · EdTech",
+    "url": "https://www.grandviewresearch.com/industry-analysis/education-technology-market",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "Research.com · Education",
+    "url": "https://research.com/education",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "Ed.Partners",
+    "url": "https://ed.partners/",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "НИУ ВШЭ · Новости",
+    "url": "https://www.hse.ru/news/",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "ИСИЭЗ ВШЭ",
+    "url": "https://issek.hse.ru/",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "Мониторинг экономики образования",
+    "url": "https://memo.hse.ru/published",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "Трендлеттеры ЮНЕСКО",
+    "url": "https://unescofutures.hse.ru/trendletters",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "ВШЭ · Образование в цифрах 2024",
+    "url": "https://issek.hse.ru/news/969714262.html",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "ВШЭ · Индикаторы образования 2024",
+    "url": "https://fgosvo.ru/uploadfiles/metod/Indicators_education_2024.pdf",
+    "kind": "pdf",
+    "group": "Аналитика"
+  },
+  {
+    "name": "ВЦИОМ · Аналитика",
+    "url": "https://wciom.ru/analytical-reviews",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "ФОМ · Наука и образование",
+    "url": "https://fom.ru/Nauka-i-obrazovanie",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "Kept · Исследования",
+    "url": "https://kept.ru/news/issledovaniya-kept-v-oblasti-obrazovaniya/",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "Udemy · IR",
+    "url": "https://investors.udemy.com/news-events/news-releases",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "Сбер Университет · EduTech Club",
+    "url": "https://sberuniversity.ru/",
+    "kind": "page",
+    "group": "Аналитика"
+  },
+  {
+    "name": "Минобрнауки",
+    "url": "https://minobrnauki.gov.ru/",
+    "kind": "page",
+    "group": "Госданные"
+  },
+  {
+    "name": "Росстат · Образование",
+    "url": "https://rosstat.gov.ru/statistics/education",
+    "kind": "page",
+    "group": "Госданные"
+  },
+  {
+    "name": "Минпросвещения · Статистика",
+    "url": "https://edu.gov.ru/activity/statistics/",
+    "kind": "page",
+    "group": "Госданные"
+  },
+  {
+    "name": "Skyeng · Пресс-центр",
+    "url": "https://skyeng.ru/press-centre/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Skillbox · Медиа",
+    "url": "https://skillbox.ru/media/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Яндекс Практикум · Блог",
+    "url": "https://practicum.yandex.ru/blog/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Академия TOP · Новости",
+    "url": "https://top-academy.ru/news",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "GetCourse · Блог",
+    "url": "https://getcourse.ru/blog",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Фоксфорд · Медиа",
+    "url": "https://media.foxford.ru/news",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Учи.ру · Новости",
+    "url": "https://lp.uchi.ru/news",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Актион Университет · Новости",
+    "url": "https://action.group/news/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "MAXIMUM Education · Блог",
+    "url": "https://blog.maximumtest.ru/posts/novosti",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "iSpring · Новости",
+    "url": "https://www.ispring.ru/elearning-insights/news",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Тетрика · Новости",
+    "url": "https://tetrika-school.ru/blog/category/news/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Ultimate Education · Новости",
+    "url": "https://ultimate-education.ru/news",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Нетология · Блог",
+    "url": "https://netology.ru/blog/news",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Сотка · Блог",
+    "url": "https://sotkaonline.ru/blog/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Eduson · Блог",
+    "url": "https://blog.eduson.academy/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Онлайн-школа №1 · Новости",
+    "url": "https://onlineschool-1.ru/news/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Академия Ukids · Блог",
+    "url": "https://ukids.academy/blog",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Talentsy · Блог",
+    "url": "https://talentsy.ru/blog/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Алгоритмика · Новости",
+    "url": "https://algoritmika76.ru/news",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Специалист · Новости",
+    "url": "https://www.specialist.ru/center/news/main/1",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "OTUS · Журнал",
+    "url": "https://otus.ru/journal/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Вебиум · Медиа",
+    "url": "https://webium.ru/media/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "WebSoft · Новости",
+    "url": "https://www.websoft.ru/news",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Инфоурок · Новости",
+    "url": "https://infourok.ru/news",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Сколково · IEMS",
+    "url": "https://www.skolkovo.ru/centres/iems/iems-news/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Академия Softline · Новости",
+    "url": "https://edu.softline.com/news/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Дневник.ру · Новости",
+    "url": "https://dnevnik.ru/news",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Инглекс · Статьи",
+    "url": "https://englex.ru/articles/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Эквио · Новости",
+    "url": "https://e-queo.com/blog/novosti/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "EDPRO · Блог",
+    "url": "https://edprodpo.com/blog/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "ИнтернетУрок · Блог",
+    "url": "https://interneturok.ru/blog/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "1С Образование · Новости",
+    "url": "https://obr.1c.ru/news/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Хекслет · Блог",
+    "url": "https://ru.hexlet.io/blog",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Bonnie&Slide · Блог",
+    "url": "https://bonnieandslide.com/blog",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Pharmedu · Публикации",
+    "url": "https://pharmedu.ru/publication",
+    "kind": "page",
+    "group": "EdTech-компании"
+  },
+  {
+    "name": "Rebotica · Блог",
+    "url": "https://blog.rebotica.ru/",
+    "kind": "page",
+    "group": "EdTech-компании"
+  }
+]

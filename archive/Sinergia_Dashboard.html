@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synergy Dashboard — Конкурентный анализ</title>
+<script src="chart.umd.min.js"></script>
+<style>
+ :root {
+ --navy: #eeeef1;
+ --navy-dark: #212126;
+ --orange: #ff5159;
+ --orange-light: #ff747a;
+ --light-bg: #101012;
+ --card: #1b1b1e;
+ --border: #35353b;
+ --text: #efeff2;
+ --text-light: #b4b4bc;
+ --green: #10B981;
+ --yellow: #F59E0B;
+ --red: #EF4444;
+ --high-bg: #18372d;
+ --high: #84edbf;
+ --med-bg: #3e301d;
+ --med: #ffca73;
+ --low-bg: #42232a;
+ --low: #ffa6b1;
+ }
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+ background: var(--light-bg);
+ color: var(--text);
+ line-height: 1.5;
+ font-size: 14px;
+ }
+ header {
+ background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+ color: white;
+ padding: 18px 28px;
+ box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ }
+ .header-top { display: flex; align-items: center; justify-content: space-between; }
+ .logo {
+ font-size: 20px;
+ font-weight: 700;
+ letter-spacing: -0.3px;
+ display: flex; align-items: center; gap: 12px;
+ }
+ .logo-mark {
+ background: var(--orange);
+ color: white;
+ padding: 6px 10px;
+ border-radius: 8px;
+ font-size: 14px;
+ font-weight: 800;
+ }
+ .meta { font-size: 12px; color: rgba(255,255,255,0.7); }
+ nav.tabs {
+ display: flex;
+ gap: 4px;
+ margin-top: 14px;
+ overflow-x: auto;
+ scrollbar-width: thin;
+ }
+ nav.tabs::-webkit-scrollbar { height: 6px; }
+ nav.tabs::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+ .tab {
+ background: rgba(255,255,255,0.08);
+ border: 1px solid transparent;
+ color: rgba(255,255,255,0.85);
+ padding: 8px 14px;
+ border-radius: 8px;
+ font-size: 13px;
+ cursor: pointer;
+ white-space: nowrap;
+ transition: all 0.15s;
+ display: flex; align-items: center; gap: 6px;
+ }
+ .tab:hover { background: rgba(255,255,255,0.15); color: white; }
+ .tab.active {
+ background: var(--orange);
+ color: white;
+ font-weight: 600;
+ border-color: var(--orange-light);
+ }
+ .tab .tab-icon { font-size: 14px; }
+ main {
+ padding: 24px 28px 40px;
+ max-width: 1400px;
+ margin: 0 auto;
+ }
+ .page { display: none; }
+ .page.active { display: block; animation: fadeIn 0.2s ease-out; }
+ @keyframes fadeIn {
+ from { opacity: 0; transform: translateY(4px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+
+ /* KPI cards */
+ .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
+ .kpi {
+ background: var(--card);
+ border-radius: 12px;
+ padding: 16px 18px;
+ border: 1px solid var(--border);
+ box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+ }
+ .kpi-label { font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 6px; }
+ .kpi-value { font-size: 28px; font-weight: 700; color: var(--navy); line-height: 1; }
+ .kpi-sub { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+ .kpi-accent .kpi-value { color: var(--orange); }
+
+ /* Sections */
+ h2.section {
+ font-size: 18px;
+ color: var(--navy);
+ margin: 28px 0 14px;
+ padding-bottom: 8px;
+ border-bottom: 2px solid var(--orange);
+ display: inline-block;
+ }
+ h2.section:first-of-type { margin-top: 0; }
+ h3.subsection { font-size: 15px; color: var(--navy); margin: 20px 0 10px; }
+
+ /* Card grid */
+ .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+ @media (max-width: 900px) { .card-grid { grid-template-columns: 1fr; } }
+ .card {
+ background: var(--card);
+ border-radius: 12px;
+ padding: 18px;
+ border: 1px solid var(--border);
+ box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+ }
+ .card h4 { font-size: 14px; color: var(--navy); margin-bottom: 10px; }
+ .chart-box { background: var(--card); border-radius: 12px; padding: 18px; border: 1px solid var(--border); position: relative; }
+ .chart-box h4 { font-size: 14px; color: var(--navy); margin-bottom: 12px; }
+ .chart-canvas-wrap { position: relative; height: 240px; }
+
+ /* Filters */
+ .filters {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 12px 16px;
+ margin-bottom: 16px;
+ display: flex;
+ gap: 8px;
+ align-items: center;
+ flex-wrap: wrap;
+ }
+ .filters label { font-size: 12px; color: var(--text-light); font-weight: 600; text-transform: uppercase; }
+ .filters select, .filters input {
+ border: 1px solid var(--border);
+ border-radius: 7px;
+ padding: 6px 10px;
+ font-size: 13px;
+ background: var(--card);
+ font-family: inherit;
+ }
+ .filters input[type="search"] { min-width: 200px; }
+ .filter-count { margin-left: auto; font-size: 12px; color: var(--text-light); }
+
+ /* Hypothesis table */
+ table.hypotheses-table {
+ width: 100%;
+ background: var(--card);
+ border-radius: 10px;
+ overflow: hidden;
+ border-collapse: collapse;
+ border: 1px solid var(--border);
+ font-size: 13px;
+ }
+ table.hypotheses-table th {
+ background: #303037;
+ color: white;
+ text-align: left;
+ padding: 10px 12px;
+ font-size: 11px;
+ text-transform: uppercase;
+ letter-spacing: 0.3px;
+ font-weight: 600;
+ }
+ table.hypotheses-table td {
+ padding: 10px 12px;
+ border-bottom: 1px solid var(--border);
+ vertical-align: top;
+ }
+ table.hypotheses-table tr:hover { background: #242429; }
+ .pri {
+ display: inline-block;
+ padding: 2px 8px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.3px;
+ }
+ .pri.High { background: var(--high-bg); color: var(--high); }
+ .pri.Medium { background: var(--med-bg); color: var(--med); }
+ .pri.Low { background: var(--low-bg); color: var(--low); }
+ .hyp-id { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; color: var(--navy); }
+ .block-tag {
+ display: inline-block;
+ background: #303036;
+ color: var(--navy);
+ padding: 2px 7px;
+ border-radius: 4px;
+ font-size: 11px;
+ white-space: nowrap;
+ }
+
+ /* Competitor cards on dashboard */
+ .competitor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+ .comp-card {
+ background: var(--card);
+ border-radius: 12px;
+ padding: 18px;
+ border: 1px solid var(--border);
+ box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+ cursor: pointer;
+ transition: all 0.15s;
+ display: flex;
+ flex-direction: column;
+ }
+ .comp-card:hover {
+ border-color: var(--orange);
+ transform: translateY(-2px);
+ box-shadow: 0 6px 18px rgba(31,58,95,0.12);
+ }
+ .comp-icon { font-size: 28px; margin-bottom: 8px; }
+ .comp-name { font-weight: 700; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
+ .comp-doc { font-size: 13px; color: var(--text); margin-bottom: 10px; line-height: 1.3; }
+ .comp-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+ .badge {
+ background: #303036;
+ color: var(--navy);
+ padding: 2px 8px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 500;
+ }
+ .badge.featured { background: var(--orange); color: white; }
+ .comp-stats { display: flex; gap: 14px; padding-top: 10px; border-top: 1px solid var(--border); margin-top: auto; }
+ .comp-stat { font-size: 12px; color: var(--text-light); }
+ .comp-stat strong { color: var(--navy); font-size: 16px; display: block; }
+
+ /* Individual presentation page */
+ .presentation-header {
+ background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+ color: white;
+ padding: 24px;
+ border-radius: 14px;
+ margin-bottom: 22px;
+ display: flex;
+ align-items: flex-start;
+ gap: 20px;
+ }
+ .presentation-icon { font-size: 48px; line-height: 1; }
+ .presentation-meta { flex: 1; }
+ .presentation-meta h1 { font-size: 22px; margin-bottom: 6px; }
+ .presentation-meta .source { font-size: 14px; opacity: 0.85; margin-bottom: 12px; }
+ .presentation-meta .info-row { display: flex; gap: 18px; font-size: 12px; flex-wrap: wrap; }
+ .presentation-meta .info-row span { background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 6px; }
+
+ ul.bullet-list { list-style: none; }
+ ul.bullet-list li {
+ padding: 10px 0 10px 26px;
+ position: relative;
+ border-bottom: 1px solid var(--border);
+ line-height: 1.6;
+ }
+ ul.bullet-list li:last-child { border-bottom: none; }
+ ul.bullet-list li:before {
+ content: "▸";
+ position: absolute;
+ left: 4px;
+ color: var(--orange);
+ font-weight: 700;
+ font-size: 14px;
+ }
+ ul.bullet-list.steal li:before { content: "💎"; left: 0; font-size: 14px; }
+
+ .steal-item { margin-bottom: 12px; }
+ .steal-item strong { color: var(--navy); }
+ .steal-item .desc { display: block; margin-top: 4px; color: var(--text); font-size: 13px; }
+
+ .empty-state { text-align: center; padding: 40px; color: var(--text-light); font-size: 14px; }
+
+ /* Дорожная карта */
+ .roadmap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 16px; }
+ @media (max-width: 900px) { .roadmap { grid-template-columns: 1fr; } }
+ .roadmap-col { background: var(--card); border-radius: 12px; padding: 16px; border: 1px solid var(--border); }
+ .roadmap-col h4 {
+ color: white;
+ margin: -16px -16px 12px;
+ padding: 10px 16px;
+ border-radius: 12px 12px 0 0;
+ font-size: 13px;
+ }
+ .roadmap-col.q1 h4 { background: var(--green); }
+ .roadmap-col.q2 h4 { background: var(--orange); }
+ .roadmap-col.q3 h4 { background: #303037; }
+ .roadmap-col ul { list-style: none; }
+ .roadmap-col li { padding: 6px 0; font-size: 13px; border-bottom: 1px dashed var(--border); }
+ .roadmap-col li:last-child { border-bottom: none; }
+
+ footer {
+ text-align: center;
+ padding: 24px;
+ color: var(--text-light);
+ font-size: 12px;
+ border-top: 1px solid var(--border);
+ margin-top: 30px;
+ }
+
+:root{color-scheme:dark}body{font-family:Inter,"Segoe UI",Arial,sans-serif}
+header{background:#151517;border-bottom:1px solid var(--border);padding:14px max(20px,calc((100vw - 1344px)/2));box-shadow:none}
+.logo-mark{background:#ed131c;border-radius:2px;letter-spacing:-.7px;font-size:17px;font-weight:900;padding:3px 9px}.subbrand{font-size:13px;font-weight:500;color:#d4d4d9}
+.tab{border-radius:5px;background:transparent}.tab.active,.badge.featured{background:#bc1420;border-color:transparent}.tab-icon{display:none}.tabs{padding-bottom:4px}
+.presentation-header{background:linear-gradient(110deg,#352126,#202023 72%)!important;border-left:3px solid #ed131c}
+.market-title{padding:12px 0 20px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#b9b9c1}.market-title h1{font-size:clamp(35px,5vw,68px);letter-spacing:-.055em;line-height:1.13;margin:6px 0}.market-title h1 span{color:#ed131c}
+.market-kpis,.market-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}.metric,.panel{background:#1b1b1e;border:1px solid #38383d;border-radius:10px;padding:22px}.metric:first-child{border-top:3px solid #ed131c;padding-top:20px}.metric h3{font-size:14px;font-weight:550;color:#d6d6dd}.figure{font-weight:680;letter-spacing:-.065em;font-size:clamp(38px,4.2vw,64px);line-height:1.22}.figure small{font-weight:450;font-size:16px;letter-spacing:0;color:#c5c5ce}.metric strong{font-size:13px;font-weight:600}.metric p,.panel p{font-size:12px;color:#bdbdc6;margin-top:8px}a{color:#ff979d;text-underline-offset:3px}.market-panels{grid-template-columns:1.25fr 1fr}.panel h2{font-size:23px;margin-top:4px;letter-spacing:-.035em}.panel>a{font-size:12px}.ranking,dl{margin:18px 0}.rank{display:grid;grid-template-columns:minmax(110px,1fr) 1.4fr 34px;gap:12px;align-items:center;margin:9px 0;font-size:13px}.rank b,dd{text-align:right;font-variant-numeric:tabular-nums}.track{background:#303035;height:8px;border-radius:2px}.track i{display:block;height:100%;background:#a1a1ab;border-radius:2px}.rank:first-child i{background:#ed131c}.panel dl div{display:flex;justify-content:space-between;border-bottom:1px solid #38383d;padding:4px 0}.panel dd{font-weight:700}.panel dt{font-size:13px}.chart-box,.card,.panel{min-width:0}.table-scroll{overflow:auto;max-width:100%}.filters select,.filters input{color:var(--text);max-width:100%}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #ff9399;outline-offset:2px}
+@media(max-width:760px){.market-panels,.market-kpis{grid-template-columns:1fr}.metric,.panel{padding:16px}.metric:first-child{padding-top:14px}.subbrand{display:none}header{padding:10px 14px}main{padding:14px}.header-top{gap:10px}.kpi-row{grid-template-columns:1fr 1fr}.rank{gap:6px}.filters input[type=search]{min-width:0}.page{overflow-wrap:anywhere}.presentation-header{padding:14px}.table-scroll{margin-bottom:10px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="header-top">
+ <div class="logo">
+ <span class="logo-mark">СИНЕРГИЯ</span>
+ <span class="subbrand">Корпорация Синергия</span>
+ </div>
+ <div class="meta">Обновлено 2 декабря 2026</div>
+ </div>
+ <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main>
+ <!-- DASHBOARD PAGE -->
+ <section class="page active" id="page-dashboard">
+ <div class="market-title"><div class="eyebrow">Россия &nbsp;/&nbsp; Обзор рынка</div><h1>Рынок образования<span>.</span></h1></div><div class="market-kpis"><article class="metric"><h3>Выручка топ-100 EdTech</h3><div class="figure">43,47 <small>млрд ₽</small></div><strong>+11,6% год к году</strong><p>III квартал 2026 · <a href="https://edtechs.ru/indeks/" target="_blank" rel="noopener">Smart Ranking ↗</a></p></article><article class="metric"><h3>«Синергия» в рейтинге</h3><div class="figure">7,2 <small>млрд ₽</small></div><strong>1-е место по выручке</strong><p>III квартал 2026 · <a href="https://www.kommersant.ru/doc/9079283" target="_blank" rel="noopener">Smart Ranking в «Коммерсанте» ↗</a></p></article><article class="metric"><h3>Зачислены в колледжи</h3><div class="figure">1,3 <small>млн человек</small></div><strong>Свыше 4,32 млн заявлений</strong><p>На конец октября 2026 · <a href="https://www.kommersant.ru/doc/9092347" target="_blank" rel="noopener">Минпросвещения в «Коммерсанте» ↗</a></p></article></div><div class="market-panels"><article class="panel"><div class="eyebrow">Онлайн-образование</div><h2>Пять лидеров по выручке</h2><p>III квартал 2026 · млрд ₽</p><div class="ranking"><div class="rank"><span>Синергия</span><div class="track"><i style="width:100.000%"></i></div><b>7,2</b></div><div class="rank"><span>Skyeng</span><div class="track"><i style="width:43.056%"></i></div><b>3,1</b></div><div class="rank"><span>Яндекс Практикум</span><div class="track"><i style="width:35.417%"></i></div><b>2,55</b></div><div class="rank"><span>Фоксфорд + Алгоритмика</span><div class="track"><i style="width:33.333%"></i></div><b>2,4</b></div><div class="rank"><span>Учи.ру</span><div class="track"><i style="width:31.944%"></i></div><b>2,3</b></div></div><a href="https://www.kommersant.ru/doc/9079283" target="_blank" rel="noopener">Smart Ranking в «Коммерсанте» ↗</a></article><article class="panel"><div class="eyebrow">Динамика выручки</div><h2>Где растёт спрос</h2><p>III квартал 2026 к III кварталу 2025</p><dl><div><dt>Домашнее обучение</dt><dd>+37,3%</dd></div><div><dt>Топ-100 EdTech</dt><dd>+11,6%</dd></div><div><dt>Синергия</dt><dd>+3,7%</dd></div><div><dt>Платформы ДПО для взрослых</dt><dd>+1,8%</dd></div></dl><a href="https://www.kommersant.ru/doc/9079283" target="_blank" rel="noopener">Smart Ranking в «Коммерсанте» ↗</a></article></div><h2 class="section">Архив конкурентного анализа · май 2026</h2><div class="kpi-row">
+ <div class="kpi kpi-accent">
+ <div class="kpi-label">Источников</div>
+ <div class="kpi-value" id="kpi-sources">0</div>
+ <div class="kpi-sub">Презентаций в архиве</div>
+ </div>
+ <div class="kpi">
+ <div class="kpi-label">Гипотез</div>
+ <div class="kpi-value" id="kpi-total">0</div>
+ <div class="kpi-sub">В реестре конкурентного анализа</div>
+ </div>
+ <div class="kpi">
+ <div class="kpi-label">High Priority</div>
+ <div class="kpi-value" id="kpi-high" style="color: var(--green)">0</div>
+ <div class="kpi-sub">К внедрению в первую очередь</div>
+ </div>
+ <div class="kpi">
+ <div class="kpi-label">Medium Priority</div>
+ <div class="kpi-value" id="kpi-med" style="color: var(--yellow)">0</div>
+ <div class="kpi-sub">В очередь задач 1-2 квартала</div>
+ </div>
+ <div class="kpi">
+ <div class="kpi-label">Быстрые победы (XS+S)</div>
+ <div class="kpi-value" id="kpi-quick">0</div>
+ <div class="kpi-sub">Реализуемы за ≤1 мес</div>
+ </div>
+ </div>
+
+ <h2 class="section">Распределение гипотез</h2>
+ <div class="card-grid">
+ <div class="chart-box">
+ <h4>По блокам анализа</h4>
+ <div class="chart-canvas-wrap"><canvas id="chart-blocks"></canvas></div>
+ </div>
+ <div class="chart-box">
+ <h4>По приоритету / Effort</h4>
+ <div class="chart-canvas-wrap"><canvas id="chart-priority"></canvas></div>
+ </div>
+ </div>
+ <div class="card-grid" style="margin-top: 16px;">
+ <div class="chart-box">
+ <h4>Топ-источников по числу гипотез</h4>
+ <div class="chart-canvas-wrap"><canvas id="chart-sources"></canvas></div>
+ </div>
+ <div class="chart-box">
+ <h4>Распределение Effort (объёма работ)</h4>
+ <div class="chart-canvas-wrap"><canvas id="chart-effort"></canvas></div>
+ </div>
+ </div>
+
+ <h2 class="section">16 источников конкурентного анализа</h2>
+ <div class="competitor-grid" id="competitor-grid"></div>
+
+ <h2 class="section">Топ-15 гипотез для выездной сессии</h2>
+ <table class="hypotheses-table" id="top15-table">
+ <thead><tr><th>#</th><th>ID</th><th>Блок</th><th>Гипотеза</th><th>Источник</th><th>Приоритет</th><th>Effort</th></tr></thead>
+ <tbody></tbody>
+ </table>
+
+ <h2 class="section">Дорожная карта на 18 месяцев</h2>
+ <div class="roadmap">
+ <div class="roadmap-col q1">
+ <h4>Q3-IV кв. 2026 — Быстрые победы (0-6 мес)</h4>
+ <ul>
+ <li>H-027 ИИ-проверка ДЗ</li>
+ <li>H-029 Виртуальный ассистент студента</li>
+ <li>H-033 Авто-протоколирование</li>
+ <li>H-052 Дашборд решений</li>
+ <li>H-001 ИИ-агент продаж</li>
+ <li>H-003 Защита от дипфейков прокторинг</li>
+ <li>H-020 Найм 3-5 ML-инженеров</li>
+ </ul>
+ </div>
+ <div class="roadmap-col q2">
+ <h4>Q1-II кв. 2027 — Стратегические запуски (6-12 мес)</h4>
+ <ul>
+ <li>H-002 опытный запуск ИИ-наставника</li>
+ <li>H-007 Удержание-маркетинг с ИИ-куратором</li>
+ <li>H-013 Единый CDP + Движок принятия решений</li>
+ <li>H-017 Synergy Subscription</li>
+ <li>H-021 Триплетное партнёрство</li>
+ <li>H-030 Платформа траекторий</li>
+ </ul>
+ </div>
+ <div class="roadmap-col q3">
+ <h4>Q3-IV кв. 2027 — Большие ставки (12-18 мес)</h4>
+ <ul>
+ <li>H-008 VR-кампус</li>
+ <li>H-035 ИИ-академия для учителей (B2B)</li>
+ <li>H-045 M&A ИИ-EdTech-стартапа</li>
+ <li>H-047 Переориентация на средний уровень повышение квалификации</li>
+ <li>H-049 Гео-экспансия СНГ</li>
+ <li>H-066 CVC Synergy Ventures</li>
+ </ul>
+ </div>
+ </div>
+
+ <h2 class="section">Карта конкурентного ландшафта</h2>
+ <p style="color:var(--text-light); font-size:13px; margin-bottom:14px;">
+   Распределение игроков по двум осям: <b>размер</b> (выручка/масштаб) и <b>зрелость продукта</b> (комплексность стека).
+   Цвет = сегмент. Используйте, чтобы быстро увидеть «белые пятна» рынка и точки давления.
+ </p>
+ <div class="chart-box">
+   <div id="landscape-map"></div>
+   <div style="font-size:11px; color:var(--text-light); margin-top:10px;">
+     Источник: 16 разобранных презентаций + публичная информация по российским EdTech-игрокам. Положения — экспертная оценка.
+   </div>
+ </div>
+
+ <h2 class="section">Прогноз 2–3 года (форсайт)</h2>
+ <p style="color:var(--text-light); font-size:13px; margin-bottom:14px;">
+   Сводный прогноз востребованных трендов, навыков и технологий на основе 4 разобранных форсайт-источников
+   (Мегатренды 2026, OW × NYSE, Ben Evans, McKinsey Q2 2026) и кейсов из остальных 12 источников.
+ </p>
+ <div class="card-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+   <div class="card">
+     <h4>🌊 Ключевые тренды-двигатели</h4>
+     <ul class="bullet-list" id="foresight-drivers"></ul>
+   </div>
+   <div class="card">
+     <h4>🎯 Навыки в дефиците к 2028</h4>
+     <ul class="bullet-list" id="foresight-skills"></ul>
+   </div>
+   <div class="card">
+     <h4>⚡ Технологии для решения</h4>
+     <ul class="bullet-list" id="foresight-tech"></ul>
+   </div>
+ </div>
+
+ <h2 class="section">Бенчмарк отрасли (план)</h2>
+ <div class="card" style="border-left:4px solid var(--orange);">
+   <p style="margin-bottom:12px;"><b>Статус:</b> заглушка. Требует подключения к внешним источникам данных.</p>
+   <p style="margin-bottom:12px;" id="benchmark-description"></p>
+   <h4 style="margin:14px 0 8px;">Источники данных для активации:</h4>
+   <table class="hypotheses-table" id="benchmark-sources"><thead><tr>
+     <th>Источник</th><th>Что даёт</th><th>Стоимость</th><th>Трудоёмкость</th>
+   </tr></thead><tbody></tbody></table>
+   <p style="margin-top:12px; font-size:13px;"><b>Оценка работы:</b> <span id="benchmark-cost"></span></p>
+   <p style="font-size:13px;"><b>Ожидаемый результат:</b> <span id="benchmark-output"></span></p>
+ </div>
+
+ <h2 class="section">Реестр всех гипотез</h2>
+ <div class="filters">
+ <label>Блок:</label>
+ <select id="f-block"><option value="">Все</option></select>
+ <label>Приоритет:</label>
+ <select id="f-priority">
+ <option value="">Все</option>
+ <option value="High">High</option>
+ <option value="Medium">Medium</option>
+ <option value="Low">Low</option>
+ </select>
+ <label>Источник:</label>
+ <select id="f-competitor"><option value="">Все</option></select>
+ <label>Effort:</label>
+ <select id="f-effort">
+ <option value="">Все</option>
+ <option value="XS">XS</option>
+ <option value="S">S</option>
+ <option value="M">M</option>
+ <option value="L">L</option>
+ <option value="XL">XL</option>
+ </select>
+ <label>Сегмент:</label>
+ <select id="f-segment">
+ <option value="">Все</option>
+ <option value="school">Школа</option>
+ <option value="spo">СПО</option>
+ <option value="vo">ВО / наука</option>
+ <option value="dpo">ДПО / взрослые</option>
+ <option value="corporate">Корп-обучение</option>
+ <option value="language">Языки</option>
+ <option value="any">Универсальный</option>
+ </select>
+ <label>Аудитория:</label>
+ <select id="f-audience">
+ <option value="">Все</option>
+ <option value="children">Дети/школьники</option>
+ <option value="teens">Подростки</option>
+ <option value="b2c">B2C (взрослые)</option>
+ <option value="b2b">B2B</option>
+ <option value="b2g">B2G</option>
+ <option value="any">Универсальная</option>
+ </select>
+ <label>Формат:</label>
+ <select id="f-format">
+ <option value="">Все</option>
+ <option value="online">Онлайн</option>
+ <option value="hybrid">Гибрид</option>
+ <option value="offline">Очный</option>
+ <option value="any">Любой</option>
+ </select>
+ <input type="search" id="f-search" placeholder="Поиск по тексту гипотезы...">
+ <div class="filter-count" id="filter-count"></div>
+ </div>
+ <table class="hypotheses-table" id="full-table">
+ <thead><tr><th>ID</th><th>Блок</th><th>Гипотеза</th><th>Источник</th><th>Приоритет</th><th>Effort</th><th>Ресурсы</th></tr></thead>
+ <tbody></tbody>
+ </table>
+ </section>
+
+ <!-- ===== MONITORING PAGE ===== -->
+ <section class="page" id="page-monitoring">
+   <div class="presentation-header" style="background: linear-gradient(135deg, #ff5159 0%, #C04412 100%);">
+     <div class="presentation-icon">📰</div>
+     <div class="presentation-meta">
+       <h1>Ежедневный мониторинг рынка</h1>
+       <div class="source">Публикации и наблюдения из открытых источников</div>
+       <div class="info-row" id="monitoring-meta"></div>
+     </div>
+   </div>
+   <div class="filters">
+     <label>Регион:</label>
+     <select id="m-region"><option value="">Все</option><option value="RF">РФ</option><option value="World">Мир</option></select>
+     <label>Период:</label>
+     <select id="m-period"><option value="">Всё время</option><option value="7">Последние 7 дней</option><option value="30">Последние 30 дней</option></select>
+     <label>Фокус:</label>
+     <select id="m-focus"><option value="">Все фокусы</option></select>
+     <input type="search" id="m-search" placeholder="Поиск по тексту инсайта...">
+     <div class="filter-count" id="m-count"></div>
+   </div>
+   <div id="monitoring-feed"></div>
+   <div style="margin-top:24px; padding:16px; background:#242b29; border-left:4px solid #10B981; border-radius:6px; font-size:13px;">
+     <b>💡 Как пополнить ленту:</b> Скажите Клоду «Сделай ежедневный мониторинг» — он выполнит 2 промта (РФ + мир), сохранит отчёт в <code>05_Daily_Monitoring/</code> и пересоберёт Сводку.
+     При включении scheduled task — мониторинг будет выполняться автоматически каждое утро в 08:00 МСК.
+   </div>
+ </section>
+
+ <!-- ===== REPORTS PAGE ===== -->
+ <section class="page" id="page-reports">
+   <div class="presentation-header" style="background: linear-gradient(135deg, #eeeef1 0%, #212126 100%);">
+     <div class="presentation-icon">📈</div>
+     <div class="presentation-meta">
+       <h1>Еженедельные и ежемесячные отчёты</h1>
+       <div class="source">Сводные обзоры на основе ежедневных инсайтов</div>
+       <div class="info-row" id="reports-meta"></div>
+     </div>
+   </div>
+   <h2 class="section">Еженедельные отчёты</h2>
+   <div id="weekly-list"></div>
+   <h2 class="section">Ежемесячные отчёты</h2>
+   <div id="monthly-list"></div>
+   <h2 class="section">Сводные стратегические резюме</h2>
+   <div class="card">
+     <p>📄 <b>СводныйОбзор CEO Synthesis v1</b> — топ-15 гипотез из всех источников, дорожная карта 18 мес</p>
+     <p style="margin-top:8px; font-size:13px; color:var(--text-light);">Файл: <code>02_Reports/2026-05-20_СводныйОбзор_CEO_Synthesis_v1.docx</code></p>
+   </div>
+ </section>
+
+ <!-- ===== FOCUSES PAGE ===== -->
+ <section class="page" id="page-focuses">
+   <div class="presentation-header" style="background: linear-gradient(135deg, #6366F1 0%, #4338CA 100%);">
+     <div class="presentation-icon">🎯</div>
+     <div class="presentation-meta">
+       <h1>14 стратегических фокусов Синергии</h1>
+       <div class="source">Каждый инсайт и гипотеза привязаны к 1+ фокусу</div>
+       <div class="info-row" id="focuses-meta"></div>
+     </div>
+   </div>
+   <div id="focuses-grid"></div>
+ </section>
+
+ <!-- ===== UPLOAD PAGE ===== -->
+ <section class="page" id="page-upload">
+   <div class="presentation-header" style="background: linear-gradient(135deg, #10B981 0%, #047857 100%);">
+     <div class="presentation-icon">🗂</div>
+     <div class="presentation-meta">
+       <h1>Загрузка внешнего документа</h1>
+       <div class="source">PDF / Word / PPTX → автоматический разбор по инструкции</div>
+     </div>
+   </div>
+   <div class="card">
+     <h3 style="color:var(--navy); margin-bottom:14px;">Как загрузить документ для анализа</h3>
+     <ol style="margin-left:20px; line-height:1.8;">
+       <li><b>Положите файл</b> в папку <code>08_External_Uploads/</code> (или прикрепите в чате)</li>
+       <li><b>В чате с Клодом напишите:</b> «Разбери файл [имя].pdf по инструкции»</li>
+       <li><b>Клод сделает:</b>
+         <ul style="margin-left:20px;">
+           <li>Извлечёт текст / OCR при необходимости</li>
+           <li>Сравнит с базой Синергии</li>
+           <li>Создаст memo (10-15 стр) в <code>02_Reports/</code></li>
+           <li>Добавит гипотезы в реестр (H-NNN)</li>
+           <li>Привяжет к 14 фокусам</li>
+           <li>Перегенерирует Сводку</li>
+         </ul>
+       </li>
+       <li><b>Файл переедет</b> в архив <code>04_Archive_PDF/</code> (если PDF/PPTX) или останется в <code>08_External_Uploads/</code></li>
+     </ol>
+     <div style="margin-top:18px; padding:14px; background:#242b29; border-radius:6px;">
+       <b>Для коротких разборов</b> — добавьте «коротко, 5-7 стр» к команде.<br>
+       <b>Для группового анализа</b> — «Разбери все файлы из uploads короткими memo».<br>
+       <b>Стратегические документы Синергии (КПН):</b> положите в <code>00_System/Sinergia_Focus/KPN_2025-2026/</code> — будут использоваться как контекст ежедневного анализа.
+     </div>
+   </div>
+ </section>
+
+ <!-- PRESENTATION PAGES - will be generated -->
+ <div id="presentation-pages"></div>
+</main>
+
+<footer>Корпорация Синергия · Аналитика рынка образования · 2 декабря 2026</footer>
+
+<script>
+const DATA = {"hypotheses": [{"id": "H-001", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "ИИ и автоматизация", "hypothesis": "Запуск AI-агента в воронке продаж: скоринг лида real-time + автоматический follow-up + эскалация к менеджеру", "why": "Скорость и качество обработки лида — узкое горлышко конверсии; ML-агент закрывает 80% типовых касаний", "priority": "High", "effect": "Конверсия +15–25%; speed-to-lead ×3", "effort": "S", "risks": "Качество данных, интеграция CRM, обучение менеджеров", "status": "очередь задач", "owner": "CCO + Head of Sales Ops", "deadline": "Q3 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 3, "comp_id": "C-001"}, {"id": "H-002", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "ИИ и автоматизация", "hypothesis": "AI-tutor на базе GigaChat/YandexGPT для 1 флагманской программы — опытный запуск", "why": "Гиперперсонализация обучения = удержание клиентов +5–10%, премиум-ценообразование", "priority": "High", "effect": "NPS +10; удержание клиентов +5–10%; ценообразование ×1.3", "effort": "M", "risks": "Галлюцинации, авторские права на контент, методология валидации", "status": "очередь задач", "owner": "CPO + Head of Edu", "deadline": "Q4 2026", "segment": "dpo", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-001"}, {"id": "H-003", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "ИИ и автоматизация", "hypothesis": "Anti-deepfake прокторинг (поставщик) + биометрия для аккаунтов студентов", "why": "Критический риск: фальсификация экзаменов через AI-генерацию; репутация диплома", "priority": "High", "effect": "Закрытие риска; легитимизация диплома; B2B-USP", "effort": "S", "risks": "152-ФЗ, CAPEX, обучение прокторов", "status": "очередь задач", "owner": "CISO + COO", "deadline": "Q3 2026", "segment": "any", "audience": "b2c", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 5, "comp_id": "C-001"}, {"id": "H-004", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "ИИ и автоматизация", "hypothesis": "MLOps-платформа Синергии (внутренний аналог Vertex AI / SberCloud)", "why": "Без единой ML-платформы нельзя масштабировать AI-tutor, скоринг, CDP", "priority": "Medium", "effect": "TCO ML-разработки -30–40%; срок вывода ×2", "effort": "L", "risks": "Найм 3–5 ML-инженеров, привязка к поставщику", "status": "очередь задач", "owner": "CTO", "deadline": "Q2 2027", "segment": "dpo", "audience": "any", "format": "any", "talent": 10, "budget": 8, "time_score": 7, "risk_score": 5, "comp_id": "C-001"}, {"id": "H-005", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "Продажи и воронки", "hypothesis": "Ежегодное флагманское исследование «EdTech-тренды 2026 для бизнеса» с цитатами CEO топ-10 заказчиков", "why": "Бенчмарк «Мегатренды 2026» = бесплатный магнит лидов для B2B C-уровня", "priority": "High", "effect": "Входящие B2B-лиды +30–50%; CAC -20%", "effort": "M", "risks": "Согласование цитат, юр. проверки, бюджет дизайн", "status": "очередь задач", "owner": "CMO + B2B-директор", "deadline": "Q4 2026", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-001"}, {"id": "H-006", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "Маркетинг и продвижение", "hypothesis": "Гиперперсонализация лендингов на генеративном ИИ (ориентир Newgen LumYn)", "why": "Стандартный лендинг — single message; динамический под сегмент = +20–35% конверсии", "priority": "Medium", "effect": "Конверсия лендинга +20–35%", "effort": "M", "risks": "Качество данных, A/B-инфра, PM-ресурс", "status": "очередь задач", "owner": "CMO", "deadline": "Q1 2027", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 5, "comp_id": "C-001"}, {"id": "H-007", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "Маркетинг и продвижение", "hypothesis": "retention-маркетинг (удерживающие кампании) по выпускникам: AI-куратор предлагает следующий шаг (ДПО, MBA, повышение квалификации)", "why": "LTV-потолок — выпускник, переставший взаимодействовать. AI-куратор закрывает разрыв", "priority": "High", "effect": "Repeat purchase +20–30%; LTV +25–40%", "effort": "M", "risks": "Качество базы alumni, anti-spam", "status": "очередь задач", "owner": "CMO + CRM Lead", "deadline": "Q4 2026", "segment": "vo", "audience": "b2c", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-001"}, {"id": "H-008", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "IT / продукт", "hypothesis": "VR-кампус для 1–2 флагманских направлений — опытный запуск", "why": "Бенчмарк ESA: -20–30% времени обучения через XR", "priority": "Medium", "effect": "NPS +15; ценообразование ×1.5–2; PR", "effort": "L", "risks": "CAPEX оборудование, 3D-контент, методология", "status": "очередь задач", "owner": "CPO + CTO", "deadline": "Q2 2027", "segment": "dpo", "audience": "any", "format": "hybrid", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 5, "comp_id": "C-001"}, {"id": "H-009", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "IT / продукт", "hypothesis": "Цифровой двойник образовательной программы — студент видит траекторию, риск отчисления, рекомендации", "why": "Метафора Газпром нефти: цифровой слой на физический объект. В EdTech = слой на программу", "priority": "High", "effect": "удержание клиентов +10–20%; completion +15–25%", "effort": "M", "risks": "Качество данных LMS, риск false-positive", "status": "очередь задач", "owner": "CPO", "deadline": "Q1 2027", "segment": "dpo", "audience": "b2c", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-001"}, {"id": "H-010", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "IT / продукт", "hypothesis": "Edge-инференс LLM для офлайн-обучения (планшеты студентов в регионах с плохим интернетом)", "why": "Тренд edge-вычислений + расширение географии", "priority": "Low", "effect": "Премиум для корп-заказчиков с режимом security", "effort": "L", "risks": "CAPEX устройства, качество локальных моделей", "status": "очередь задач", "owner": "CTO", "deadline": "Q3 2027", "segment": "dpo", "audience": "b2c", "format": "offline", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 6, "comp_id": "C-001"}, {"id": "H-011", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "Образовательный процесс", "hypothesis": "Иммерсивный AR/VR-тренажёр в одной программе (ориентир ESA)", "why": "Прямая копия успешного кейса ESA, переложенного на профобучение", "priority": "High", "effect": "Время обучения -20–30%; NPS +10", "effort": "M", "risks": "CAPEX, методология, обучение преподавателей", "status": "очередь задач", "owner": "Head of Edu", "deadline": "Q1 2027", "segment": "dpo", "audience": "any", "format": "hybrid", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-001"}, {"id": "H-012", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "Образовательный процесс", "hypothesis": "Адаптивные траектории на ML: персонализация скорости и порядка модулей", "why": "Бенчмарк: «жидкие нейросети» MIT — адаптация при малом числе узлов", "priority": "Medium", "effect": "Completion +20%; NPS +10", "effort": "L", "risks": "Качество данных LMS, методолог. перестройка", "status": "очередь задач", "owner": "Head of Edu + CPO", "deadline": "Q3 2027", "segment": "any", "audience": "any", "format": "any", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 5, "comp_id": "C-001"}, {"id": "H-013", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "CRM и аналитика", "hypothesis": "Единый CDP + Decisioning Engine (ориентир MTS Bank — автономное управление 30% продуктов)", "why": "Один из самых сильных кейсов в документе. Прямой перенос на EdTech", "priority": "High", "effect": "Автономно 20–30% офферов; LTV +15–25%; fraud -10%", "effort": "XL", "risks": "Архитектура интеграций, регуляторика, команда 5–10 чел", "status": "очередь задач", "owner": "CDO + CTO", "deadline": "Q2 2028", "segment": "any", "audience": "any", "format": "any", "talent": 10, "budget": 9, "time_score": 9, "risk_score": 5, "comp_id": "C-001"}, {"id": "H-014", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "CRM и аналитика", "hypothesis": "Predictive отток-модель + опережающий intervention", "why": "Базовый компонент CDP; работает и отдельно", "priority": "High", "effect": "удержание клиентов +5–15%; спасённая выручка ₽сотни млн/год", "effort": "M", "risks": "Качество данных, ML-валидация, тонкая коммуникация", "status": "очередь задач", "owner": "CDO + CRM Lead", "deadline": "Q1 2027", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-001"}, {"id": "H-015", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "Клиентский путь", "hypothesis": "«AI-куратор траектории» — единый персональный ассистент абитуриент → alumni", "why": "Бенчмарк гиперперсонализации Newgen + агентный ИИ", "priority": "High", "effect": "LTV ×1.3–1.5 за 24 мес; NPS +15", "effort": "L", "risks": "Качество модели, методология, риск 'роботизации'", "status": "очередь задач", "owner": "CPO + CMO", "deadline": "Q3 2027", "segment": "any", "audience": "b2c", "format": "any", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 3, "comp_id": "C-001"}, {"id": "H-016", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "Клиентский путь", "hypothesis": "программа адаптации с AI-помощником в первые 30 дней (антидроп-офф)", "why": "Drop-off в первый месяц — крупнейшая утечка удержание клиентов", "priority": "Medium", "effect": "Drop-off -30–50%", "effort": "S", "risks": "Сценарии, интеграция LMS", "status": "очередь задач", "owner": "Head of Edu", "deadline": "Q4 2026", "segment": "dpo", "audience": "any", "format": "any", "talent": 3, "budget": 6, "time_score": 3, "risk_score": 5, "comp_id": "C-001"}, {"id": "H-017", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "Монетизация", "hypothesis": "«Synergy Subscription» — годовая подписка на пул ДПО + AI-tutor + alumni-комьюнити", "why": "Сквозной тренд: переход CAPEX→OPEX (RaaS, CaaS, AIaaS) — для образования = Edu-as-a-Service", "priority": "High", "effect": "Стабилизация revenue; ARPU +20–30%; отток -10–15%", "effort": "L", "risks": "Сложная экономика, каннибализация одиночных продаж", "status": "очередь задач", "owner": "CFO + CPO", "deadline": "Q2 2027", "segment": "dpo", "audience": "any", "format": "any", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 4, "comp_id": "C-001"}, {"id": "H-018", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "Монетизация", "hypothesis": "BNPL/рассрочка с ИИ-скорингом — снизить барьер на премиум-программы", "why": "Бенчмарк ВТБ + смарт-контракты на цифровом рубле", "priority": "Medium", "effect": "Конверсия премиум +15–25%", "effort": "M", "risks": "Финансовый риск, регуляторика, партнёр-банк", "status": "очередь задач", "owner": "CFO + CMO", "deadline": "Q2 2027", "segment": "dpo", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 7, "comp_id": "C-001"}, {"id": "H-019", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "HR / оргструктура", "hypothesis": "Внутренняя AI-Academy для прокачки текущих преподавателей в AI-методологов", "why": "Дефицит ML-кадров; внутреннее обучение быстрее найма", "priority": "Medium", "effect": "Снижение зависимости от внешнего найма", "effort": "M", "risks": "Сопротивление педагогов, бюджет", "status": "очередь задач", "owner": "CHRO + Head of Edu", "deadline": "Q1 2027", "segment": "dpo", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 6, "comp_id": "C-001"}, {"id": "H-020", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "HR / оргструктура", "hypothesis": "Найм 3–5 ML-инженеров на ключевые продуктовые задачи (AI-tutor, MLOps, CDP)", "why": "Без них гипотезы H-001/2/4/13 нереализуемы", "priority": "High", "effect": "Пререкизит для 60% AI-гипотез", "effort": "S", "risks": "Дефицит на рынке, зарплатный разрыв с финтехом", "status": "очередь задач", "owner": "CHRO + CTO", "deadline": "Q3 2026", "segment": "dpo", "audience": "any", "format": "any", "talent": 6, "budget": 3, "time_score": 3, "risk_score": 3, "comp_id": "C-001"}, {"id": "H-021", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "Партнёрства и экосистема", "hypothesis": "Триплетное партнёрство: Синергия + Яндекс/Сбер (LLM) + корп-заказчик — публичный продукт «AI-академия для индустрии»", "why": "Прямая копия модели «АИИ × ГПН × ГПБ × Северсталь»", "priority": "High", "effect": "B2B-лиды +30–50%; чек ×2; PR", "effort": "M", "risks": "Синхронизация трёх сторон, юр. договорённости", "status": "очередь задач", "owner": "CEO + B2B-директор", "deadline": "Q1 2027", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-001"}, {"id": "H-022", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "Партнёрства и экосистема", "hypothesis": "Партнёрство с финтех-поставщик по BNPL/смарт-контрактам", "why": "Бенчмарк ВТБ × цифровой рубль; снижение барьера оплаты", "priority": "Low", "effect": "Новые сегменты студентов", "effort": "M", "risks": "Регуляторика, готовность партнёра", "status": "очередь задач", "owner": "CFO", "deadline": "Q4 2027", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 8, "comp_id": "C-001"}, {"id": "H-023", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "ИИ и автоматизация", "hypothesis": "Защита внутренних AI-моделей от взлома (ориентир UPenn — взлом LLM-роботов): аудит prompt injection, rate limiting, monitoring", "why": "Стандарт хорошего управление; малозатратный быстрые победы", "priority": "Medium", "effect": "Закрытие репутационного риска, compliance", "effort": "S", "risks": "Сложность аудита, м.б. внешний поставщик", "status": "очередь задач", "owner": "CISO + CTO", "deadline": "Q4 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 6, "comp_id": "C-001"}, {"id": "H-024", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "IT / продукт", "hypothesis": "Federated learning для обучения ML на данных корпоративных клиентов без вывоза данных", "why": "Бенчмарк нефтегаз: privacy-preserving ML; в EdTech — sales-аргумент для B2B/B2G", "priority": "Low", "effect": "B2B-преимущество в регулируемых индустриях", "effort": "L", "risks": "Сложность реализации, узкая ниша", "status": "очередь задач", "owner": "CTO + B2B-директор", "deadline": "Q4 2027", "segment": "corporate", "audience": "b2g", "format": "any", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 7, "comp_id": "C-001"}, {"id": "H-025", "date": "2026-05-19", "competitor": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "source": "Мегатренды 2026 (стратегический прогноз, 146 стр)", "block": "Маркетинг и продвижение", "hypothesis": "Цифровые двойники программ в маркетинге — 3D-демо курса до покупки", "why": "Бенчмарк Autodesk Workshop XR; «попробуй до покупки»", "priority": "Medium", "effect": "Конверсия лендинга +10–20%", "effort": "M", "risks": "CAPEX 3D-контент, риск «игрушечности»", "status": "очередь задач", "owner": "CMO + CPO", "deadline": "Q2 2027", "segment": "dpo", "audience": "any", "format": "hybrid", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 5, "comp_id": "C-001"}, {"id": "H-026", "date": "2026-05-20", "competitor": "Альянс ИИ", "source": "ИИ-решения в образовании 2025", "block": "Образовательный процесс", "hypothesis": "Опытный запуск AI-помощника создания методматериалов и лекций (ориентир российских вузов: -90% времени, +85% вариативности)", "why": "Освобождение преподавателей; ускорение запуска новых программ", "priority": "High", "effect": "Освобождение FTE; ускорение запуска программ ×2", "effort": "M", "risks": "Авторские права на контент; качество выхода LLM", "status": "очередь задач", "owner": "CPO + Head of Edu", "deadline": "Q4 2026", "segment": "vo", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-002"}, {"id": "H-027", "date": "2026-05-20", "competitor": "Альянс ИИ", "source": "ИИ-решения в образовании 2025", "block": "ИИ и автоматизация", "hypothesis": "AI-проверка ДЗ и рубежных контролей (ориентир: -80% времени, +18% объективности)", "why": "Снижение нагрузки методистов на 50%+", "priority": "High", "effect": "Снижение нагрузки методистов; стандартизация оценки", "effort": "S", "risks": "Принятие преподавателями; качество модели", "status": "очередь задач", "owner": "Head of Edu", "deadline": "Q3 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 3, "comp_id": "C-002"}, {"id": "H-028", "date": "2026-05-20", "competitor": "Альянс ИИ", "source": "ИИ-решения в образовании 2025", "block": "ИИ и автоматизация", "hypothesis": "AI-детекция использования LLM студентами в ВКР/курсовых (ориентир: до 80% детекции)", "why": "Закрытие репутационного риска по дипломам", "priority": "High", "effect": "Защита легитимности дипломов; B2B-USP", "effort": "S", "risks": "Точность модели; разрешение жалоб", "status": "очередь задач", "owner": "CISO + Head of Edu", "deadline": "Q3 2026", "segment": "spo", "audience": "b2c", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 3, "comp_id": "C-002"}, {"id": "H-029", "date": "2026-05-20", "competitor": "Альянс ИИ", "source": "ИИ-решения в образовании 2025", "block": "Клиентский путь", "hypothesis": "Виртуальный ассистент по обращениям студентов в Telegram/WhatsApp (-35% нагрузки на админ)", "why": "Снижение нагрузки на колл-центр; SLA", "priority": "High", "effect": "Снижение нагрузки колл-центра 30-50%", "effort": "S", "risks": "Интеграция со СУ; качество ответа", "status": "очередь задач", "owner": "COO", "deadline": "Q3 2026", "segment": "any", "audience": "b2c", "format": "online", "talent": 3, "budget": 1, "time_score": 3, "risk_score": 3, "comp_id": "C-002"}, {"id": "H-030", "date": "2026-05-20", "competitor": "Альянс ИИ", "source": "ИИ-решения в образовании 2025", "block": "Образовательный процесс", "hypothesis": "Платформа индивидуальных траекторий (ориентир: +21% успеваемости, +35% актуализации)", "why": "Прямой рост completion rate и NPS", "priority": "High", "effect": "Completion +15-25%; NPS +10", "effort": "L", "risks": "Данные LMS; методология", "status": "очередь задач", "owner": "CPO + Head of Edu", "deadline": "Q1 2027", "segment": "any", "audience": "any", "format": "any", "talent": 7, "budget": 8, "time_score": 7, "risk_score": 3, "comp_id": "C-002"}, {"id": "H-031", "date": "2026-05-20", "competitor": "Альянс ИИ", "source": "ИИ-решения в образовании 2025", "block": "Образовательный процесс", "hypothesis": "Цифровое зеркало преподавателя — анализ речи/эмоций/вовлеченности (+35% вовлеченности молодых)", "why": "Качество преподавания; адаптация новых ×2", "priority": "Medium", "effect": "Качество препод-я; адаптация в 2 раза", "effort": "M", "risks": "Privacy; принятие педагогов", "status": "очередь задач", "owner": "Head of Edu + HR", "deadline": "Q4 2026", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 5, "comp_id": "C-002"}, {"id": "H-032", "date": "2026-05-20", "competitor": "Альянс ИИ", "source": "ИИ-решения в образовании 2025", "block": "Маркетинг и продвижение", "hypothesis": "Мультиязычная AI-генерация контента (рус/англ/кит) для соцсетей и сайта (-65% времени, +25% вовлеченности)", "why": "Снижение расходов на копирайтинг", "priority": "High", "effect": "-65% времени; международный охват", "effort": "S", "risks": "Качество контента; авторское право", "status": "очередь задач", "owner": "CMO", "deadline": "Q3 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 3, "comp_id": "C-002"}, {"id": "H-033", "date": "2026-05-20", "competitor": "Альянс ИИ", "source": "ИИ-решения в образовании 2025", "block": "HR / оргструктура", "hypothesis": "Авто-протоколирование заседаний и комиссий (ориентир: -5.5x времени, -13x трудозатрат)", "why": "Высвобождение секретарей; ускорение решений", "priority": "High", "effect": "-13x трудозатрат на протоколы", "effort": "S", "risks": "Качество транскрипции; конфиденциальность", "status": "очередь задач", "owner": "CHRO + COO", "deadline": "Q3 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 3, "comp_id": "C-002"}, {"id": "H-034", "date": "2026-05-20", "competitor": "Альянс ИИ", "source": "ИИ-решения в образовании 2025", "block": "CRM и аналитика", "hypothesis": "AI-классификация и маршрутизация входящих обращений (×20 скорости)", "why": "Сокращение SLA на инцидентные обращения", "priority": "Medium", "effect": "×20 скорости; снижение SLA", "effort": "S", "risks": "Качество модели на старте", "status": "очередь задач", "owner": "CDO", "deadline": "Q4 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 5, "comp_id": "C-002"}, {"id": "H-035", "date": "2026-05-20", "competitor": "Альянс ИИ", "source": "ИИ-решения в образовании 2025", "block": "HR / оргструктура", "hypothesis": "«AI-академия для учителей» как B2B-продукт для школ и регионов (треть учителей прошли курсы)", "why": "Новый revenue stream; B2G-пайплайн; репутация", "priority": "High", "effect": "Новый revenue stream B2B/B2G", "effort": "M", "risks": "Конкуренция с гос-проектами; продажи в школы", "status": "очередь задач", "owner": "B2B-директор + CMO", "deadline": "Q1 2027", "segment": "school", "audience": "children", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-002"}, {"id": "H-036", "date": "2026-05-20", "competitor": "Capgemini Research Institute", "source": "Reimagining CX 2026", "block": "CRM и аналитика", "hypothesis": "Привязать NPS/CSAT к revenue/удержание клиентов/LTV — модель «CX-метрика → деньги»", "why": "Без неё CX-инвестиции не имеют ROI-кейса", "priority": "High", "effect": "Базис для всех CX-инвестиций", "effort": "S", "risks": "Сложность атрибуции; качество данных", "status": "очередь задач", "owner": "CDO + CFO", "deadline": "Q3 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 4, "comp_id": "C-003"}, {"id": "H-037", "date": "2026-05-20", "competitor": "Capgemini Research Institute", "source": "Reimagining CX 2026", "block": "Клиентский путь", "hypothesis": "Единый путь клиента Map с маркировкой channel friction (только 28% компаний имеют seamless transfer)", "why": "Снижение drop-off на стыках каналов 15-25%", "priority": "High", "effect": "Drop-off -15-25%", "effort": "M", "risks": "Силосная организация; политика", "status": "очередь задач", "owner": "CPO + COO", "deadline": "Q4 2026", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-003"}, {"id": "H-038", "date": "2026-05-20", "competitor": "Capgemini Research Institute", "source": "Reimagining CX 2026", "block": "ИИ и автоматизация", "hypothesis": "Multi-agent CX ecosystem: единая память между AI-агентами продаж/tutor/куратора", "why": "NPS +15; LTV +30-50%; уход от silos", "priority": "High", "effect": "NPS +15; LTV +30-50%", "effort": "XL", "risks": "Сложность архитектуры; data unification", "status": "очередь задач", "owner": "CTO + CDO", "deadline": "Q4 2027", "segment": "dpo", "audience": "any", "format": "any", "talent": 9, "budget": 9, "time_score": 9, "risk_score": 4, "comp_id": "C-003"}, {"id": "H-039", "date": "2026-05-20", "competitor": "Capgemini Research Institute", "source": "Reimagining CX 2026", "block": "ИИ и автоматизация", "hypothesis": "«Privacy-first AI» как часть бренда (81% клиентов в топе, 8% компаний — нет)", "why": "Дифференциация 2-3 года; B2B-преимущество", "priority": "Medium", "effect": "Бренд-позиционирование", "effort": "M", "risks": "Подтверждение тех. реализации; аудит", "status": "очередь задач", "owner": "CISO + CMO", "deadline": "Q1 2027", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 5, "comp_id": "C-003"}, {"id": "H-040", "date": "2026-05-20", "competitor": "Capgemini Research Institute", "source": "Reimagining CX 2026", "block": "Маркетинг и продвижение", "hypothesis": "GEO-стратегия (Generative Engine Optimization): оптимизация под LLM (ChatGPT, GigaChat, Perplexity)", "why": "Опережение при миграции трафика к LLM", "priority": "Medium", "effect": "Защита от миграции трафика к LLM", "effort": "M", "risks": "Новая дисциплина — мало экспертов", "status": "очередь задач", "owner": "CMO", "deadline": "Q1 2027", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 5, "comp_id": "C-003"}, {"id": "H-041", "date": "2026-05-20", "competitor": "Capgemini Research Institute", "source": "Reimagining CX 2026", "block": "Клиентский путь", "hypothesis": "«меняющиеся ожидания» механика: AI определяет контекст и адаптирует тон коммуникации", "why": "NPS +10; конверсия премиум +15%", "priority": "Medium", "effect": "NPS +10; конверсия премиум +15%", "effort": "L", "risks": "Сложность дизайна; качество модели", "status": "очередь задач", "owner": "CPO", "deadline": "Q2 2027", "segment": "any", "audience": "any", "format": "any", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 6, "comp_id": "C-003"}, {"id": "H-042", "date": "2026-05-20", "competitor": "Capgemini Research Institute", "source": "Reimagining CX 2026", "block": "CRM и аналитика", "hypothesis": "Независимый голос клиента (без фильтров B2C-команды) — устранение руководители разрыв восприятия", "why": "Реальная картина CX; раннее обнаружение проблем", "priority": "High", "effect": "Реальная картина CX (разрыв восприятия)", "effort": "S", "risks": "Сопротивление руководителей", "status": "очередь задач", "owner": "CEO + CDO", "deadline": "Q3 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 4, "comp_id": "C-003"}, {"id": "H-043", "date": "2026-05-20", "competitor": "Capgemini Research Institute", "source": "Reimagining CX 2026", "block": "Партнёрства и экосистема", "hypothesis": "Интеграция «спросил курс в LLM → купил» через YandexGPT/GigaChat partnership", "why": "Новый канал продаж; ранний game", "priority": "Low", "effect": "Новый канал продаж", "effort": "M", "risks": "Зависимость от партнёра; SLA", "status": "очередь задач", "owner": "CMO + Партнёрский директор", "deadline": "Q4 2027", "segment": "dpo", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 6, "comp_id": "C-003"}, {"id": "H-044", "date": "2026-05-20", "competitor": "Oliver Wyman × NYSE", "source": "CEO Agenda 2026", "block": "ИИ и автоматизация", "hypothesis": "Доказать 2 AI сценарий применения в production (не опытный запуск) к концу 2026 — ориентир лидеров: 3x ROI", "why": "Защита от разрыв в ИИ-внедрении; кейс для PR/инвесторов", "priority": "High", "effect": "Бенчмарк лидеров 3x ROI", "effort": "M", "risks": "Дисциплина исполнения; ресурсы", "status": "очередь задач", "owner": "CTO + CPO", "deadline": "Q4 2026", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-004"}, {"id": "H-045", "date": "2026-05-20", "competitor": "Oliver Wyman × NYSE", "source": "CEO Agenda 2026", "block": "Партнёрства и экосистема", "hypothesis": "M&A AI-EdTech-стартапа с командой 5-15 чел.", "why": "Покупка скорости; быстрое заполнение gap", "priority": "Medium", "effect": "Покупка скорости; pre-acquired capability", "effort": "L", "risks": "Регуляторика M&A; due diligence", "status": "очередь задач", "owner": "CEO + CFO", "deadline": "Q3 2027", "segment": "any", "audience": "any", "format": "any", "talent": 7, "budget": 10, "time_score": 7, "risk_score": 7, "comp_id": "C-004"}, {"id": "H-046", "date": "2026-05-20", "competitor": "Oliver Wyman × NYSE", "source": "CEO Agenda 2026", "block": "IT / продукт", "hypothesis": "Стандарт «опытный запуск живёт максимум 6 мес, потом kill или scale» — устранить «вечные опытные запуски»", "why": "Дисциплина команд; снижение распыления", "priority": "High", "effect": "Дисциплина продуктовых команд", "effort": "S", "risks": "Принятие команд; политика", "status": "очередь задач", "owner": "CPO + CTO", "deadline": "Q3 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 3, "comp_id": "C-004"}, {"id": "H-047", "date": "2026-05-20", "competitor": "Oliver Wyman × NYSE", "source": "CEO Agenda 2026", "block": "HR / оргструктура", "hypothesis": "Переориентировать ВПО+ДПО на повышение квалификации 25-40 летних (среднего уровня)", "why": "Структурный сдвиг под рынок 2026-2030", "priority": "High", "effect": "Сдвиг продуктового портфеля под среднего уровня", "effort": "XL", "risks": "Каннибализация текущих программ; внутренняя политика", "status": "очередь задач", "owner": "CEO + Head of Edu", "deadline": "Q4 2027", "segment": "dpo", "audience": "any", "format": "any", "talent": 9, "budget": 9, "time_score": 9, "risk_score": 3, "comp_id": "C-004"}, {"id": "H-048", "date": "2026-05-20", "competitor": "Oliver Wyman × NYSE", "source": "CEO Agenda 2026", "block": "Монетизация", "hypothesis": "самофинансируемый AI: оптимизация 10-15% OPEX через AI → реинвест в AI-продукт", "why": "CAPEX-free трансформация", "priority": "High", "effect": "CAPEX-free трансформация", "effort": "M", "risks": "Сопротивление команд при оптимизации", "status": "очередь задач", "owner": "CFO + COO", "deadline": "Q1 2027", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 8, "time_score": 5, "risk_score": 4, "comp_id": "C-004"}, {"id": "H-049", "date": "2026-05-20", "competitor": "Oliver Wyman × NYSE", "source": "CEO Agenda 2026", "block": "Партнёрства и экосистема", "hypothesis": "Гео-экспансия в ближнее зарубежье (Беларусь, Казахстан, Узбекистан)", "why": "Новый revenue stream; защита от насыщения", "priority": "Medium", "effect": "Новый revenue stream СНГ", "effort": "L", "risks": "Локализация; регуляторика", "status": "очередь задач", "owner": "B2B-директор", "deadline": "Q1 2028", "segment": "any", "audience": "any", "format": "any", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 7, "comp_id": "C-004"}, {"id": "H-050", "date": "2026-05-20", "competitor": "Oliver Wyman × NYSE", "source": "CEO Agenda 2026", "block": "HR / оргструктура", "hypothesis": "Quarterly strategy выездная стратегическая сессия с обязательным AI-deep dive", "why": "Стратегический ритм; alignment руководства", "priority": "Medium", "effect": "Управленческая дисциплина", "effort": "S", "risks": "Календарь руководства", "status": "очередь задач", "owner": "CEO", "deadline": "Q3 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 5, "comp_id": "C-004"}, {"id": "H-051", "date": "2026-05-20", "competitor": "ФРИИ × Контур", "source": "Архитектура роста 2026", "block": "Монетизация", "hypothesis": "Формализовать политику распределения свободного денежного потока (только 24% имеют)", "why": "Снижение конфликтности; ясность реинвестиций", "priority": "High", "effect": "Снижение acceleration риска", "effort": "S", "risks": "Согласование с акционерами", "status": "очередь задач", "owner": "CFO + CEO", "deadline": "Q3 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 3, "comp_id": "C-005"}, {"id": "H-052", "date": "2026-05-20", "competitor": "ФРИИ × Контур", "source": "Архитектура роста 2026", "block": "CRM и аналитика", "hypothesis": "Дашборд решений с %-реализации (ориентир: только 27% реализуют 80%+)", "why": "Резкое улучшение execution", "priority": "High", "effect": "Execution rate +30-50%", "effort": "S", "risks": "Принятие топ-команды", "status": "очередь задач", "owner": "COO", "deadline": "Q3 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 3, "comp_id": "C-005"}, {"id": "H-053", "date": "2026-05-20", "competitor": "ФРИИ × Контур", "source": "Архитектура роста 2026", "block": "HR / оргструктура", "hypothesis": "Ритм коллегиальных решений (еженедельный/ежемесячный) — закрыть «62% решают в одиночку»", "why": "Снижение риска концентрации на CEO", "priority": "High", "effect": "Снижение операционного риска", "effort": "S", "risks": "Согласование командного календаря", "status": "очередь задач", "owner": "CEO", "deadline": "Q3 2026", "segment": "any", "audience": "b2b", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 3, "comp_id": "C-005"}, {"id": "H-054", "date": "2026-05-20", "competitor": "ФРИИ × Контур", "source": "Архитектура роста 2026", "block": "Монетизация", "hypothesis": "Treasury из «подушки» в «рабочий актив»: депозиты + ОФЗ", "why": "Доход с резерва 12-15% годовых", "priority": "Medium", "effect": "Доход с резерва 12-15%/год", "effort": "S", "risks": "Согласование с CFO; привязка рисков", "status": "очередь задач", "owner": "CFO", "deadline": "Q4 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 5, "comp_id": "C-005"}, {"id": "H-055", "date": "2026-05-20", "competitor": "ФРИИ × Контур", "source": "Архитектура роста 2026", "block": "Монетизация", "hypothesis": "Переход к повторяемой модели дохода — годовые подписки/корп-пакеты (продолжение H-017)", "why": "Маржа 15%+ в разы чаще у recurring 20%+", "priority": "High", "effect": "Структурный источник роста устойчивости", "effort": "L", "risks": "Каннибализация одиночных продаж; коммуникация", "status": "очередь задач", "owner": "CFO + CPO", "deadline": "Q2 2027", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 3, "comp_id": "C-005"}, {"id": "H-056", "date": "2026-05-20", "competitor": "ФРИИ × Контур", "source": "Архитектура роста 2026", "block": "IT / продукт", "hypothesis": "«B2B-академия для C-уровня в пересборке» — продукт для CEO/CTO в трансформации", "why": "Премиум-чек; новый сегмент", "priority": "Medium", "effect": "Премиум-чек B2B; новый сегмент", "effort": "L", "risks": "Длинные сделки; сложный продукт", "status": "очередь задач", "owner": "B2B-директор", "deadline": "Q2 2027", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 6, "comp_id": "C-005"}, {"id": "H-057", "date": "2026-05-20", "competitor": "CB Insights", "source": "State of AI Q1 2026", "block": "ИИ и автоматизация", "hypothesis": "Стратегия «fine-tuning + RAG поверх готовых LLM» (отказ от обучения собственных frontier)", "why": "CAPEX -100x; ускорение срок вывода", "priority": "High", "effect": "CAPEX -100x; ускорение срок вывода", "effort": "S", "risks": "привязка к поставщику; качество для домен", "status": "очередь задач", "owner": "CTO", "deadline": "Q3 2026", "segment": "dpo", "audience": "any", "format": "any", "talent": 3, "budget": 6, "time_score": 3, "risk_score": 3, "comp_id": "C-006"}, {"id": "H-058", "date": "2026-05-20", "competitor": "CB Insights", "source": "State of AI Q1 2026", "block": "IT / продукт", "hypothesis": "Open-source agent-frameworks (LangChain, AutoGen) для всех AI-агентов", "why": "срок вывода 6мес → 4-6 нед", "priority": "High", "effect": "срок вывода по агентам ×4 быстрее", "effort": "S", "risks": "Поддержка open-source; security", "status": "очередь задач", "owner": "CTO", "deadline": "Q3 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 3, "comp_id": "C-006"}, {"id": "H-059", "date": "2026-05-20", "competitor": "CB Insights", "source": "State of AI Q1 2026", "block": "Партнёрства и экосистема", "hypothesis": "M&A-скаутинг: список 10 российских AI-EdTech-стартапов на $0.5-3M revenue", "why": "Подготовка к покупке скорости", "priority": "Medium", "effect": "поток M&A", "effort": "M", "risks": "Скаутинг как функция; ресурс", "status": "очередь задач", "owner": "CEO + B2B-директор", "deadline": "Q1 2027", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 8, "time_score": 5, "risk_score": 5, "comp_id": "C-006"}, {"id": "H-060", "date": "2026-05-20", "competitor": "CB Insights", "source": "State of AI Q1 2026", "block": "Партнёрства и экосистема", "hypothesis": "Глубокое партнёрство с Сбер/Яндекс/VK по AI-инфраструктуре — приоритизировать одного", "why": "Доступ к моделям/данным/R&D", "priority": "Medium", "effect": "Доступ к инфра + бренд", "effort": "M", "risks": "привязка к поставщику", "status": "очередь задач", "owner": "CTO + Партнёрский", "deadline": "Q1 2027", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 5, "comp_id": "C-006"}, {"id": "H-061", "date": "2026-05-20", "competitor": "CB Insights", "source": "State of AI Q1 2026", "block": "Образовательный процесс", "hypothesis": "Robotics-as-a-Service партнёрство для инженерных программ Синергии", "why": "Уникальное предложение в инженерных", "priority": "Low", "effect": "Премиум-ценообразование инженерных", "effort": "L", "risks": "CAPEX тренажёров; рынок узкий", "status": "очередь задач", "owner": "Head of Edu", "deadline": "Q3 2027", "segment": "dpo", "audience": "any", "format": "any", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 6, "comp_id": "C-006"}, {"id": "H-062", "date": "2026-05-20", "competitor": "CB Insights", "source": "AI 100 — 2026", "block": "HR / оргструктура", "hypothesis": "Создать роль «Head of AI Partnerships / Corp Dev» — скаутинг M&A и партнёрств", "why": "Без неё скаутинг виснет", "priority": "Medium", "effect": "поток M&A/партнёрств", "effort": "S", "risks": "Найм; редкая роль на рынке", "status": "очередь задач", "owner": "CEO + CHRO", "deadline": "Q4 2026", "segment": "any", "audience": "any", "format": "any", "talent": 6, "budget": 6, "time_score": 3, "risk_score": 5, "comp_id": "C-007"}, {"id": "H-063", "date": "2026-05-20", "competitor": "CB Insights", "source": "AI 100 — 2026", "block": "Партнёрства и экосистема", "hypothesis": "Шорт-лист 10-15 компаний из AI 100 → outreach по 3 наиболее релевантным", "why": "Подготовка партнёрств/M&A", "priority": "Medium", "effect": "поток качественных партнёров", "effort": "S", "risks": "Геополитика; цикл outreach", "status": "очередь задач", "owner": "B2B-директор", "deadline": "Q4 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 5, "comp_id": "C-007"}, {"id": "H-064", "date": "2026-05-20", "competitor": "CB Insights", "source": "AI 100 — 2026", "block": "ИИ и автоматизация", "hypothesis": "Построить «AI EdTech 100» — внутренний рейтинг релевантных компаний", "why": "Внутренний скаутинг-инструмент", "priority": "Low", "effect": "Внутренний инструмент", "effort": "L", "risks": "Аналитический ресурс", "status": "очередь задач", "owner": "CDO", "deadline": "Q3 2027", "segment": "any", "audience": "any", "format": "any", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 6, "comp_id": "C-007"}, {"id": "H-065", "date": "2026-05-20", "competitor": "МИК × МВФ", "source": "VC России Итоги 2025", "block": "Партнёрства и экосистема", "hypothesis": "Активное участие в МИК-программах: резидент, exhibitor, panel-speaker", "why": "Бренд + сигнал для стартапов", "priority": "Low", "effect": "PR + сигнал для стартапов", "effort": "S", "risks": "Время руководителей", "status": "очередь задач", "owner": "CMO + B2B-директор", "deadline": "Q3 2026", "segment": "dpo", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 6, "comp_id": "C-008"}, {"id": "H-066", "date": "2026-05-20", "competitor": "МИК × МВФ", "source": "VC России Итоги 2025", "block": "Монетизация", "hypothesis": "CVC Synergy Ventures на $5-10M для AI-EdTech (seed/Round A)", "why": "Стратегические покупки за дёшево", "priority": "Medium", "effect": "Pre-acquired capabilities", "effort": "XL", "risks": "Согласование акционеров; регуляторика CVC", "status": "очередь задач", "owner": "CEO + CFO", "deadline": "Q4 2027", "segment": "any", "audience": "any", "format": "any", "talent": 9, "budget": 10, "time_score": 9, "risk_score": 7, "comp_id": "C-008"}, {"id": "H-067", "date": "2026-05-20", "competitor": "МИК × МВФ", "source": "VC России Итоги 2025", "block": "Образовательный процесс", "hypothesis": "Партнёрство с МИК для запуска «AI for founders» — программа для стартаперов", "why": "Новый сегмент клиентов; thought leadership", "priority": "Low", "effect": "Новый сегмент клиентов", "effort": "M", "risks": "Соглашение с МИК; программа", "status": "очередь задач", "owner": "Head of Edu + B2B", "deadline": "Q2 2027", "segment": "dpo", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 6, "comp_id": "C-008"}, {"id": "H-068", "date": "2026-05-20", "competitor": "РАЭК", "source": "Экономика Рунета 2025", "block": "Маркетинг и продвижение", "hypothesis": "Опытный запуск «продажа короткого курса через короткое видео в Wibes/VK Ритм»", "why": "Новый канал лидогенерации; short decision-loop", "priority": "Medium", "effect": "Тест нового канала", "effort": "M", "risks": "Регуляторика рекламы; SDK", "status": "очередь задач", "owner": "CMO + CPO", "deadline": "Q4 2026", "segment": "dpo", "audience": "any", "format": "online", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 7, "comp_id": "C-009"}, {"id": "H-069", "date": "2026-05-20", "competitor": "РАЭК", "source": "Экономика Рунета 2025", "block": "Партнёрства и экосистема", "hypothesis": "Дифференцированное партнёрство Яндекс (глубокое) + VK (широкое)", "why": "Хеджирование риска", "priority": "Medium", "effect": "Reach + AI-инфра", "effort": "M", "risks": "Двойная ресурсная нагрузка", "status": "очередь задач", "owner": "Партнёрский", "deadline": "Q1 2027", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 5, "comp_id": "C-009"}, {"id": "H-070", "date": "2026-05-20", "competitor": "РАЭК", "source": "Экономика Рунета 2025", "block": "Партнёрства и экосистема", "hypothesis": "Стать «образовательным партнёром VK Tech» для B2B-обучения", "why": "B2B-канал; узкая ниша; высокий чек", "priority": "Medium", "effect": "B2B-канал премиальный", "effort": "M", "risks": "Согласование позиционирования", "status": "очередь задач", "owner": "B2B-директор", "deadline": "Q1 2027", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 5, "comp_id": "C-009"}, {"id": "H-071", "date": "2026-05-20", "competitor": "РАЭК", "source": "Экономика Рунета 2025", "block": "HR / оргструктура", "hypothesis": "Сценарное планирование на 3 макросценария Рунета 2026 (оптим/консерв/пессим)", "why": "Стратегическая дисциплина", "priority": "Medium", "effect": "Готовность к шокам", "effort": "S", "risks": "Время руководства", "status": "очередь задач", "owner": "CEO + CFO", "deadline": "Q4 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 5, "comp_id": "C-009"}, {"id": "H-072", "date": "2026-05-22", "competitor": "СберУниверситет", "source": "Индекс развития корпоративного обучения 2025-26", "block": "Партнёрства и экосистема", "hypothesis": "Запустить «Synergy Corporate Index» — российский ответ индексу СберУниверситета (50 крупнейших компаний)", "why": "Захват экспертного статуса; источник B2B-лидов C-уровня", "priority": "High", "effect": "Бренд + источник B2B-лидов", "effort": "L", "risks": "Большие исследовательские затраты; сопротивление компаний-участников", "status": "Очередь задач", "owner": "CMO + Стратегический офис", "deadline": "II кв. 2027", "segment": "corporate", "audience": "b2b", "format": "hybrid", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 4, "comp_id": "C-010"}, {"id": "H-073", "date": "2026-05-22", "competitor": "СберУниверситет", "source": "Индекс развития корпоративного обучения 2025-26", "block": "IT / продукт", "hypothesis": "LMS-as-a-Service + методология для среднего бизнеса (кластер I — выручка 25-200 млрд)", "why": "Новый сегмент; маржа 40-60%", "priority": "High", "effect": "Новый revenue stream; маржа 40-60%", "effort": "L", "risks": "Конкуренция с iSpring, GetCourse; SLA", "status": "Очередь задач", "owner": "CPO + CTO", "deadline": "II кв. 2027", "segment": "any", "audience": "any", "format": "online", "talent": 7, "budget": 8, "time_score": 7, "risk_score": 3, "comp_id": "C-010"}, {"id": "H-074", "date": "2026-05-22", "competitor": "СберУниверситет", "source": "Индекс развития корпоративного обучения 2025-26", "block": "Образовательный процесс", "hypothesis": "ИИ-помощник методолога T&D как B2B-продукт (48% корп-компаний внедряют ИИ-дизайн курсов)", "why": "Прямой ответ на спрос рынка", "priority": "High", "effect": "Тиражируемый B2B-продукт", "effort": "M", "risks": "Качество модели для разных индустрий", "status": "Очередь задач", "owner": "CPO + Head of Edu", "deadline": "IV кв. 2026", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-010"}, {"id": "H-075", "date": "2026-05-22", "competitor": "СберУниверситет", "source": "Индекс развития корпоративного обучения 2025-26", "block": "Партнёрства и экосистема", "hypothesis": "Telegram/закрытое сообщество для C-уровня T&D-руководителей крупных компаний РФ", "why": "Нетворк-эффект; обмен опытом; пайплайн", "priority": "Medium", "effect": "Сетевой эффект для B2B", "effort": "M", "risks": "Модерация; время руководителей", "status": "Очередь задач", "owner": "B2B-директор", "deadline": "IV кв. 2026", "segment": "any", "audience": "b2b", "format": "online", "talent": 5, "budget": 3, "time_score": 5, "risk_score": 5, "comp_id": "C-010"}, {"id": "H-076", "date": "2026-05-22", "competitor": "СберУниверситет", "source": "Индекс развития корпоративного обучения 2025-26", "block": "Образовательный процесс", "hypothesis": "Премиальный аудит «T&D-зрелость клиента + дорожная карта 18 мес»", "why": "Чек 5-15 млн на компанию; маржа 50%+", "priority": "Medium", "effect": "Премиум-продукт высокого чека", "effort": "M", "risks": "Сложный sales; долгий цикл", "status": "Очередь задач", "owner": "B2B-директор", "deadline": "I кв. 2027", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 6, "comp_id": "C-010"}, {"id": "H-077", "date": "2026-05-22", "competitor": "СберУниверситет", "source": "Индекс развития корпоративного обучения 2025-26", "block": "Образовательный процесс", "hypothesis": "Каталог диалоговых ИИ-тренажёров под отраслевые сценарии (продажи, переговоры, аттестация)", "why": "Тиражируемый продукт; B2B", "priority": "High", "effect": "Прямая монетизация; тиражируемость", "effort": "M", "risks": "Качество диалоговых сценариев; контент", "status": "Очередь задач", "owner": "CPO", "deadline": "I кв. 2027", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-010"}, {"id": "H-078", "date": "2026-05-22", "competitor": "СберУниверситет", "source": "Индекс развития корпоративного обучения 2025-26", "block": "HR / оргструктура", "hypothesis": "Услуга «ИИ-методолог на аутсорсе» — для компаний без внутренних кадров T&D", "why": "Закрывает главный барьер рынка", "priority": "Medium", "effect": "Новый сервис; нишевый", "effort": "M", "risks": "Требует квалифицированных методологов", "status": "Очередь задач", "owner": "Head of Edu", "deadline": "I кв. 2027", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 5, "comp_id": "C-010"}, {"id": "H-079", "date": "2026-05-22", "competitor": "ИСИЭЗ НИУ ВШЭ", "source": "ИИ в российской науке", "block": "Образовательный процесс", "hypothesis": "Курс «ИИ для исследователя» (40-60 ак. часов) для аспирантов, научных сотрудников и преподавателей", "why": "Новый сегмент: B2B/B2G каналы (НИИ, вузы, R&D)", "priority": "High", "effect": "Новый продуктовый сегмент", "effort": "M", "risks": "Преподаватели с PhD + ИИ-опытом — редкие", "status": "Очередь задач", "owner": "Head of Edu", "deadline": "I кв. 2027", "segment": "vo", "audience": "b2g", "format": "any", "talent": 8, "budget": 5, "time_score": 5, "risk_score": 3, "comp_id": "C-011"}, {"id": "H-080", "date": "2026-05-22", "competitor": "ИСИЭЗ НИУ ВШЭ", "source": "ИИ в российской науке", "block": "Партнёрства и экосистема", "hypothesis": "Совместная публикация с ИСИЭЗ ВШЭ (методички, серии вебинаров) для экспертного статуса в науке", "why": "Бренд + B2G-каналы (Минобрнауки, РНФ)", "priority": "Medium", "effect": "Экспертный статус в науке", "effort": "L", "risks": "Согласование с ВШЭ; длительные циклы", "status": "Очередь задач", "owner": "Стратегический офис", "deadline": "II кв. 2027", "segment": "any", "audience": "b2g", "format": "any", "talent": 7, "budget": 5, "time_score": 7, "risk_score": 5, "comp_id": "C-011"}, {"id": "H-081", "date": "2026-05-22", "competitor": "ИСИЭЗ НИУ ВШЭ", "source": "ИИ в российской науке", "block": "Образовательный процесс", "hypothesis": "Модуль «ИИ-этика и научная честность» в действующие магистерские и аспирантские программы", "why": "Соответствие новым ожиданиям науки", "priority": "Medium", "effect": "Differentiation программ", "effort": "S", "risks": "Методологическая разработка", "status": "Очередь задач", "owner": "Head of Edu", "deadline": "IV кв. 2026", "segment": "vo", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 5, "comp_id": "C-011"}, {"id": "H-082", "date": "2026-05-22", "competitor": "ИСИЭЗ НИУ ВШЭ", "source": "ИИ в российской науке", "block": "HR / оргструктура", "hypothesis": "Внутренний курс «ИИ для преподавателя-исследователя» для штатных преподавателей Синергии", "why": "Двойной эффект: компетенция + B2B-продукт", "priority": "High", "effect": "Внутренняя компетенция + продукт", "effort": "S", "risks": "Сопротивление традиционных преподавателей", "status": "Очередь задач", "owner": "CHRO + Head of Edu", "deadline": "IV кв. 2026", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 4, "comp_id": "C-011"}, {"id": "H-083", "date": "2026-05-22", "competitor": "ПАО Сбербанк", "source": "AI-Disrupt PDLC (whitepaper)", "block": "IT / продукт", "hypothesis": "ИИ-помощник разработчика (Copilot или аналог) для команды LMS — пилот на 5-10 разработчиков", "why": "Производительность +20-30%", "priority": "High", "effect": "Производительность разработчиков", "effort": "S", "risks": "Security; интеграция с pipelines", "status": "Очередь задач", "owner": "CTO", "deadline": "IV кв. 2026", "segment": "any", "audience": "any", "format": "online", "talent": 3, "budget": 4, "time_score": 3, "risk_score": 3, "comp_id": "C-012"}, {"id": "H-084", "date": "2026-05-22", "competitor": "ПАО Сбербанк", "source": "AI-Disrupt PDLC (whitepaper)", "block": "HR / оргструктура", "hypothesis": "Пилот Tiny Teams для подготовки методматериалов: 3 чел + ИИ-агенты вместо команды 8-10", "why": "Производительность +50-100%; снижение FTE", "priority": "High", "effect": "Производительность +50-100%", "effort": "M", "risks": "Сопротивление команды; качество результата", "status": "Очередь задач", "owner": "Head of Edu", "deadline": "I кв. 2027", "segment": "any", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 4, "comp_id": "C-012"}, {"id": "H-085", "date": "2026-05-22", "competitor": "ПАО Сбербанк", "source": "AI-Disrupt PDLC (whitepaper)", "block": "IT / продукт", "hypothesis": "Аудит готовности процессов разработки Синергии к AI-Disrupt PDLC", "why": "Дорожная карта IT-трансформации", "priority": "Medium", "effect": "Понимание точки старта", "effort": "S", "risks": "Согласование с командой; время", "status": "Очередь задач", "owner": "CTO", "deadline": "IV кв. 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 5, "comp_id": "C-012"}, {"id": "H-086", "date": "2026-05-22", "competitor": "ПАО Сбербанк", "source": "AI-Disrupt PDLC (whitepaper)", "block": "Образовательный процесс", "hypothesis": "B2B-курс «AI-Disrupt разработка для российских IT-команд»", "why": "Новый продукт для CIO/CTO", "priority": "Medium", "effect": "Новый B2B-продукт; премиум", "effort": "M", "risks": "Методология не до конца проверена", "status": "Очередь задач", "owner": "B2B-директор", "deadline": "II кв. 2027", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 5, "comp_id": "C-012"}, {"id": "H-087", "date": "2026-05-22", "competitor": "ПАО Сбербанк", "source": "AI-Disrupt PDLC (whitepaper)", "block": "IT / продукт", "hypothesis": "Внутренняя IDP (Integrated Development Platform) с агентами — горизонт 18-24 мес", "why": "Стратегическая инвестиция", "priority": "Low", "effect": "Глубокая IT-трансформация", "effort": "XL", "risks": "Огромные инвестиции; high risk", "status": "Очередь задач", "owner": "CTO", "deadline": "IV кв. 2027", "segment": "any", "audience": "any", "format": "any", "talent": 9, "budget": 10, "time_score": 9, "risk_score": 7, "comp_id": "C-012"}, {"id": "H-088", "date": "2026-05-22", "competitor": "Kama Flow", "source": "Рынок робототехники в России и мире 2026", "block": "Образовательный процесс", "hypothesis": "Трек «Инженер промышленной автоматизации» (СПО + ДПО) с партнёром — российским производителем роботов", "why": "Новый отраслевой продукт; B2G/B2B", "priority": "Medium", "effect": "Новый отраслевой продукт", "effort": "L", "risks": "Длительное лицензирование СПО; CAPEX тренажёров", "status": "Очередь задач", "owner": "Head of Edu + B2B", "deadline": "II кв. 2027", "segment": "spo", "audience": "b2g", "format": "any", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 7, "comp_id": "C-013"}, {"id": "H-089", "date": "2026-05-22", "competitor": "Kama Flow", "source": "Рынок робототехники в России и мире 2026", "block": "Партнёрства и экосистема", "hypothesis": "Партнёрство с 1-2 российскими производителями роботов для совместных программ", "why": "Кейсы + бренд + B2B-канал", "priority": "Low", "effect": "Опыт + бренд", "effort": "M", "risks": "Узкий рынок; выбор партнёра", "status": "Очередь задач", "owner": "Партнёрский", "deadline": "I кв. 2027", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 6, "comp_id": "C-013"}, {"id": "H-090", "date": "2026-05-22", "competitor": "McKinsey & Company", "source": "McKinsey Quarterly Q2 2026", "block": "Образовательный процесс", "hypothesis": "Курс «Courageous Leadership» для C-уровня российских корпораций", "why": "Премиальный B2B-продукт", "priority": "Medium", "effect": "Чек 500тыс-1.5млн на участника", "effort": "M", "risks": "Конкуренция с McKinsey, BCG, Bain", "status": "Очередь задач", "owner": "B2B-директор", "deadline": "II кв. 2027", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 5, "budget": 8, "time_score": 5, "risk_score": 5, "comp_id": "C-014"}, {"id": "H-091", "date": "2026-05-22", "competitor": "McKinsey & Company", "source": "McKinsey Quarterly Q2 2026", "block": "HR / оргструктура", "hypothesis": "Внутреннее: добавить «Courage» как KPI в performance review C-команды", "why": "Культурное усиление лидерства", "priority": "Medium", "effect": "Культура лидерства", "effort": "S", "risks": "Subjective KPI; resistance", "status": "Очередь задач", "owner": "CEO + CHRO", "deadline": "IV кв. 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 5, "comp_id": "C-014"}, {"id": "H-092", "date": "2026-05-22", "competitor": "McKinsey & Company", "source": "McKinsey Quarterly Q2 2026", "block": "Образовательный процесс", "hypothesis": "Мини-курс «Квантовые вычисления для бизнеса» (24-36 ч) в каталог ДПО", "why": "Узкая ниша; имиджевый эффект", "priority": "Low", "effect": "Имиджевый эффект; узкий спрос", "effort": "M", "risks": "Очень узкая аудитория", "status": "Очередь задач", "owner": "Head of Edu", "deadline": "III кв. 2027", "segment": "dpo", "audience": "any", "format": "any", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 6, "comp_id": "C-014"}, {"id": "H-093", "date": "2026-05-22", "competitor": "McKinsey & Company", "source": "McKinsey Quarterly Q2 2026", "block": "Образовательный процесс", "hypothesis": "AI-литбез (1 день) для членов Советов директоров российских компаний", "why": "Бенчмарк MIT: +10.9 п.п. ROE", "priority": "High", "effect": "Премиальный B2B-формат, узкая аудитория", "effort": "S", "risks": "Сложный sales для C-suite", "status": "Очередь задач", "owner": "B2B-директор", "deadline": "IV кв. 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 4, "comp_id": "C-014"}, {"id": "H-094", "date": "2026-05-22", "competitor": "Munich Re × ERGO", "source": "Insurance Tech Radar 2026", "block": "IT / продукт", "hypothesis": "Методология «Edu Tech Radar» — ежеквартальный документ управления тех. портфелем", "why": "Управление портфелем; PR-актив", "priority": "Medium", "effect": "Управление портфелем + PR", "effort": "S", "risks": "Дисциплина обновления; согласование", "status": "Очередь задач", "owner": "CTO", "deadline": "IV кв. 2026", "segment": "any", "audience": "any", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 5, "comp_id": "C-015"}, {"id": "H-095", "date": "2026-05-22", "competitor": "Munich Re × ERGO", "source": "Insurance Tech Radar 2026", "block": "ИИ и автоматизация", "hypothesis": "Synthetic Data для обучения ИИ-tutor — анонимизированные сценарии «вопрос-ответ»", "why": "Privacy-безопасное обучение моделей", "priority": "Medium", "effect": "Снятие privacy-рисков", "effort": "M", "risks": "Сложность валидации синтетических данных", "status": "Очередь задач", "owner": "CDO", "deadline": "I кв. 2027", "segment": "dpo", "audience": "any", "format": "online", "talent": 5, "budget": 5, "time_score": 5, "risk_score": 6, "comp_id": "C-015"}, {"id": "H-096", "date": "2026-05-22", "competitor": "Munich Re × ERGO", "source": "Insurance Tech Radar 2026", "block": "Партнёрства и экосистема", "hypothesis": "Открытые API Синергии: корп-LMS обращается к курсам через API (подписка)", "why": "Новый B2B-канал; revenue stream", "priority": "Medium", "effect": "Новый канал монетизации", "effort": "M", "risks": "SLA; стоимость поддержки API", "status": "Очередь задач", "owner": "CPO + CTO", "deadline": "II кв. 2027", "segment": "corporate", "audience": "b2b", "format": "online", "talent": 5, "budget": 6, "time_score": 5, "risk_score": 5, "comp_id": "C-015"}, {"id": "H-097", "date": "2026-05-22", "competitor": "Бенедикт Эванс", "source": "AI Eats The World (май 2026)", "block": "Образовательный процесс", "hypothesis": "Обновить продуктовый каталог под профессии 2028+ — пересборка 10-15 топ-программ", "why": "Защита от размывания продукта", "priority": "High", "effect": "Стратегическая защита", "effort": "L", "risks": "Каннибализация старых программ", "status": "Очередь задач", "owner": "CPO + Head of Edu", "deadline": "II кв. 2027", "segment": "dpo", "audience": "any", "format": "any", "talent": 7, "budget": 7, "time_score": 7, "risk_score": 3, "comp_id": "C-016"}, {"id": "H-098", "date": "2026-05-22", "competitor": "Бенедикт Эванс", "source": "AI Eats The World (май 2026)", "block": "Маркетинг и продвижение", "hypothesis": "Серия публикаций «Что для нас значит платформенный сдвиг ИИ» с цитатами лидеров", "why": "Thought leadership + B2B-лиды", "priority": "Medium", "effect": "Бренд + лиды", "effort": "M", "risks": "Сложность регулярных публикаций", "status": "Очередь задач", "owner": "CMO", "deadline": "I кв. 2027", "segment": "corporate", "audience": "b2b", "format": "any", "talent": 5, "budget": 6, "time_score": 5, "risk_score": 6, "comp_id": "C-016"}, {"id": "H-099", "date": "2026-05-22", "competitor": "Бенедикт Эванс", "source": "AI Eats The World (май 2026)", "block": "ИИ и автоматизация", "hypothesis": "Стратегический документ «Синергия в эпоху ИИ: 4 типа влияния» для C-уровня", "why": "Чёткое видение для совета", "priority": "Medium", "effect": "Стратегическое видение", "effort": "S", "risks": "Время руководства", "status": "Очередь задач", "owner": "Стратегический офис", "deadline": "IV кв. 2026", "segment": "any", "audience": "b2b", "format": "any", "talent": 3, "budget": 3, "time_score": 3, "risk_score": 5, "comp_id": "C-016"}], "competitors": [{"id": "C-001", "name": "АИИ × Газпром нефть × Газпромбанк × Северсталь", "segment": "Промышленность / Финтех / стратегический прогноз", "doc_type": "Стратегическое исследование «Мегатренды 2026»", "doc_date": "2025", "analysis_date": "2026-05-19", "hyp_count": 25, "high_count": 13, "memo_link": "02_Reports/2026-05-19_Megatrends_2026.docx", "notes": "Не EdTech, но релевантный стратегический прогноз: 9 мегатрендов с фокусом на ИИ, цифровые двойники, AR/VR, Zero Trust, biometric — все применимы к Синергии.", "short_name": "АИИ × ГПН × ГПБ × Северсталь", "short_doc": "Мегатренды 2026", "icon": "📊", "pages": "146 стр", "badge": "Стратегический прогноз", "tldr": ["Документ - не EdTech-конкурент, а стратегический прогноз Газпром нефти, Газпромбанка и Северстали. Использовать как карту технологических ставок 18-36 мес.", "Главный тренд для Синергии — «Широкая имплементация ИИ в бизнес-процессы». 78% компаний внедрили ИИ; кто отстаёт — теряет темп.", "Цифровые двойники + AR/VR/XR — 86% производственных операций применимы. В EdTech аналог: цифровые двойники программ + XR-симуляторы (бенчмарк ESA: -30% времени обучения).", "Кейс MTS Bank — ML управляет 30% розничных продуктов: -40% время решений, +25% кросс-продажи, -15% мошенничество. Прямой бенчмарк для Движок принятия решений Синергии.", "Топ-3 быстрые победы: ИИ-агент продаж, опытный запуск ИИ-наставника, защита от дипфейков прокторинг + Zero Trust."], "insights": ["Тройной отраслевой прогноз как PR-актив + инструмент продаж одновременно (стоимость низкая, эффект двойной).", "«Мнения лидеров» с цитатами CEO — встроенный инструмент признания.", "Связка ИИ + защита от ИИ-преступность в одном блоке — зрелый подход.", "Сервисная модель «всё как сервис» для всех технологий — переход CAPEX→OPEX."], "steal": [["Тройное отраслевое исследование", "Газпром нефть + Газпромбанк + Севергрупп выпустили совместный 146-стр документ. Стоимость низкая, эффект двойной: экспертный статус + инструмент продаж."], ["Цифровой двойник процесса (а не продукта)", "MR-интерфейс соединяет проектирование/телеметрию/регламенты. Применимо к образовательному процессу: цифровой двойник программы."], ["XR-моделирование сокращает время обучения (ESA)", "VR-симулятор → -20-30% времени. Премиальная цена × ускоренный выпуск."]]}, {"id": "C-002", "name": "Альянс в сфере ИИ", "segment": "EdTech / российские вузы", "doc_type": "Сборник ИИ-решений в образовании 2025", "doc_date": "2025", "analysis_date": "2026-05-20", "hyp_count": 10, "high_count": 8, "memo_link": "../02_Reports/2026-05-20_AI_Alliance_AI_in_Education_2025.docx", "notes": "Прямой EdTech-каталог 30+ кейсов из российских вузов и колледжей с метриками. №1 по релевантности.", "short_name": "Альянс в сфере ИИ", "short_doc": "ИИ-решения в образовании 2025", "icon": "🎓", "pages": "22 стр", "badge": "EdTech ⭐", "tldr": ["Документ №1 по релевантности из 9 источников. 30+ внедрённых ИИ-кейсов в российских вузах с готовыми метриками.", "Самые сильные кейсы: ИИ-помощник создания курсов (-90% времени, +85% вариативности), персонализированные траектории (+21% успеваемости).", "Школьный сектор почти не использует ИИ (только треть учителей прошли курсы) — рыночная дыра для Синергии.", "Топ-3 быстрые победы: ИИ-помощник методматериалов, ИИ-проверка ДЗ, виртуальный ассистент в Telegram.", "Большинство кейсов — на открытых LLM (GigaChat, YandexGPT). CFO-возражение «дорого» снимается."], "insights": ["Унифицированный шаблон карточки: «проблема → решение → 2-3 метрики». Перенести как стандарт карточка продукта.", "ИИ-детекция использования LLM студентами + обязательная декларация — двойной механизм защиты репутации диплома.", "Авто-протоколирование с распознаванием смысловых вопросов: -13x трудозатрат секретаря. Самая яркая ROI в документе.", "Цифровое зеркало занятия с анализом эмоций — обратная связь молодому педагогу от ИИ, не от руководителя."], "steal": [["Формат «проблема → решение → метрики эффекта»", "Унифицированная карточка решения. Перенести в Синергию как стандарт карточка продукта."], ["ИИ-детекция использования LLM с обязательной декларацией", "Не «против ИИ», а «за прозрачное ИИ». Адаптировать для всех письменных работ."], ["Авто-протоколирование заседаний с распознаванием смысловых вопросов", "-13x трудозатрат секретаря. Применить для учёных советов и комиссий."]]}, {"id": "C-003", "name": "Capgemini Research Institute", "segment": "Глобальный консалт / CX", "doc_type": "Reimagining CX: Human-led, AI-powered 2026", "doc_date": "2026", "analysis_date": "2026-05-20", "hyp_count": 8, "high_count": 4, "memo_link": "../02_Reports/2026-05-20_Capgemini_Reimagining_CX_2026.docx", "notes": "9500 потребителей + 2000 руководителей; 6-шаговая модель CX-трансформации; парадокс доверия.", "short_name": "Capgemini Research Institute", "short_doc": "Reimagining CX 2026", "icon": "🌐", "pages": "96 стр", "badge": "Глобальный CX", "tldr": ["84% руководители: CX = ключевой двигатель роста. Большинство компаний фрагментировано: только 23% имеют единую CX-стратегию по каналам.", "Парадокс доверия: 81% потребителей ставят защита данных в топ — только 8% руководители видят это как ключевой риск. Дифференциация для бренда.", "Разрыв в восприятии руководителей: 84% руководители думают, что клиенты их рекомендуют — реально 45%. Только 14% клиентов имеют позитивные эмоции (vs 77% у руководители).", "ИИ-агенты в CX — массовый феномен: 38% потребителей уже доверяют им рутинные покупки. использование генеративного ИИ 21% → 51% за 3 года.", "Топ-3 быстрые победы: привязка NPS→revenue, ИИ-категоризация обратной связи, аудит защита данных с публичной коммуникацией."], "insights": ["63% клиентов сменили компанию после плохого опыта, 61% сократили расходы. В EdTech = отток между программами.", "80% Gen Z требуют, чтобы компании слушали и действовали по обратной связи. Это таргет-аудитория ВПО Синергии.", "$9.7 млрд revenue от CX-улучшений (один из кейсов в документе).", "оптимизация под LLM (GEO) — новая SEO. Трафик мигрирует к ChatGPT/Gemini/Perplexity."], "steal": [["Парадокс доверия как позиционная заявка", "81% vs 8% — структурный gap. «Образование, которое уважает ваши данные» как контракт бренда."], ["Замер разрыв в восприятии руководителей", "Слепой опрос: топы оценивают NPS «как они думают» vs реальный NPS. Дельта = метрика силы реальности в управлении."], ["Sephora Beauty Insider Challenges как референс лояльности", "Геймификация удержания после программы: серии, бейджи, доступ к выпускники."]]}, {"id": "C-004", "name": "Oliver Wyman × NYSE", "segment": "Стратегический консалт / CEO", "doc_type": "The CEO Agenda 2026", "doc_date": "2026", "analysis_date": "2026-05-20", "hyp_count": 7, "high_count": 4, "memo_link": "../02_Reports/2026-05-20_OW_NYSE_CEO_Agenda_2026.docx", "notes": "415 CEO топ-компаний (10% мировой капитализации); разрыв в ИИ-внедрении; пирамида специалистов → diamond.", "short_name": "Oliver Wyman × NYSE", "short_doc": "CEO Agenda 2026", "icon": "👔", "pages": "40 стр", "badge": "415 CEO", "tldr": ["Опрос 415 CEO топ-компаний (10% мировой капитализации). разрыв в ИИ-внедрении углубляется: лидеры дают 3x ROI; крупнейшие компании в 5x чаще получают экономия >10%.", "67% всё в опытном запуске/планировании по ИИ; 53% не могут оценить ROI (рост с 41%). Окно 12-18 мес.", "65% CEO видят disruption как top opportunity. 94% планируют M&A в 1-2 года. 42% покупают capabilities, не строят.", "Пирамида специалистов → diamond: 43% сокращают начальный уровень (с 17% год назад), 33% сдвигают штат к среднего уровня.", "11% CEO заменены в 2025 г. 96% — рост вовлеченности советов. 50% времени CEO = планирование <1 года."], "insights": ["5x ИИ экономия у mega vs среднего размера — структурный эффект масштаба. Аргумент для консолидации в российском EdTech.", "Самофинансируемый рост — доминирующая модель. Управление затратами = двигатель финансирования роста, не оборона.", "Европейские CEO больше сокращают штат (38% планируют -5%) и больше делают M&A для гео-экспансии (54% vs 40% США/Канада).", "ИИ — главная тема в свободных ответах CEO. «Внедрение ИИ» — самая частая фраза."], "steal": [["Ежеквартальная стратегическая выездная сессия с обновлением дорожной карты по ИИ", "Календарная фиксация: каждый квартал 2 дня без операционки, только стратегия + ИИ."], ["«Покупка скорости, а не собственная разработка» как M&A-философия", "Покупать не «компанию», а «способность, которую долго строить». 42% планируют именно так."], ["Diamond-штат как HR-стратегия", "Начальный уровень сокращается → ставка на средний уровень (3-5 лет опыта + ИИ skills). Синергия как работодатель и как edu-org движется в одном направлении."]]}, {"id": "C-005", "name": "ФРИИ × СКБ Контур", "segment": "VC / российский IT", "doc_type": "Архитектура роста 2026", "doc_date": "2026", "analysis_date": "2026-05-20", "hyp_count": 6, "high_count": 4, "memo_link": "../02_Reports/2026-05-20_FRII_Kontur_Architecture_of_Growth_2026.docx", "notes": "79 анкет российских IT; рынок 2 скоростей; повторяемая выручка как источник роста устойчивости.", "short_name": "ФРИИ × СКБ Контур", "short_doc": "Архитектура роста 2026", "icon": "🇷🇺", "pages": "45 стр", "badge": "Российский IT", "tldr": ["Российский IT-рынок поляризуется: 35% компаний растут >35% в год (88% из них прибыльны), 23% фиксируют снижение выручки.", "Прибыльный рост НЕ компромисс — формируется через 3 паттерна: повторяемая модель дохода, денежная дисциплина, ритм решений.", "Резерв при ставке 16-21% стал рабочим АКТИВОМ. 65% компаний без долга, 54% с положительным CF.", "Главное ограничение — НЕ деньги, а исполнение. 62% решают в одиночку; только 27% реализуют 80%+ принятых решений.", "Топ-3 быстрые победы: формализовать политику распределения прибыли, ритм решений, дашборд %-реализации."], "insights": ["В РФ на март 2026 — 215 749 IT-компаний (+25% за 4 года). Конкуренция нарастает, но банкротств меньше — игроки уходят через ликвидацию.", "Только 24% компаний имеют документированное правило распределения прибыли. Простой инструмент, который снимает 80% конфликтов.", "41% компаний в стадии «пересборки» — это нормальная фаза, не «между ростом и кризисом».", "Anthropic (март 2026): замедление найма начальный уровень в ИИ-подверженных профессиях. Подтверждение OW×NYSE."], "steal": [["«Резерв как рабочий актив»", "При ставке 18-19% сидеть в кеше = терять 18%/год. Treasury-policy: депозиты + ОФЗ."], ["Документированное правило распределения прибыли", "Одна страница, которая снимает 80% конфликтов между акционерами/советом и менеджментом. У 76% игроков её нет."], ["Дашборд решений вместо дашборда KPI", "Не «сколько мы заработали», а «сколько решений приняли и сколько довели до результата»."]]}, {"id": "C-006", "name": "CB Insights", "segment": "Венчурная аналитика", "doc_type": "State of AI Q1'2026", "doc_date": "2026", "analysis_date": "2026-05-20", "hyp_count": 5, "high_count": 2, "memo_link": "../02_Reports/2026-05-20_CBI_State_of_AI_Q1_2026.docx", "notes": "$226B AI funding в Q1 = весь 2025; mega-rounds доминируют; physical AI лидер.", "short_name": "CB Insights", "short_doc": "State of ИИ I кв. 2026", "icon": "📈", "pages": "173 стр", "badge": "Global ИИ VC", "tldr": ["$226B ИИ-финансирование за Q1'26 — равно всему 2025 году. Концентрация в frontier-моделях, mega-rounds доминируют.", "Physical ИИ (humanoid robots: 17 deals, UAVs: 14) — топ-сектор по deal share (11% в Q1'26).", "266 ИИ M&A deals (+90% YoY). Big tech аггрессивно скупает — average time to exit 4.5 года vs 7.6 ранее. Окно короткое.", "Передовая модель training дорожает 4-5x в год. Собственная разработка = миллиарды. Стратегия: fine-tuning + RAG.", "Топ-2 быстрые победы: open-source agent-framework, M&A скаут российских ИИ-стартапов."], "insights": ["Рынок покупателя для ИИ-стартапов: капитал концентрируется наверху, средний стартап страдает.", "Big tech (Google/MS/NVIDIA/Apple/Amazon/Meta) — большинство M&A на скупку ИИ-возможностей. Поставщик привязка растёт.", "EdTech — традиционно «medium» по ИИ-инвестициям. Синергия не в зоне основной ИИ-войны.", "Cost of inference дешевеет, training дорожает. Бюджет ИИ должен быть OPEX (API), не CAPEX (свои GPU)."], "steal": [["«Рынок покупателя» окно", "Капитал концентрируется наверху; средний ИИ-стартап слаб. Окно купить ИИ-возможности за разумные деньги."], ["Big tech acquisitions при срок до выхода 4.5 года", "Синергии стоит то же в EdTech: купить до того, как стартап вырастет до $10M+."], ["«Fine-tuning + RAG» как обязательная стратегия", "Собственное обучение = миллиарды. Не для не-tech компаний."]]}, {"id": "C-007", "name": "CB Insights", "segment": "Венчурная аналитика", "doc_type": "AI 100 — 2026", "doc_date": "2026", "analysis_date": "2026-05-20", "hyp_count": 3, "high_count": 0, "memo_link": "../02_Reports/2026-05-20_CBI_AI_100_2026.docx", "notes": "Топ-100 emerging AI стартапов; скаутинг-инструмент.", "short_name": "CB Insights", "short_doc": "AI 100 — 2026", "icon": "💎", "pages": "16 стр", "badge": "ИИ-стартапы", "tldr": ["Ранкинг — не аналитика, а каталог для скаутинга. Используется как «список M&A-targets» или «список потенциальных партнёров».", "10-й год ранкинга — устоявшийся инструмент. Компании из AI 100 чаще успешно raise след. раунд (signal качества).", "Релевантные для EdTech категории: voice ИИ (для tutor), agent platforms (для куратора), content generation, assessment automation.", "Топ-2 быстрые победы: шорт-лист 10-15 компаний с EdTech overlap → outreach по 3 наиболее релевантным.", "Большинство компаний — США (>60%). Geo-фильтр критичен для российской корпорации."], "insights": ["Скаутинг — функция, которой в EdTech-корпорациях обычно нет. Роль «Head of ИИ Partnerships / Corp Dev» окупится за 3-6 мес.", "10 лет × 100 компаний = 1000 кейсов с известным exit-path. Огромный data backbone для собственного «ИИ EdTech 100».", "AI 100 даёт перекрёстную ссылку с другими CB Insights reports — мощный data backbone."], "steal": [["Ранкинг как товар = signal качества", "Компании, попавшие в AI 100, чаще успешно поднимают след. раунд. Покупка из этого списка снижает риск mortality."], ["Скаутинг как корпоративная функция", "Не разовая инициатива, а штатная роль. Возможно полузагрузка из существующего сотрудника."]]}, {"id": "C-008", "name": "МИК × МВФ", "segment": "Венчурный рынок РФ", "doc_type": "Рынок VC России Итоги 2025", "doc_date": "2025", "analysis_date": "2026-05-20", "hyp_count": 3, "high_count": 0, "memo_link": "../02_Reports/2026-05-20_MIK_MVF_Russia_VC_2025.docx", "notes": "Российский VC в стагнации/восстановлении; окно для CVC-программы.", "short_name": "МИК × МВФ", "short_doc": "VC России 2025", "icon": "💰", "pages": "76 стр", "badge": "Российский VC", "tldr": ["Российский VC-рынок в стагнации/восстановлении. Объёмы низкие против 2021. EdTech-сегмент — слабая ветка для M&A.", "Для Синергии это и риск, и возможность: мало ИИ-стартапов в EdTech, но окно для CVC-программы открыто.", "ДПО / Future of Work — обычно отдельный трек в отчётах МИК. Уделить внимание упоминанию EdTech-стартапов.", "Топ-2 быстрые победы: аудит EdTech-сегмента в отчёте, изучение программ поддержки МИК.", "Стратегическая ставка: CVC Synergy Ventures на $5-10M, ориентированный на ИИ-EdTech."], "insights": ["МИК — мощный экосистемный игрок Москвы; партнёрство = доступ к стартап-флоу, программам, госзаказам, гранторам.", "Российский VC активно работает с фондами развития (РФРИТ, ФРИИ, МВФ). Синергия может быть и LP, и стратегическим партнёром.", "Низкая VC-активность в EdTech = окно для корпоративного игрока. Синергия может стать «первой остановкой» для founders."], "steal": [["CVC как стратегический инструмент", "Не «инвестируем в стартапы», а «инвестируем в стартапы, усиливающие наш продукт». Каждая инвестиция = готовая способность."], ["«Первая остановка» для EdTech-основателей", "Корпорат с открытым рынком и бюджетом = магнит для founders. Рекрутинг поток сделок без broker'ов."]]}, {"id": "C-009", "name": "РАЭК", "segment": "Российский Рунет", "doc_type": "Экономика Рунета 2025", "doc_date": "2026", "analysis_date": "2026-05-20", "hyp_count": 4, "high_count": 0, "memo_link": "../02_Reports/2026-05-20_RAEC_Internet_Economy_2025.docx", "notes": "38.4 трлн₽ Рунета (+28.1%); EdTech VK 7.4 млрд (+19%); социальная коммерция как тренд.", "short_name": "РАЭК", "short_doc": "Экономика Рунета 2025", "icon": "🌐", "pages": "22 стр", "badge": "Российский Рунет", "tldr": ["Объём Рунета 2025 — 38.4 трлн₽ (+28.1% к 2024). E-commerce 23.2 трлн (+40%), реклама 1.57 трлн (+27.6%), ИКТ 13.6 трлн (+12%).", "VK Образовательные технологии — 7.4 млрд₽ (+19%). Прямой конкурент Синергии. EdTech растёт медленнее общего Рунета (28.1%).", "Социальная коммерция — главный тренд 2025-26: ВКонтакте, Яндекс Ритм, Wibes. Бесшовные покупки через контент.", "Ключевая ставка 18-19% — дорогие деньги, осторожные клиенты. Подтверждение ФРИИ × Контур.", "Три сценария 2026: оптимистичный (+10%), консервативный (0%), пессимистичный (-10..-20%)."], "insights": ["Яндекс выручка 1441 млрд (+31.66%), VK — 159.96 млрд (+8.4%). Яндекс растёт ×4 быстрее VK.", "VK Tech 18.8 млрд (+38%) — B2B-направление. Возможный партнёр для корп-обучения.", "E-retail-медиа +58% (580 млрд) — структурно растёт. Брендинговая реклама +33%.", "Если рынок Рунета +28%, а ВВП +1% — структурный рост сегмента. Расти медленнее = терять долю."], "steal": [["Social commerce для образования", "Короткие ДПО (3-10 ч, 990-9990₽) — идеальный продукт для импульсной покупки через 90-сек видео."], ["Дифференциация партнёрства Яндекс vs VK", "Яндекс — для роста и ИИ-инфраструктуры; VK — для масштаба и B2B Tech. Не выбирать одного."], ["Сценарное планирование как HR-дисциплина", "Не «прогноз», а «3 плана действий». Управленческая зрелость, которой у большинства нет."]]}, {"id": "C-010", "name": "СберУниверситет", "segment": "EdTech / корп-обучение ⭐⭐⭐", "doc_type": "Индекс развития корпоративного обучения 2025-26", "doc_date": "2026", "analysis_date": "2026-05-22", "hyp_count": 7, "high_count": 4, "memo_link": "../02_Reports/2026-05-22_SberUniversity_Corp_Education_Index_2026.docx", "notes": "ПРЯМОЙ КОНКУРЕНТ в B2B-сегменте. Исследование 50 крупнейших компаний РФ (~20% ВВП). Карта рынка корп-обучения.", "short_name": "СберУниверситет", "short_doc": "Индекс корп. обучения 2025-26", "icon": "🏢", "pages": "74 стр", "badge": "Корп-обучение ⭐⭐⭐", "tldr": ["СберУниверситет — №1 КОНКУРЕНТ Синергии в B2B-сегменте корп-обучения. Если Синергия не выпустит свой индекс через 6-12 мес — позиционная война проиграна.", "Средний балл индекса — 68 из 100. Рынок не насыщен; есть пространство для премиальных продуктов «подтянем вас к лидерам».", "48% компаний внедрили ИИ в обучение. 93% компаний с длинным горизонтом ставят внедрение ИИ в приоритет.", "Топ-3 фокуса корп-обучения 2026: культура непрерывного развития (48%), технологические инновации (40%), индивидуализация.", "Стратегия: позиционировать Синергию как «академию академий» — провайдер инструментов для внутренних корп-университетов."], "insights": ["Структура индекса по 3 доменам (Культура и люди / Процессы / Технологии) — готовая методологическая рамка для аудита клиентов.", "Топ-ИИ-инновации: дизайн курсов, диалоговые тренажёры, генерация и проверка тестов, перевод контента.", "26% компаний внедрили XR-обучение (VR/AR/MR) и иммерсивные тренажёры — стандарт крупного бизнеса.", "31% работают над LMS: кастомная разработка, интеграция, автоматизация треков, конвейер курсов."], "steal": [["Ежегодный отраслевой индекс как PR-актив", "Компании-участники получают «оценку» и сравнение с лидерами — возвращаются через год за обновлением."], ["Сегментация по 3 кластерам выручки", "25-200 / 200-500 / 500+ млрд ₽. Каждой группе — свой пакет продуктов."], ["«Цели – Фокусы – Барьеры» как sales-методика", "Готовая структура B2B-discovery встречи с C-уровнем клиента."]]}, {"id": "C-011", "name": "ИСИЭЗ НИУ ВШЭ", "segment": "Академическая аналитика / наука", "doc_type": "ИИ в российской науке", "doc_date": "2026", "analysis_date": "2026-05-22", "hyp_count": 4, "high_count": 2, "memo_link": "../02_Reports/2026-05-22_HSE_AI_in_Russian_Science_2026.docx", "notes": "Серия «Будущее науки». 30 интервью с учёными. Окно для образовательного игрока «ИИ для исследователя».", "short_name": "ИСИЭЗ НИУ ВШЭ", "short_doc": "ИИ в российской науке", "icon": "🔬", "pages": "106 стр", "badge": "Наука", "tldr": ["Применение ИИ в российской науке ограничено и неоднородно. Окно для образовательного игрока с программой «ИИ для исследователя» открыто.", "Учёные осваивают ИИ САМОСТОЯТЕЛЬНО, без формального обучения. Рынок есть (200+ тыс. научных сотрудников), предложения нет.", "Сценарии: поиск/обобщение литературы, генерация гипотез, анализ данных, редактирование текстов, написание кода — готовая учебная программа.", "Учёные ПРОТИВ запретов и принуждения. Программы должны быть «по желанию», не навязываемые.", "Стратегическая ставка: «ИИ-академия для научной деятельности» как B2G/B2B продукт для НИИ, вузов, R&D."], "insights": ["ИИ — ассистент, не источник идей. Это снимает страх «замены учёного» и упрощает позиционирование.", "Барьеры: технические (мощности), факторы среды (короткие циклы финансирования), компетенции — устранимы через образование.", "Опасения: утрата критического мышления, поток публикаций, нарушения этики. Модуль ИИ-этики — обязательный."], "steal": [["ИИ-этика как обязательный модуль", "Не «галочка», а реальная программа на основе тревог учёных."], ["Серия «Будущее науки» как референс-формат", "Регулярная исследовательская серия с продолжением."], ["Образование вместо инструментов", "Учёные не хотят ещё одного ИИ-сервиса. Хотят знать, как пользоваться имеющимися."]]}, {"id": "C-012", "name": "ПАО Сбербанк", "segment": "IT-стратегия / разработка", "doc_type": "AI-Disrupt PDLC (whitepaper)", "doc_date": "2026", "analysis_date": "2026-05-22", "hyp_count": 5, "high_count": 2, "memo_link": "../02_Reports/2026-05-22_Sber_AI_Disrupt_PDLC_2026.docx", "notes": "Методология AI-трансформации жизненного цикла разработки. Two-loop модель, Tiny Teams, лестница автономии агента.", "short_name": "Сбер (К. Меньшов)", "short_doc": "AI-Disrupt PDLC", "icon": "⚡", "pages": "28 стр", "badge": "IT-стратегия", "tldr": ["Сбер описывает полную перестройку жизненного цикла разработки с двумя петлями (Intent / Implementation) и автономными агентами.", "Ключевой архитектурный выбор: «окружение агента важнее модели». Инвестировать в платформу контекста, не в LLM.", "Context Engineering — новая критическая роль. «Как подать контекст в модель» важнее «какой моделью пользоваться».", "«Tiny Teams»: команды 3-7 чел с ИИ-агентами производят больше, чем классические 20+. Структурная перестройка штата.", "Стратегическая ставка для Синергии: построение собственной IDP с агентами — горизонт 18-24 мес."], "insights": ["«Двухпетлевая модель»: Intent Loop = понять что нужно; Implementation Loop = реализовать. Переосмысление Agile.", "«Vibe Working» — разработчик не пишет код, а формулирует намерение, агент исполняет.", "Agent Marketplace — внутренняя экосистема агентов. Каждая команда вкладывает свой, переиспользуется всеми."], "steal": [["«Окружение агента важнее модели»", "Инвестировать в платформу, не в LLM. Модели сменятся за 6-12 мес; платформа живёт 5-10 лет."], ["Tiny Teams как HR-стратегия", "Меньше людей, больше платформ. Снижение операционных затрат на 20-40%."], ["Лестница автономии агента", "Не «дать ИИ всё или ничего», а 4-5 уровней с чёткими границами."]]}, {"id": "C-013", "name": "Kama Flow", "segment": "Венчурный фонд / робототехника", "doc_type": "Рынок робототехники в России и мире 2026", "doc_date": "2026", "analysis_date": "2026-05-22", "hyp_count": 2, "high_count": 0, "memo_link": "../02_Reports/2026-05-22_Kama_Flow_Robotics_Russia_2026.docx", "notes": "Отраслевой обзор. Россия отстаёт по плотности роботизации. Окно для образовательных программ инженеров.", "short_name": "Kama Flow", "short_doc": "Робототехника 2026", "icon": "🤖", "pages": "86 стр", "badge": "Робототехника", "tldr": ["Россия отстаёт по плотности роботизации. Государство объявило ставку — большой запрос на программы для инженеров робототехники.", "Лидеры мирового рынка: KUKA, FANUC, ABB, Yaskawa. В РФ — попытки локализации (Promobot, Aripix, Sber Robotics).", "Коботы (коллаборативные роботы) — новое поколение. Метафора для ИИ-куратора студента.", "Государство развивает балльную систему допуска к поддержке — формальный канал для образования с СПО-лицензией.", "Стратегическая ставка: трек «Инженер промышленной автоматизации» (СПО + ДПО) с партнёром-производителем."], "insights": ["Цикл подготовки робота-оператора — 6-18 мес. Идеальный размер ДПО-программы.", "Государственные механизмы (балльная система, льготы) — формальный канал для образовательных провайдеров.", "Сегменты: промышленные / коллаборативные / сервисные / беспилотные роботы — отдельные треки."], "steal": [["Балльная система как канал к B2G", "Сертификация Синергии встраивается в гос-поддержку."], ["«Кобот» как метафора ИИ-куратора", "Не заменяет, а работает рядом."]]}, {"id": "C-014", "name": "McKinsey & Company", "segment": "Глобальный консалт / лидерство", "doc_type": "McKinsey Quarterly Q2 2026", "doc_date": "2026", "analysis_date": "2026-05-22", "hyp_count": 4, "high_count": 1, "memo_link": "../02_Reports/2026-05-22_McKinsey_Quarterly_Q2_2026.docx", "notes": "Courage as Capability, quantum, AI-готовность Совета директоров. Стратегический контекст.", "short_name": "McKinsey & Co.", "short_doc": "McKinsey Quarterly Q2 2026", "icon": "📰", "pages": "164 стр", "badge": "Лидерство", "tldr": ["McKinsey выводит «смелость» (Courage as Capability) как новую управленческую компетенцию. Для C-команды Синергии — фокус 2026-27.", "Quantum: «где ИИ был в 2015-16 — там квантовые сегодня» (Кришна, IBM). Многомиллиардные возможности к 2035.", "AI-готовность Совета: цифро-осведомлённые советы обгоняют конкурентов на 10.9 п.п. ROE (MIT 2025).", "Управление стейкхолдерами — половина роли CEO, не приложение (Дж. Фрейзер, Citi).", "Стратегическая ставка: AI-сертификация Совета директоров + KPI «Courage» в performance review C-команды."], "insights": ["Курс «Courageous Leadership» для C-уровня российских корпораций — нишевый B2B-продукт.", "MIT-исследование о цифровых советах — мощный sales-аргумент для всех B2B-сделок Синергии.", "«Двухфазный подход» — копируемая методика для каждой инициативы."], "steal": [["«Courage as Capability» как управленческая категория", "Не «soft skill», а измеряемая компетенция."], ["AI-литбез Совета как обязательный продукт", "На основе MIT-исследования — сильнейший sales-аргумент."]]}, {"id": "C-015", "name": "Munich Re × ERGO", "segment": "Insurance / Tech Radar", "doc_type": "Insurance Tech Radar 2026", "doc_date": "2026", "analysis_date": "2026-05-22", "hyp_count": 3, "high_count": 0, "memo_link": "../02_Reports/2026-05-22_MunichRE_Insurance_Tech_Radar_2026.docx", "notes": "Методология Tech Radar (Adopt/Trial/Assess/Hold). Synthetic Data, открытые API как инструменты.", "short_name": "Munich Re × ERGO", "short_doc": "Insurance Tech Radar 2026", "icon": "🛡️", "pages": "96 стр", "badge": "Insurance Tech", "tldr": ["Munich Re использует «технологический радар» как стандарт принятия решений: 4 квадранта (Adopt/Trial/Assess/Hold).", "Контент: Quantum, Synthetic Data, World Models, Standardization, Insurance APIs.", "Synthetic Data — генерация искусственных данных для обучения моделей без раскрытия персональных данных.", "Insurance APIs — аналог для EdTech: открытые API для встраивания программ в LMS корп-клиентов.", "Стратегическая ставка: «открытые API Синергии» — встраивание программ в LMS корп-клиентов (B2B-канал)."], "insights": ["Tech Radar как ежегодный инструмент — копируемая практика. Синергия может выпускать «Edu Tech Radar».", "Структура «Adopt / Trial / Assess / Hold» — простая для менеджмента.", "Synthetic Data — обучение на «студенческих» данных без рисков privacy."], "steal": [["Tech Radar как функция CTO", "Корпоративный артефакт для решений по технологиям."], ["Synthetic Data как privacy-стратегия", "Сильный B2B-аргумент: «мы не вывозим ваши данные»."]]}, {"id": "C-016", "name": "Бенедикт Эванс", "segment": "Независимый аналитик / ИИ", "doc_type": "AI Eats The World (май 2026)", "doc_date": "2026", "analysis_date": "2026-05-22", "hyp_count": 3, "high_count": 1, "memo_link": "../02_Reports/2026-05-22_BenEvans_AI_Eats_The_World_May2026.docx", "notes": "Платформенный сдвиг ИИ. Capital + Deployment + Change. Стратегическая рамка для C-уровня.", "short_name": "Бенедикт Эванс", "short_doc": "AI Eats The World (май 2026)", "icon": "🌍", "pages": "79 стр", "badge": "Глобальный ИИ", "tldr": ["Эванс описывает ИИ как «платформенный сдвиг» (как PC, веб, смартфоны). 10-15 лет — окно для пересборки модели образования.", "Капитал в ИИ — беспрецедентный. Не пузырь, а инвестиции в платформу.", "Платформенные сдвиги создают «новых вратарей»: OpenAI, Anthropic, Google, NVIDIA. Синергия — встраиваться или строить надстройку.", "«Change»: ИИ меняет не «как мы работаем», а «что мы делаем». Синергия должна готовить под профессии 2028+.", "Стратегическая ставка: «образовательный навигатор эпохи ИИ» — учим не ИИ, а как жить и работать в эпоху ИИ."], "insights": ["Эванс — самый цитируемый независимый аналитик технологий. Цитаты — PR-актив.", "«AI eats the world» рифмуется с Andreessen-2011 «software is eating the world».", "«No network effects in models» — модели взаимозаменяемы. Стратегия выше моделей: данные, методология, бренд."], "steal": [["«Платформенный сдвиг» как рамка мышления", "Не «новая технология», а полный пересбор индустрии."], ["«No network effects in models»", "Стратегия выше моделей: данные, методология, бренд."], ["Метафора «AI eats the world»", "Сильный PR-нарратив для thought leadership."]]}], "landscape": [{"name": "Skillbox", "segment": "dpo", "size": 9, "maturity": 9, "category": "ДПО онлайн"}, {"name": "GeekBrains", "segment": "dpo", "size": 7, "maturity": 8, "category": "ДПО онлайн"}, {"name": "Нетология", "segment": "dpo", "size": 7, "maturity": 8, "category": "ДПО онлайн"}, {"name": "Skyeng", "segment": "language", "size": 8, "maturity": 9, "category": "Языки"}, {"name": "Учи.ру", "segment": "school", "size": 7, "maturity": 9, "category": "Школа"}, {"name": "Яндекс Практикум", "segment": "dpo", "size": 9, "maturity": 9, "category": "ДПО онлайн"}, {"name": "СберУниверситет", "segment": "corporate", "size": 10, "maturity": 10, "category": "Корп-обучение"}, {"name": "Корпорация Синергия", "segment": "any", "size": 9, "maturity": 7, "category": "Универсальный (мы)"}], "foresight_2028": {"drivers": [{"trend": "Гиперперсонализация на ИИ-агентах", "source": "Мегатренды 2026, Capgemini CX, Newgen LumYn", "impact": "high"}, {"trend": "Цифровые двойники программ + AR/VR/XR", "source": "Мегатренды 2026, ESA, ОДК-Цифра, СберУниверситет (26%)", "impact": "high"}, {"trend": "Recurring revenue (подписки в EdTech)", "source": "ФРИИ × Контур, Мегатренды 2026", "impact": "high"}, {"trend": "Mid-level upskilling вместо entry-level", "source": "OW × NYSE (43% сокращают junior), ФРИИ × Контур (Anthropic данные)", "impact": "high"}, {"trend": "Платформенный сдвиг ИИ — пересбор отраслей", "source": "Ben Evans, Мегатренды 2026, McKinsey", "impact": "critical"}, {"trend": "Защита от дипфейков и AI-crime в прокторинге", "source": "Мегатренды 2026, Capgemini CX", "impact": "medium"}, {"trend": "Tiny Teams + ИИ-агенты вместо классических команд", "source": "Сбер AI-Disrupt PDLC, OW × NYSE", "impact": "high"}, {"trend": "Quantum computing в обучении (2030+)", "source": "Мегатренды 2026, McKinsey Quarterly Q2 2026", "impact": "low"}], "skills_in_demand_2028": [{"skill": "ИИ-методолог T&D", "demand": "критический", "sources": "СберУниверситет, ИИ-Альянс"}, {"skill": "Context Engineer (ИИ-инженер контекста)", "demand": "высокий", "sources": "Сбер AI-Disrupt PDLC"}, {"skill": "Prompt-инженер / архитектор намерений", "demand": "высокий", "sources": "Сбер AI-Disrupt PDLC, Ben Evans"}, {"skill": "ML-инженер для образовательных платформ", "demand": "высокий", "sources": "ИИ-Альянс, СберУниверситет"}, {"skill": "Специалист по prompting и AI-аудиту", "demand": "высокий", "sources": "Мегатренды 2026 (AI-crime защита)"}, {"skill": "Аналитик данных обучения", "demand": "средний", "sources": "Capgemini CX, СберУниверситет"}, {"skill": "Дизайнер иммерсивного обучения (XR)", "demand": "средний", "sources": "Мегатренды 2026, СберУниверситет"}, {"skill": "Эксперт по корпоративной этике ИИ", "demand": "средний", "sources": "ВШЭ, Capgemini CX"}], "tech_to_watch": [{"tech": "Агентный ИИ (multi-agent)", "horizon": "Сейчас", "decision": "Внедрять"}, {"tech": "Fine-tuning + RAG поверх готовых LLM", "horizon": "Сейчас", "decision": "Внедрять"}, {"tech": "Цифровые двойники программ", "horizon": "I-II кв. 2027", "decision": "Опытные запуски"}, {"tech": "Synthetic Data для обучения моделей", "horizon": "II пол. 2027", "decision": "Опытные запуски"}, {"tech": "VR/AR/XR-тренажёры", "horizon": "I пол. 2027", "decision": "Опытные запуски"}, {"tech": "Постквантовая криптография", "horizon": "2028-2029", "decision": "Изучать"}, {"tech": "Квантовые вычисления в обучении", "horizon": "2030+", "decision": "Изучать"}]}, "benchmark_placeholder": {"description": "Реальный бенчмарк требует подключения внешних источников. Ниже — список источников данных и оценка работы.", "data_sources": [{"source": "Яндекс Wordstat", "data": "Поисковый спрос по брендам и темам", "cost": "Бесплатно (API)", "effort": "S"}, {"source": "Similarweb", "data": "Трафик сайтов конкурентов, источники, поведение", "cost": "Платная подписка (~$200-500/мес)", "effort": "M"}, {"source": "Brand Analytics / Медиалогия", "data": "Медиа-упоминания, тональность", "cost": "Платная подписка (~₽100-300тыс/мес)", "effort": "M"}, {"source": "СПАРК / Контур.Фокус", "data": "Финансовые показатели конкурентов", "cost": "Платная подписка", "effort": "S"}, {"source": "Telegram-аналитика (TGStat)", "data": "Активность в Telegram-каналах", "cost": "Бесплатно/freemium", "effort": "S"}, {"source": "Открытые гос-данные (Минобр, Росстат)", "data": "Лицензии, контингент, гос-аккредитации", "cost": "Бесплатно", "effort": "M"}], "estimated_cost": "5-15 млн ₽ на 6-9 мес (команда 1-2 аналитика + 2-3 BI-инженера + подписки на источники)", "expected_output": "Еженедельный дашборд: динамика по 7-10 ключевым конкурентам с автоматическими уведомлениями об изменениях >15%"}, "monitoring": {"daily": [{"date": "2026-05-28", "region": "RF", "filename": "2026-05-28_RF.md", "level": 8, "short": ["**Синергия — №1 по выручке в РФ EdTech**: 3,9 млрд ₽ за период (рост +20,4% YoY). Это лучше Skyeng (3,3 млрд, +10%), Skillbox (2,9 млрд, –11%), Учи.ру/Тетрика (2,3 млрд, +21%), Яндекс Практикум (2,0 млрд, стагнация). По данным Smart Ranking. Уровень дня: 8/10.", "**Детский сегмент впервые обогнал ДПО** по объёму — главный драйвер 2026. Продуктовый сдвиг: фокус расходов потребителей смещается на школьное и детское направление.", "**Курс «AI-креатор» Skillbox** запущен в декабре 2025 — уже в I кв. 2026 вошёл в топ-5 курсов платформы. Подтверждает гипотезу H-097 о пересборке портфеля под профессии 2028+."], "insights": [{"num": "1", "title": "Лидерство Синергии в выручке российского EdTech (3,9 млрд ₽, +20,4%)", "what": "По данным Smart Ranking, Корпорация Синергия — №1 по выручке среди EdTech-компаний РФ. Опережает Skyeng, Skillbox, Учи.ру и Яндекс Практикум. Рост опережает рынок (рынок ~+5-7% по оценке).", "source": "[Выручка топ-100 EdTech-компаний РФ в I квартале достигла 35,5 млрд рублей](https://www.kommersant.ru/doc/8636047), Коммерсантъ, май 2026.", "why": "- F-08 (Synergy.ru), F-09 (Unit-экономика) — позиционная победа, надо закрепить. - Использовать в PR и B2B-pitch'ах: «работаете с лидером отрасли». - F-06 (SERM) — материал для пресс-релиза и обновления карточек в Wikipedia, в Smart Ranking.", "action": "немедленное (PR-обработка). Гипотеза-кандидат: H-100 «Использовать лидерство #1 в выручке как ключевой sales-аргумент B2B».", "focuses": ["F-06", "F-09", "F-08"]}, {"num": "2", "title": "Детский сегмент обогнал ДПО — новый главный драйвер рынка", "what": "ComNews и Vedomosti фиксируют структурный сдвиг: детский EdTech-сегмент впервые в истории российского рынка обогнал по объёму дополнительное профессиональное образование (ДПО). Главные бенефициары — Учи.ру/Тетрика (+21%).", "source": "[Детский сегмент впервые обогнал ДПО](https://www.comnews.ru/content/239074/2025-05-05/2025-w19/1007/rossiyskom-rynke-edtech-detskiy-segment-vpervye-obognal-obemu-dopolnitelnoe-professionalnoe-obrazovanie), ComNews, май 2026. [Без хайпа и сверхприбылей](https://www.vedomosti.ru/press_releases/2026/02/12/bez-haipa-i-sverhpribilei-kak-vzrosleet-rossiiskii-edtech-i-kuda-dvizhetsya-v-2026-godu), Ведомости.", "why": "- F-05 (конверсия СПО → БАК → МАГ → АСП) — нужно расширить воронку слева, в школу. - F-12 (армия 10 000 агентов) — школа = идеальный канал для агентской сети. - F-13 (lifelong) — школьник = долгосрочный клиент, потенциал LTV выше.", "action": "в очередь (стратегия). Гипотеза-кандидат: H-101 «Усилить школьное направление как драйвер воронки СПО/ВПО».", "focuses": ["F-05", "F-13", "F-12"]}, {"num": "3", "title": "Skillbox AI-креатор — топ-5 курсов за квартал", "what": "Skillbox запустил курс «AI-креатор» в декабре 2025. За один квартал он стал одним из 5 самых популярных курсов платформы. Подтверждает спрос на ИИ-навыки в B2C.", "source": "[Тренды EdTech 2026](https://vc.ru/marketing/2797916-trendy-edtech-v-rossii-2026), vc.ru.", "why": "- F-03 (Автоматизация на ИИ) — рыночный сигнал спроса. - H-097 (пересборка каталога под профессии 2028+) — подтверждение гипотезы.", "action": "в очередь. Кандидат в реестр: H-102 «Запустить аналогичный курс „AI-креатор\" / „Prompt-инженер\" в каталоге Синергии в III кв. 2026».", "focuses": ["F-03"]}, {"num": "4", "title": "Skillbox теряет выручку (–11% YoY)", "what": "Skillbox Holding — выручка 2,9 млрд ₽ (–11% YoY). Это контр-тренд на растущем рынке. Возможные причины: насыщение ДПО-сегмента, конкуренция с Яндекс Практикум и Учи.ру/Тетрика.", "source": "Smart Ranking (через [Тренды EdTech](https://vc.ru/marketing/2797916-trendy-edtech-v-rossii-2026)).", "why": "- F-11 (Консолидация рынка) — Skillbox в зоне уязвимости, потенциальная M&A-цель или источник перетекания клиентов. - F-09 (Unit-экономика) — изучить причины падения, чтобы не повторить.", "action": "наблюдать. Поручить Corp Dev (H-062) изучить финансовое положение Skillbox.", "focuses": ["F-09", "F-11"]}, {"num": "5", "title": "69% крупных компаний планируют инвестировать в переквалификацию в 2026", "what": "По данным [vc.ru](https://vc.ru/marketing/2797916-trendy-edtech-v-rossii-2026), 69% крупных предприятий РФ планируют инвестировать в переквалификацию сотрудников под задачи цифровой экономики.", "source": "", "why": "- F-13 (lifelong, корп-программы) — прямой сигнал спроса B2B. - H-035 (AI-академия), H-074 (ИИ-помощник методолога T&D), H-077 (диалоговые ИИ-тренажёры) — подтверждение.", "action": "немедленное (B2B-маркетинг). Использовать цифру в коммерческих презентациях.", "focuses": ["F-13"]}], "candidates": [{"id": "H-100", "block": "Маркетинг и продвижение", "text": "Использовать лидерство №1 в выручке РФ EdTech как ключевой sales-аргумент B2B."}, {"id": "H-101", "block": "Образовательный процесс / Партнёрства", "text": "Усилить школьное направление как драйвер воронки СПО/ВПО (детский сегмент — главный двигатель рынка)."}, {"id": "H-102", "block": "Образовательный процесс", "text": "Запустить курс «AI-креатор / Prompt-инженер» в III кв."}]}, {"date": "2026-05-28", "region": "World", "filename": "2026-05-28_World.md", "level": 9, "short": ["**Слияние Coursera + Udemy ($2,5 млрд)** закрылось в мае 2026 — крупнейшая консолидация в B2C EdTech. Объединённая компания получает 100M+ зарегистрированных учащихся и общий каталог 250 000+ курсов. Уровень дня: 9/10.", "**KKR купил Instructure (LMS Canvas) за $4,8 млрд**, Bain Capital купил PowerSchool за $5,6 млрд. Big tech / private equity активно консолидируют инфраструктурный EdTech.", "**xAI + правительство Сальвадора**: Grok развёрнут как национальный ИИ-наставник в 5 000+ школах (1M студентов). Первый прецедент полностью национального ИИ-наставника. Сильнейший сигнал для F-10 (GR)."], "insights": [{"num": "1", "title": "Coursera + Udemy: слияние за $2,5 млрд закрылось", "what": "В мае 2026 закрылось all-stock-объединение Coursera и Udemy. Объединённая компания позиционируется как «глобальная платформа skills для AI-эры». 100M+ зарегистрированных учащихся, 250 000+ курсов, доминирование в корпоративном сегменте (Coursera for Business + Udemy Business).", "source": "[Coursera to Combine with Udemy](https://investors.udemy.com/news-releases/news-release-details/coursera-combine-udemy-empower-global-workforce-skills-ai-era), Udemy IR. [Coursera Udemy Merger Analysis](https://intuitionlabs.ai/pdfs/coursera-udemy-merger-an-analysis-of-the-online-learning-market.pdf), IntuitionLabs.", "why": "- F-13 (lifelong / корп-программы) — глобальный конкурент в B2B-обучении становится огромным. Российский рынок защищён регуляторно, но репутационно — давление. - F-08 (Synergy.ru) — модель «one platform for skills» — образец для развития нашей платформы. - F-11 (M&A) — пример того, как два больших игрока консолидируются, чтобы выжить.", "action": "в очередь. Обсудить на ближайшем CEO-совете возможность аналогичной консолидации в РФ (например, Skillbox + GeekBrains в зоне риска).", "focuses": ["F-11", "F-13", "F-08"]}, {"num": "2", "title": "KKR купил Instructure (Canvas) за $4,8 млрд; Bain Capital купил PowerSchool за $5,6 млрд", "what": "Два крупнейших private equity делают take-private LMS-гигантов. Canvas (Instructure) обслуживает 30% университетов США, PowerSchool — K-12-сегмент (школы). Покупка по $4,8 и $5,6 млрд = многократная оценка относительно выручки.", "source": "[EdTech M&A in 2026: AI Tutors, Corporate Training & Buyer Trends](https://www.feinternational.com/blog/edtech-ma), FE International. [EdTech Market Update Q1 2026](https://newmarketpitch.com/blogs/news/edtech-market-update), New Market Pitch.", "why": "- F-11 (Консолидация) — глобальный сигнал: «институциональный» (университетский/школьный) EdTech получает огромную ликвидность от PE. Это конец «эры стартапов» — начало «эры платформ». - F-08 (Synergy.ru) — стратегия должна учитывать, что в 2027-28 крупные PE могут зайти в российский EdTech (через прокси-структуры). К этому надо быть готовым.", "action": "наблюдать. Поручить Corp Dev (H-062) ежеквартально отслеживать M&A-активность глобальных PE в EdTech.", "focuses": ["F-08", "F-11"]}, {"num": "3", "title": "xAI + Сальвадор: первый национальный ИИ-наставник", "what": "xAI Илона Маска заключил соглашение с правительством Сальвадора. Grok развёрнут как национальный ИИ-наставник в 5 000+ школах, охватывает 1M+ студентов. Это первый в мире прецедент полностью национального государственного ИИ-наставника. Дополнительно: California Community Colleges заключили партнёрство с Nectir — бесплатные ИИ-наставники для всех 116 кампусов (2,1M студентов).", "source": "[EdTech & AI in Education Statistics 2026](https://tutorbase.com/statistics/edtech-ai), TutorBase.", "why": "- F-10 (GR / работа с государством) — прецедент: ИИ-наставник как нацпрограмма. В РФ можно предложить аналог Минобрнауки / Минпросвещения. - F-03 (Автоматизация на ИИ), F-08 (Synergy.ru) — конкурент по AI-tutor становится не Skillbox, а государство + xAI/OpenAI. - F-13 (lifelong) — масштабное доступное обучение становится новым стандартом.", "action": "немедленное (GR-pitch). Подготовить концепт «Национальный ИИ-наставник Россия» для встречи с Минпросвещения. Связать с H-035 (AI-академия для учителей) — расширить до национального масштаба.", "focuses": ["F-03", "F-08", "F-13", "F-10"]}], "candidates": [{"id": "H-103", "block": "Партнёрства и экосистема / GR", "text": "Подготовить концепт «Национальный ИИ-наставник Россия» для Минпросвещения и Минобрнауки (пилот в 2-3 регионах)."}, {"id": "H-104", "block": "IT / продукт", "text": "Аудит модели «one platform for skills» (Coursera+Udemy) и применение к Synergy."}]}, {"date": "2026-10-31", "region": "RF", "filename": "Рынок образования", "short": ["Колледжи зачислили 1,3 млн человек. Подано более 4,32 млн заявлений. Один абитуриент мог подать несколько заявлений."], "candidates": [], "insights": [{"num": 1, "title": "Итоги приёма в колледжи на конец октября", "what": "Колледжи зачислили 1,3 млн человек. Подано более 4,32 млн заявлений. Один абитуриент мог подать несколько заявлений.", "focuses": ["F-05"], "source": "<a href=\"https://www.kommersant.ru/doc/9092347\" target=\"_blank\" rel=\"noopener\">Минпросвещения в «Коммерсанте» ↗</a>"}]}, {"date": "2026-11-03", "region": "RF", "filename": "Рынок образования", "short": ["В январе–сентябре выручка составила 119 млрд ₽ (+12,1% год к году). В III квартале «Синергия» заняла первое место с 7,2 млрд ₽."], "candidates": [], "insights": [{"num": 1, "title": "Выручка топ-100 EdTech за девять месяцев", "what": "В январе–сентябре выручка составила 119 млрд ₽ (+12,1% год к году). В III квартале «Синергия» заняла первое место с 7,2 млрд ₽.", "focuses": [], "source": "<a href=\"https://www.kommersant.ru/doc/9079283\" target=\"_blank\" rel=\"noopener\">Smart Ranking в «Коммерсанте» ↗</a>"}]}], "weekly": [], "monthly": [], "generated_at": "02.12.2026"}, "focuses": [{"id": "F-01", "name": "Привлечение иностранных студентов", "icon": "🌐", "goal": "Рост доли иностранных студентов в портфеле Синергии", "linked_hypotheses": ["H-049"], "hyp_count": 1}, {"id": "F-02", "name": "HR — международное кадровое агентство", "icon": "👥", "goal": "Запуск отдельного направления — кадровое агентство", "linked_hypotheses": [], "hyp_count": 0}, {"id": "F-03", "name": "Автоматизация на основе ИИ", "icon": "🤖", "goal": "Массовое внедрение ИИ в операционные и продуктовые процессы", "linked_hypotheses": ["H-001", "H-002", "H-004", "H-013", "H-038", "H-044", "H-057", "H-058", "H-074", "H-077", "H-083", "H-095"], "hyp_count": 12}, {"id": "F-04", "name": "Снижение оттока студентов", "icon": "📉", "goal": "Сократить отчисления на этапе обучения", "linked_hypotheses": ["H-014", "H-016", "H-029", "H-030"], "hyp_count": 4}, {"id": "F-05", "name": "Конверсия СПО → БАК → МАГ → АСП", "icon": "🎓", "goal": "Удержание студента между уровнями + кросс-сейл", "linked_hypotheses": ["H-007", "H-015", "H-017", "H-055"], "hyp_count": 4}, {"id": "F-06", "name": "Укрепление репутации (SERM)", "icon": "⭐", "goal": "Управление онлайн-репутацией бренда «Синергия»", "linked_hypotheses": ["H-003", "H-039"], "hyp_count": 2}, {"id": "F-07", "name": "Масштабирование в Дубае", "icon": "🇦🇪", "goal": "Запуск кампуса в Дубае, привлечение студентов MENA", "linked_hypotheses": [], "hyp_count": 0}, {"id": "F-08", "name": "Развитие платформы Synergy.ru", "icon": "💻", "goal": "Synergy.ru как B2C-продукт + интеграционная среда", "linked_hypotheses": ["H-008", "H-009", "H-073", "H-094", "H-096"], "hyp_count": 5}, {"id": "F-09", "name": "Unit-экономика: CAC, LTV, ROI", "icon": "📊", "goal": "Улучшение юнит-экономики продуктов", "linked_hypotheses": ["H-001", "H-013", "H-014", "H-036", "H-042"], "hyp_count": 5}, {"id": "F-10", "name": "GR и работа с государством", "icon": "🏛", "goal": "Госконтракты, аккредитации, партнёрства", "linked_hypotheses": ["H-035", "H-067"], "hyp_count": 2}, {"id": "F-11", "name": "Консолидация рынка (M&A)", "icon": "🤝", "goal": "Поглощение частных вузов и EdTech-компаний", "linked_hypotheses": ["H-045", "H-059", "H-066"], "hyp_count": 3}, {"id": "F-12", "name": "Прямой маркетинг — армия 10 000 агентов к 2030", "icon": "👨‍💼", "goal": "Возрождение прямых продаж через сеть агентов", "linked_hypotheses": [], "hyp_count": 0}, {"id": "F-13", "name": "Непрерывное образование и микрообучение", "icon": "♾", "goal": "Lifelong learning + микрообучение + корп-программы", "linked_hypotheses": ["H-007", "H-017", "H-035", "H-055"], "hyp_count": 4}, {"id": "F-14", "name": "Оптимизация операций", "icon": "⚙", "goal": "Повышение производительности всех функций", "linked_hypotheses": ["H-033", "H-034", "H-083", "H-084", "H-091"], "hyp_count": 5}]};
+const BLOCKS = ['ИИ и автоматизация','Продажи и воронки','Маркетинг и продвижение','IT / продукт','Образовательный процесс','CRM и аналитика','Клиентский путь','Монетизация','HR / оргструктура','Партнёрства и экосистема'];
+
+// ====== Build navigation tabs ======
+const tabsEl = document.getElementById('tabs');
+
+// Системные табы — в начале (Дашборд, Мониторинг, Отчёты, Фокусы, Загрузка)
+const SYSTEM_TABS = [
+  {id: 'dashboard', icon: '📊', label: 'Дашборд', active: true},
+  {id: 'monitoring', icon: '📰', label: 'Ежедневный мониторинг'},
+  {id: 'reports', icon: '📈', label: 'Отчёты'},
+  {id: 'focuses', icon: '🎯', label: 'Фокусы Синергии'},
+  {id: 'upload', icon: '🗂', label: 'Загрузка документа'},
+];
+SYSTEM_TABS.forEach(t => {
+  const btn = document.createElement('button');
+  btn.className = 'tab' + (t.active ? ' active' : '');
+  btn.dataset.target = t.id;
+  btn.innerHTML = `<span class="tab-icon">${t.icon}</span> ${t.label}`;
+  tabsEl.appendChild(btn);
+});
+
+// Разделитель и табы по источникам
+const sep = document.createElement('span');
+sep.style.cssText = 'border-left: 1px solid rgba(255,255,255,0.25); margin: 0 8px;';
+tabsEl.appendChild(sep);
+
+DATA.competitors.forEach(c => {
+ const t = document.createElement('button');
+ t.className = 'tab';
+ t.dataset.target = c.id;
+ t.innerHTML = `<span class="tab-icon">${c.icon}</span> ${c.short_name.length > 20 ? c.short_name.substring(0, 18) + '…' : c.short_name}`;
+ t.title = c.short_name + ' — ' + c.short_doc;
+ tabsEl.appendChild(t);
+});
+
+tabsEl.addEventListener('click', e => {
+ const tab = e.target.closest('.tab');
+ if (!tab) return;
+ document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+ tab.classList.add('active');
+ document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+ const target = tab.dataset.target === 'dashboard' ? 'page-dashboard' : 'page-' + tab.dataset.target;
+ document.getElementById(target).classList.add('active');
+ window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// ====== Generate presentation pages ======
+const pagesContainer = document.getElementById('presentation-pages');
+DATA.competitors.forEach(c => {
+ const page = document.createElement('section');
+ page.className = 'page';
+ page.id = 'page-' + c.id;
+
+ const tldrHtml = (c.tldr || []).map(t => `<li>${t}</li>`).join('');
+ const insightsHtml = (c.insights || []).map(t => `<li>${t}</li>`).join('');
+ const stealHtml = (c.steal || []).map(s => `<div class="steal-item"><strong>${s[0]}</strong><span class="desc">${s[1]}</span></div>`).join('');
+
+ // Filter hypotheses for this competitor by comp_id
+ const compHypsFinal = DATA.hypotheses.filter(h => h.comp_id === c.id);
+ const hypsTable = compHypsFinal.map(h => `
+ <tr>
+ <td><span class="hyp-id">${h.id}</span></td>
+ <td><span class="block-tag">${h.block}</span></td>
+ <td>${h.hypothesis}</td>
+ <td><span class="pri ${h.priority}">${h.priority}</span></td>
+ <td>${h.effect}</td>
+ <td>${h.effort}</td>
+ </tr>
+ `).join('');
+
+ page.innerHTML = `
+ <div class="presentation-header">
+ <div class="presentation-icon">${c.icon}</div>
+ <div class="presentation-meta">
+ <h1>${c.short_doc}</h1>
+ <div class="source">${c.name} • ${c.segment}</div>
+ <div class="info-row">
+ <span>📄 ${c.pages}</span>
+ <span>📅 ${c.doc_date}</span>
+ <span>🔍 Анализ ${c.analysis_date}</span>
+ <span>💡 ${compHypsFinal.length} гипотез</span>
+ <span>🔥 ${compHypsFinal.filter(h=>h.priority==='High').length} High</span>
+ </div>
+ </div>
+ </div>
+
+ <h2 class="section">Релевантность для Синергии</h2>
+ <div class="card">
+ <p>${c.notes}</p>
+ </div>
+
+ <h2 class="section">Коротко — ключевые выводы</h2>
+ <div class="card"><ul class="bullet-list">${tldrHtml || '<li class="empty-state">Нет данных</li>'}</ul></div>
+
+ <h2 class="section">Сильные решения и ключевые инсайты</h2>
+ <div class="card"><ul class="bullet-list">${insightsHtml || '<li class="empty-state">Нет данных</li>'}</ul></div>
+
+ <h2 class="section">💎 Что украсть (нестандартные механики)</h2>
+ <div class="card">${stealHtml || '<div class="empty-state">Нет данных</div>'}</div>
+
+ <h2 class="section">Actionable-гипотезы (${compHypsFinal.length})</h2>
+ <table class="hypotheses-table">
+ <thead><tr><th>ID</th><th>Блок</th><th>Гипотеза</th><th>Приоритет</th><th>Эффект</th><th>Effort</th></tr></thead>
+ <tbody>${hypsTable || '<tr><td colspan="6" class="empty-state">Нет гипотез</td></tr>'}</tbody>
+ </table>
+
+ <div style="margin-top: 22px; padding: 16px; background: #312327; border-left: 4px solid var(--orange); border-radius: 6px; font-size: 13px;">
+ <strong>📄 Полный strategy memo:</strong> <code style="background:var(--card);padding:2px 6px;border-radius:3px;">${c.memo_link}</code><br>
+ Откройте файл напрямую через <code>02_Reports/</code> для расширенного анализа с дорожной карты и рисками.
+ </div>
+ `;
+ pagesContainer.appendChild(page);
+});
+
+// ====== KPI ======
+document.getElementById('kpi-sources').textContent = DATA.competitors.length;
+document.getElementById('kpi-total').textContent = DATA.hypotheses.length;
+document.getElementById('kpi-high').textContent = DATA.hypotheses.filter(h=>h.priority==='High').length;
+document.getElementById('kpi-med').textContent = DATA.hypotheses.filter(h=>h.priority==='Medium').length;
+document.getElementById('kpi-quick').textContent = DATA.hypotheses.filter(h=>['XS','S'].includes(h.effort)).length;
+
+// ====== Competitor cards ======
+const compGrid = document.getElementById('competitor-grid');
+DATA.competitors.forEach(c => {
+ const card = document.createElement('div');
+ card.className = 'comp-card';
+ card.onclick = () => {
+ document.querySelector(`.tab[data-target="${c.id}"]`).click();
+ };
+ card.innerHTML = `
+ <div class="comp-icon">${c.icon}</div>
+ <div class="comp-name">${c.short_name}</div>
+ <div class="comp-doc">${c.short_doc}</div>
+ <div class="comp-badges">
+ <span class="badge ${c.badge.includes('⭐') ? 'featured' : ''}">${c.badge}</span>
+ <span class="badge">${c.pages}</span>
+ <span class="badge">${c.segment}</span>
+ </div>
+ <div class="comp-stats">
+ <div class="comp-stat"><strong>${c.hyp_count}</strong>гипотез</div>
+ <div class="comp-stat"><strong style="color:var(--green)">${c.high_count}</strong>High</div>
+ </div>
+ `;
+ compGrid.appendChild(card);
+});
+
+// ====== Charts ======
+Chart.defaults.color = '#ccccd3';
+const navy = '#e6999d';
+const orange = '#ff5159';
+const palette = ['#eeeef1','#ff5159','#10B981','#F59E0B','#6366F1','#EC4899','#14B8A6','#8B5CF6','#EF4444','#06B6D4'];
+
+// Chart: blocks
+const blockCounts = {};
+BLOCKS.forEach(b => blockCounts[b] = 0);
+DATA.hypotheses.forEach(h => { if (blockCounts[h.block] !== undefined) blockCounts[h.block]++; });
+new Chart(document.getElementById('chart-blocks'), {
+ type: 'bar',
+ data: { labels: BLOCKS, datasets: [{ data: BLOCKS.map(b => blockCounts[b]), backgroundColor: palette, borderRadius: 6 }] },
+ options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { grid: { color: '#39393d' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }, maintainAspectRatio: false }
+});
+
+// Chart: priority stacked by effort
+const priorities = ['High','Medium','Low'];
+const efforts = ['XS','S','M','L','XL'];
+const stackData = priorities.map(p => efforts.map(e =>
+ DATA.hypotheses.filter(h => h.priority === p && h.effort === e).length
+));
+new Chart(document.getElementById('chart-priority'), {
+ type: 'bar',
+ data: {
+ labels: priorities,
+ datasets: efforts.map((e, i) => ({
+ label: e, data: stackData.map(row => row[i]), backgroundColor: palette[i+2]
+ }))
+ },
+ options: {
+ plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } },
+ scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: { color: '#39393d' } } },
+ maintainAspectRatio: false
+ }
+});
+
+// Chart: top sources (используем уже пересчитанные hyp_count)
+const sortedSrc = DATA.competitors
+ .map(c => [c.short_name, c.hyp_count])
+ .sort((a,b) => b[1]-a[1]);
+new Chart(document.getElementById('chart-sources'), {
+ type: 'bar',
+ data: {
+ labels: sortedSrc.map(s => s[0].length > 25 ? s[0].substring(0,22) + '…' : s[0]),
+ datasets: [{ data: sortedSrc.map(s => s[1]), backgroundColor: navy, borderRadius: 6 }]
+ },
+ options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { grid: { color: '#39393d' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }, maintainAspectRatio: false }
+});
+
+// Chart: effort distribution
+const effortCounts = {};
+efforts.forEach(e => effortCounts[e] = DATA.hypotheses.filter(h => h.effort === e).length);
+new Chart(document.getElementById('chart-effort'), {
+ type: 'doughnut',
+ data: {
+ labels: efforts,
+ datasets: [{
+ data: efforts.map(e => effortCounts[e]),
+ backgroundColor: ['#10B981','#22D3EE','#F59E0B','#FB923C','#EF4444'],
+ borderWidth: 2,
+ borderColor: 'white'
+ }]
+ },
+ options: { plugins: { legend: { position: 'right', labels: { font: { size: 12 } } } }, maintainAspectRatio: false, cutout: '55%' }
+});
+
+// ====== Top-15 table ======
+const TOP15_IDS = ['H-027','H-001','H-029','H-003','H-002','H-033','H-052','H-005','H-007','H-013','H-035','H-044','H-017','H-020','H-021'];
+const top15tbody = document.querySelector('#top15-table tbody');
+TOP15_IDS.forEach((id, idx) => {
+ const h = DATA.hypotheses.find(x => x.id === id);
+ if (!h) return;
+ const tr = document.createElement('tr');
+ tr.innerHTML = `<td><strong>#${idx+1}</strong></td><td><span class="hyp-id">${h.id}</span></td><td><span class="block-tag">${h.block}</span></td><td>${h.hypothesis}</td><td>${h.competitor.substring(0, 25)}${h.competitor.length > 25 ? '…' : ''}</td><td><span class="pri ${h.priority}">${h.priority}</span></td><td>${h.effort}</td>`;
+ top15tbody.appendChild(tr);
+});
+
+// ====== Full table with filters ======
+const fBlock = document.getElementById('f-block');
+const fPriority = document.getElementById('f-priority');
+const fCompetitor = document.getElementById('f-competitor');
+const fEffort = document.getElementById('f-effort');
+const fSegment = document.getElementById('f-segment');
+const fAudience = document.getElementById('f-audience');
+const fFormat = document.getElementById('f-format');
+const fSearch = document.getElementById('f-search');
+
+BLOCKS.forEach(b => { const o = document.createElement('option'); o.value = b; o.textContent = b; fBlock.appendChild(o); });
+DATA.competitors.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.short_name.length > 35 ? c.short_name.substring(0, 33) + '…' : c.short_name; fCompetitor.appendChild(o); });
+
+function resourceBars(h) {
+  const items = [
+    {label: 'Спец', val: h.talent || 5, color: '#6366F1'},
+    {label: 'Бюд', val: h.budget || 5, color: '#10B981'},
+    {label: 'Время', val: h.time_score || 5, color: '#F59E0B'},
+    {label: 'Риск', val: h.risk_score || 5, color: '#EF4444'},
+  ];
+  return items.map(i =>
+    `<div style="display:flex;align-items:center;gap:3px;font-size:10px;line-height:1.1;margin-bottom:1px;">
+       <span style="width:32px;color:var(--text-light);">${i.label}</span>
+       <span style="display:inline-block;width:${i.val*8}px;max-width:80px;height:6px;background:${i.color};border-radius:2px;"></span>
+       <span style="color:var(--text-light);">${i.val}</span>
+     </div>`).join('');
+}
+
+function applyFilters() {
+ const block = fBlock.value;
+ const priority = fPriority.value;
+ const compId = fCompetitor.value;
+ const effort = fEffort.value;
+ const segment = fSegment.value;
+ const audience = fAudience.value;
+ const fmt = fFormat.value;
+ const q = fSearch.value.toLowerCase();
+ const filtered = DATA.hypotheses.filter(h =>
+ (!block || h.block === block) &&
+ (!priority || h.priority === priority) &&
+ (!compId || h.comp_id === compId) &&
+ (!effort || h.effort === effort) &&
+ (!segment || h.segment === segment) &&
+ (!audience || h.audience === audience) &&
+ (!fmt || h.format === fmt) &&
+ (!q || (h.hypothesis + ' ' + h.why + ' ' + h.effect).toLowerCase().includes(q))
+ );
+ const tbody = document.querySelector('#full-table tbody');
+ tbody.innerHTML = '';
+ filtered.forEach(h => {
+ const tr = document.createElement('tr');
+ tr.innerHTML = `<td><span class="hyp-id">${h.id}</span></td><td><span class="block-tag">${h.block}</span></td><td>${h.hypothesis}</td><td>${h.competitor.substring(0, 25)}${h.competitor.length > 25 ? '…' : ''}</td><td><span class="pri ${h.priority}">${h.priority}</span></td><td>${h.effort}</td><td style="min-width:130px;">${resourceBars(h)}</td>`;
+ tbody.appendChild(tr);
+ });
+ document.getElementById('filter-count').textContent = `Показано: ${filtered.length} из ${DATA.hypotheses.length}`;
+}
+[fBlock, fPriority, fCompetitor, fEffort, fSegment, fAudience, fFormat].forEach(el => el.addEventListener('change', applyFilters));
+fSearch.addEventListener('input', applyFilters);
+applyFilters();
+
+// ====== Карта конкурентного ландшафта ======
+function drawLandscapeMap() {
+  const container = document.getElementById('landscape-map');
+  if (!container || !DATA.landscape) return;
+  // Фиксированный viewBox — пропорции сохраняются за счёт preserveAspectRatio
+  const W = 1000, H = 520;
+  const M = 70;
+  const segColors = {
+    'corporate': '#ff5159', 'dpo': '#eeeef1', 'school': '#10B981',
+    'language': '#8B5CF6', 'vo': '#6366F1', 'spo': '#F59E0B', 'any': '#EC4899'
+  };
+  const segLabels = {'corporate':'Корп','dpo':'ДПО','school':'Школа','language':'Языки','vo':'ВО/наука','spo':'СПО','any':'Универс.'};
+  const players = [...DATA.landscape];
+  const plotW = W - M - 30;
+  const plotH = H - M - 40;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block; width:100%; height:auto; max-height:560px; background:#242429; border-radius:10px; font-family:Arial,sans-serif;">`;
+
+  // Лидирующий квадрант (фон)
+  svg += `<rect x="${M + plotW*0.55}" y="40" width="${plotW*0.45}" height="${plotH*0.45 - 5}" fill="#10B981" opacity="0.06"/>`;
+  svg += `<text x="${W-40}" y="58" text-anchor="end" font-size="12" fill="#10B981" font-weight="700">Лидеры рынка</text>`;
+
+  // Сетка
+  for (let i = 1; i <= 9; i++) {
+    const x = M + plotW*i/10;
+    svg += `<line x1="${x}" y1="${H-M}" x2="${x}" y2="40" stroke="#47474e" stroke-width="0.5" stroke-dasharray="2,2"/>`;
+    const y = (H-M) - plotH*i/10;
+    svg += `<line x1="${M}" y1="${y}" x2="${W-30}" y2="${y}" stroke="#47474e" stroke-width="0.5" stroke-dasharray="2,2"/>`;
+  }
+
+  // Оси
+  svg += `<line x1="${M}" y1="${H-M}" x2="${W-30}" y2="${H-M}" stroke="#999" stroke-width="1.5"/>`;
+  svg += `<line x1="${M}" y1="${H-M}" x2="${M}" y2="40" stroke="#999" stroke-width="1.5"/>`;
+  svg += `<text x="${M + plotW/2}" y="${H-20}" text-anchor="middle" font-size="14" font-weight="600" fill="#eeeef1">Зрелость продуктового стека →</text>`;
+  svg += `<text x="${20}" y="${40 + plotH/2}" transform="rotate(-90 20 ${40 + plotH/2})" text-anchor="middle" font-size="14" font-weight="600" fill="#eeeef1">↑ Размер игрока (выручка)</text>`;
+
+  // Метки шкалы
+  for (let i = 0; i <= 10; i += 2) {
+    const x = M + plotW*i/10;
+    const y = (H-M) - plotH*i/10;
+    svg += `<text x="${x}" y="${H-M+15}" text-anchor="middle" font-size="10" fill="#999">${i}</text>`;
+    svg += `<text x="${M-8}" y="${y+4}" text-anchor="end" font-size="10" fill="#999">${i}</text>`;
+  }
+
+  // Точки игроков (с anti-overlap для подписи)
+  players.forEach((p, idx) => {
+    const x = M + plotW*p.maturity/10;
+    const y = (H-M) - plotH*p.size/10;
+    const color = segColors[p.segment] || '#666';
+    const isUs = p.name.includes('Синергия');
+    const r = isUs ? 16 : 10;
+    svg += `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" opacity="${isUs?0.95:0.75}" stroke="${isUs?'#FFD700':'white'}" stroke-width="${isUs?3:2}"/>`;
+    // Подпись с фоном для читаемости
+    const labelY = y - r - 6;
+    const textWidth = p.name.length * 6.5;
+    svg += `<rect x="${x - textWidth/2 - 4}" y="${labelY - 12}" width="${textWidth + 8}" height="16" fill="#202024" opacity="0.95" rx="3"/>`;
+    svg += `<text x="${x}" y="${labelY}" text-anchor="middle" font-size="11" font-weight="${isUs?'700':'600'}" fill="${isUs?'#eeeef1':'#eeeef1'}">${p.name}</text>`;
+    if (p.category) {
+      svg += `<text x="${x}" y="${y+r+14}" text-anchor="middle" font-size="9" fill="#b4b4bc">${p.category}</text>`;
+    }
+  });
+
+  svg += `</svg>`;
+
+  // Легенда — отдельным flex-блоком вне SVG (адаптивная)
+  let legend = `<div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:10px; padding:10px; background:#242429; border-radius:8px;">`;
+  ['corporate','dpo','school','language','vo','any'].forEach(s => {
+    legend += `<div style="display:flex; align-items:center; gap:6px; font-size:12px; color:#c6c6ce;">
+      <span style="display:inline-block; width:12px; height:12px; border-radius:50%; background:${segColors[s]};"></span>
+      ${segLabels[s]}
+    </div>`;
+  });
+  legend += `<div style="display:flex; align-items:center; gap:6px; font-size:12px; color:#999; border-left:1px solid #47474e; padding-left:14px;">
+    <span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:#ff5159; border:3px solid #FFD700;"></span>
+    Корпорация Синергия (мы)
+  </div>`;
+  legend += `</div>`;
+
+  container.innerHTML = svg + legend;
+}
+drawLandscapeMap();
+// При раскрытии вкладки или ресайзе — пересобрать (важно если страница изначально скрыта)
+window.addEventListener('resize', drawLandscapeMap);
+document.getElementById('tabs').addEventListener('click', () => setTimeout(drawLandscapeMap, 50));
+
+// ====== Форсайт 2-3 года ======
+function fillForesight() {
+  if (!DATA.foresight_2028) return;
+  const d = DATA.foresight_2028;
+  const impactColor = {'critical':'#EF4444','high':'#10B981','medium':'#F59E0B','low':'#b4b4bc'};
+  const drv = document.getElementById('foresight-drivers');
+  if (drv) drv.innerHTML = d.drivers.map(x =>
+    `<li><b>${x.trend}</b><span style="display:inline-block;background:${impactColor[x.impact]};color:white;font-size:10px;padding:1px 6px;border-radius:3px;margin-left:6px;">${x.impact}</span><br><span style="font-size:11px;color:var(--text-light);">${x.source}</span></li>`).join('');
+  const skl = document.getElementById('foresight-skills');
+  if (skl) skl.innerHTML = d.skills_in_demand_2028.map(x =>
+    `<li><b>${x.skill}</b> <span style="color:var(--orange);font-size:11px;">— спрос ${x.demand}</span><br><span style="font-size:11px;color:var(--text-light);">${x.sources}</span></li>`).join('');
+  const tch = document.getElementById('foresight-tech');
+  if (tch) tch.innerHTML = d.tech_to_watch.map(x =>
+    `<li><b>${x.tech}</b><br><span style="font-size:11px;color:var(--text-light);">⏱ ${x.horizon} · 🎯 ${x.decision}</span></li>`).join('');
+}
+fillForesight();
+
+// ====== Бенчмарк-плейсхолдер ======
+function fillBenchmark() {
+  if (!DATA.benchmark_placeholder) return;
+  const b = DATA.benchmark_placeholder;
+  document.getElementById('benchmark-description').textContent = b.description;
+  document.getElementById('benchmark-cost').textContent = b.estimated_cost;
+  document.getElementById('benchmark-output').textContent = b.expected_output;
+  const tbody = document.querySelector('#benchmark-sources tbody');
+  if (tbody) tbody.innerHTML = b.data_sources.map(s =>
+    `<tr><td><b>${s.source}</b></td><td>${s.data}</td><td>${s.cost}</td><td>${s.effort}</td></tr>`).join('');
+}
+fillBenchmark();
+
+// ====== Ежедневный мониторинг ======
+function renderMonitoring() {
+  const mon = DATA.monitoring || {};
+  const daily = mon.daily || [];
+  const meta = document.getElementById('monitoring-meta');
+  if (meta) {
+    const today = daily[daily.length-1];
+    meta.innerHTML = `
+      <span>📅 Отчётов: ${daily.length}</span>
+      <span>🔄 Обновлено: ${mon.generated_at || '—'}</span>
+      ${today ? `<span>📊 Последний день: ${today.date} (${today.region})</span>` : ''}
+    `;
+  }
+  // Заполнить фильтр фокусов
+  const fSel = document.getElementById('m-focus');
+  if (fSel && (DATA.focuses || []).length) {
+    DATA.focuses.forEach(f => {
+      const o = document.createElement('option');
+      o.value = f.id; o.textContent = f.id + ' ' + f.name;
+      fSel.appendChild(o);
+    });
+  }
+  applyMonFilters();
+}
+
+function applyMonFilters() {
+  const region = document.getElementById('m-region').value;
+  const period = document.getElementById('m-period').value;
+  const focus = document.getElementById('m-focus').value;
+  const q = document.getElementById('m-search').value.toLowerCase();
+  const daily = (DATA.monitoring || {}).daily || [];
+
+  let cutoff = null;
+  if (period) {
+    cutoff = new Date(); cutoff.setDate(cutoff.getDate() - parseInt(period));
+  }
+
+  const reports = daily.filter(r => {
+    if (region && r.region !== region) return false;
+    if (cutoff && new Date(r.date) < cutoff) return false;
+    if (focus && !r.insights.some(i => i.focuses.includes(focus))) return false;
+    if (q && JSON.stringify(r).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+
+  const feed = document.getElementById('monitoring-feed');
+  if (!feed) return;
+  if (!reports.length) {
+    feed.innerHTML = '<div class="empty-state">Нет отчётов под фильтр. Скажите Клоду «Сделай ежедневный мониторинг».</div>';
+    document.getElementById('m-count').textContent = `Показано: 0 отчётов`;
+    return;
+  }
+
+  feed.innerHTML = reports.slice().reverse().map(r => {
+    const lvlColor = r.level >= 8 ? '#EF4444' : (r.level >= 5 ? '#F59E0B' : '#10B981');
+    const regionFlag = r.region === 'RF' ? '🇷🇺 РФ' : '🌍 Мир';
+    return `
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+          <div>
+            <div style="font-size:13px; color:var(--text-light);">${regionFlag} · ${r.date} · ${r.filename}</div>
+            <h3 style="color:var(--navy); margin-top:4px;">${r.insights.length} инсайтов · ${r.candidates.length} кандидатов в реестр</h3>
+          </div>
+          <div style="text-align:center; padding:6px 12px; background:${lvlColor}; color:white; border-radius:8px; font-weight:700;">
+            ${r.level ? 'Уровень '+r.level+'/10' : 'Данные рынка'}
+          </div>
+        </div>
+        <div style="background:#242429; padding:10px 14px; border-radius:6px; margin-bottom:12px;">
+          <b style="color:var(--navy);">Коротко:</b>
+          <ul style="margin:6px 0 0 18px; font-size:13px; line-height:1.5;">
+            ${r.short.map(s => '<li>' + s + '</li>').join('')}
+          </ul>
+        </div>
+        ${r.insights.map((ins, idx) => `
+          <details style="margin-bottom:8px; border:1px solid var(--border); border-radius:6px; padding:8px 12px;">
+            <summary style="cursor:pointer; font-weight:600; color:var(--navy);">
+              ${ins.num}. ${ins.title}
+              ${ins.focuses.map(f => `<span class="badge" style="margin-left:6px;">${f}</span>`).join('')}
+            </summary>
+            <div style="padding:8px 0; font-size:13px;">
+              <p><b>Что:</b> ${ins.what}</p>
+              ${ins.source ? `<p><b>Источник:</b> ${ins.source}</p>` : ''}
+              ${ins.why ? `<p><b>Зачем Синергии:</b> ${ins.why}</p>` : ''}
+              ${ins.action ? `<p><b>Действие:</b> ${ins.action}</p>` : ''}
+            </div>
+          </details>
+        `).join('')}
+        ${r.candidates.length ? `
+          <div style="margin-top:10px; padding:10px 14px; background:#312327; border-left:3px solid var(--orange); border-radius:6px;">
+            <b style="color:var(--orange);">Кандидаты в реестр:</b>
+            <ul style="margin:6px 0 0 18px; font-size:12px;">
+              ${r.candidates.map(c => `<li><span class="hyp-id">${c.id}</span> [${c.block}] ${c.text}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+  document.getElementById('m-count').textContent = `Показано: ${reports.length} отчёт(ов)`;
+}
+
+['m-region','m-period','m-focus'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('change', applyMonFilters);
+});
+const ms = document.getElementById('m-search');
+if (ms) ms.addEventListener('input', applyMonFilters);
+renderMonitoring();
+
+// ====== Отчёты ======
+function renderReports() {
+  const mon = DATA.monitoring || {};
+  const wkly = mon.weekly || [];
+  const mthly = mon.monthly || [];
+  const wmeta = document.getElementById('reports-meta');
+  if (wmeta) wmeta.innerHTML = `<span>📅 Еженедельных: ${wkly.length}</span><span>📆 Ежемесячных: ${mthly.length}</span>`;
+
+  const wEl = document.getElementById('weekly-list');
+  if (wEl) wEl.innerHTML = wkly.length
+    ? wkly.map(r => `<div class="card" style="margin-bottom:10px;"><b>📄 ${r.name}</b> <span style="color:var(--text-light); font-size:12px;">(${r.size_kb} KB)</span><br><span style="font-size:13px; color:var(--text-light);">в папке 06_Weekly_Reports/</span></div>`).join('')
+    : '<div class="empty-state">Пока нет. Сформируется автоматически каждый понедельник в 09:00 МСК — или скажите Клоду «Собери еженедельный обзор».</div>';
+
+  const mEl = document.getElementById('monthly-list');
+  if (mEl) mEl.innerHTML = mthly.length
+    ? mthly.map(r => `<div class="card" style="margin-bottom:10px;"><b>📄 ${r.name}</b> <span style="color:var(--text-light); font-size:12px;">(${r.size_kb} KB)</span><br><span style="font-size:13px; color:var(--text-light);">в папке 07_Monthly_Reports/</span></div>`).join('')
+    : '<div class="empty-state">Пока нет. Сформируется 1 числа каждого месяца — или скажите Клоду «Собери ежемесячный обзор».</div>';
+}
+renderReports();
+
+// ====== 14 Фокусов Синергии ======
+function renderFocuses() {
+  const focuses = DATA.focuses || [];
+  const meta = document.getElementById('focuses-meta');
+  if (meta) {
+    const totalLinked = focuses.reduce((sum, f) => sum + (f.linked_hypotheses || []).length, 0);
+    meta.innerHTML = `<span>🎯 Фокусов: ${focuses.length}</span><span>🔗 Привязок гипотез: ${totalLinked}</span>`;
+  }
+  const grid = document.getElementById('focuses-grid');
+  if (!grid) return;
+  grid.style.cssText = 'display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:14px;';
+  grid.innerHTML = focuses.map(f => {
+    const linked = f.linked_hypotheses || [];
+    return `
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+          <span style="font-size:30px;">${f.icon}</span>
+          <div>
+            <div style="font-size:11px; color:var(--text-light); font-family:monospace;">${f.id}</div>
+            <div style="font-weight:700; color:var(--navy);">${f.name}</div>
+          </div>
+        </div>
+        <p style="font-size:13px; color:var(--text); margin-bottom:10px;">${f.goal}</p>
+        <div style="padding-top:10px; border-top:1px solid var(--border);">
+          <div style="font-size:12px; color:var(--text-light); margin-bottom:4px;">Привязанные гипотезы (${linked.length}):</div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px;">
+            ${linked.length ? linked.map(h => `<span class="hyp-id" style="background:#303036; padding:2px 7px; border-radius:4px; font-size:11px;">${h}</span>`).join('') : '<span style="font-size:11px; color:#999;">пока нет привязок</span>'}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+renderFocuses();
+
+console.log('Дашборд загружен:', DATA.competitors.length, 'источников,', DATA.hypotheses.length, 'гипотез', '· мониторинг:', ((DATA.monitoring||{}).daily||[]).length, 'отчётов', '· фокусов:', (DATA.focuses||[]).length);
+</script>
+<script>document.querySelectorAll('table').forEach(table => { const wrap = document.createElement('div'); wrap.className='table-scroll';table.before(wrap);wrap.append(table); });</script><script>const archivedId=location.hash.slice(1);const archivedTab=Array.from(document.querySelectorAll('[data-target]')).find(x=>x.dataset.target===archivedId);if(archivedTab)archivedTab.click();</script></body>
+</html>

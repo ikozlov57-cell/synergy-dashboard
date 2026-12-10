@@ -1,0 +1,26 @@
+﻿series;year;value_mln_rub;forecast;basis;note;source
+market;2016;20700.0;False;EduMarket;Оценка объёма рынка онлайн-образования;https://www.tadviser.ru/index.php/Статья:Онлайн-образование_(рынок_России)
+market;2017;20000.0;False;Ведомости;Оценка объёма рынка онлайн-образования;https://www.tadviser.ru/index.php/Статья:Онлайн-образование_(рынок_России)
+market;2018;21000.0;False;EduMarket;Оценка объёма рынка онлайн-образования;https://www.tadviser.ru/index.php/Статья:Онлайн-образование_(рынок_России)
+market;2019;47500.0;False;TAdviser;Диапазон 45–50 млрд ₽, взята середина;https://www.tadviser.ru/index.php/Статья:Онлайн-образование_(рынок_России)
+market;2020;50000.0;False;BusinesStat;Оценка рынка образовательных цифровых технологий;https://businesstat.ru/news/edtech/
+market;2021;75000.0;False;BusinesStat;Оценка рынка образовательных цифровых технологий;https://businesstat.ru/news/edtech/
+market;2022;94000.0;False;BusinesStat;Оценка рынка образовательных цифровых технологий;https://businesstat.ru/news/edtech/
+market;2023;123000.0;False;BusinesStat;Оценка рынка образовательных цифровых технологий;https://businesstat.ru/news/edtech/
+market;2024;149000.0;False;BusinesStat;Оценка рынка образовательных цифровых технологий;https://businesstat.ru/news/edtech/
+market;2025;166000.0;False;BusinesStat;Оценка рынка образовательных цифровых технологий;https://businesstat.ru/news/edtech/
+market;2026;186000.0;True;BusinesStat;Прогноз: сохранён темп +12% к 2025 году;https://businesstat.ru/news/edtech/
+top100;2020;43000.0;False;Smart Ranking;Выручка топ-100, восстановлена из темпа 2020 года;https://edtechs.ru/indeks/
+top100;2021;73000.0;False;Smart Ranking;Выручка топ-100, +70% к 2020 году;https://edtechs.ru/indeks/
+top100;2022;87800.0;False;Smart Ranking;Выручка топ-100, +17,4% к 2021 году;https://edtechs.ru/indeks/
+top100;2023;119330.0;False;Smart Ranking;Выручка топ-100, +32% к 2022 году;https://edtechs.ru/indeks/
+top100;2024;144500.0;False;Smart Ranking;Выручка топ-100, +19% к 2023 году;https://edtechs.ru/indeks/
+top100;2025;154000.0;False;Smart Ranking;Выручка топ-100, +12% к 2024 году;https://edtechs.ru/indeks/
+top100;2026;172000.0;True;Smart Ranking / сценарий дашборда;Прогноз на 2026 год, консистентен с разделом EdTech;https://edtechs.ru/indeks/
+index_market;2020;42051.0;False;Smart Ranking · индекс рынка;Сумма четырёх кварталов индекса;https://edtechs.ru/indeks/
+index_market;2021;100030.0;False;Smart Ranking · индекс рынка;Сумма четырёх кварталов индекса;https://edtechs.ru/indeks/
+index_market;2022;101363.0;False;Smart Ranking · индекс рынка;Сумма четырёх кварталов индекса;https://edtechs.ru/indeks/
+index_market;2023;120140.0;False;Smart Ranking · индекс рынка;Сумма четырёх кварталов индекса;https://edtechs.ru/indeks/
+index_market;2024;145000.0;False;Smart Ranking · индекс рынка;Годовая публикация индекса;https://edtechs.ru/indeks/
+index_market;2025;154000.0;False;Smart Ranking · индекс рынка;Годовая публикация индекса;https://edtechs.ru/indeks/
+index_market;2026;172000.0;True;Smart Ranking / сценарий дашборда;"Прогноз на 2026 год; Q1 и Q3 2026 опубликованы";https://edtechs.ru/indeks/
