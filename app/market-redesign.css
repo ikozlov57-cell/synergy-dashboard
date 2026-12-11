@@ -1,0 +1,33 @@
+/* Доли EdTech · переработанные графики и раскрывающиеся факторы рынка */
+.market-history-redesign{margin:34px 0 30px;padding:22px;border:1px solid #3a3b46;border-radius:18px;background:linear-gradient(145deg,#171b26 0,#121318 55%,#21151b 100%);box-shadow:0 18px 55px #0005}
+.history-title{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.history-title h2{margin:5px 0 0}.history-title p{max-width:660px;color:#c8cad5;font-size:13px;margin:0}
+.history-controls{display:grid;grid-template-columns:repeat(2,minmax(240px,1fr));gap:12px;margin:20px 0 14px}
+.history-controls>div{border:1px solid #393b48;border-radius:12px;background:#1c1e27;padding:12px 14px}
+.history-controls small{display:block;color:#9da6ba;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.history-controls .switches{margin:8px 0 0}.history-controls button{flex:1;background:#252833;border-color:#404352}.history-controls button.on{background:linear-gradient(135deg,#a81325,#df3545);border-color:#ff6673;box-shadow:none}
+.history-reading{display:flex;gap:10px 16px;align-items:flex-start;border-left:4px solid #65b8ff;border-radius:7px;background:#192838;padding:11px 13px;margin:14px 0;color:#dcecff;font-size:13px}.history-reading b{white-space:nowrap;color:#fff}.history-reading span{color:#cbd6e5}
+.market-history-redesign .hist-plot{background:radial-gradient(circle at 85% 15%,#262037 0,transparent 30%),linear-gradient(180deg,#121722,#101116);border-color:#414557;padding:8px;overflow:auto}
+.market-history-redesign .hist-plot svg{min-width:720px;max-height:none}
+.market-history-redesign .plot-axis line{stroke:#3b4050}.market-history-redesign .plot-axis .plot-year-line{stroke:#292d39;stroke-dasharray:3 7}
+.market-history-redesign .plot-axis text{fill:#cfd4e0}.market-history-redesign .plot-axis .plot-year{fill:#fff;font-size:14px;font-weight:800}
+.market-history-redesign .history-trace polyline{filter:drop-shadow(0 3px 4px #0008)}.market-history-redesign .history-trace circle{stroke:#11141c;stroke-width:3}
+.market-history-redesign .plot-value{fill:#f4f6fb;stroke:#11141c;stroke-width:3px;paint-order:stroke;font:800 11px Inter,Arial,sans-serif}
+.market-history-redesign .history-legend{background:#171923;border:1px solid #343744;border-radius:10px;padding:10px 12px}.market-history-redesign .history-legend span:before{height:8px;border-radius:4px}
+.edtech-segment-history{padding:22px;border:1px solid #3a3c48;border-radius:18px;background:radial-gradient(circle at 10% 5%,#183147 0,transparent 27%),radial-gradient(circle at 95% 0,#3b1a2e 0,transparent 28%),#15161b;box-shadow:0 18px 55px #0005}
+.edtech-segment-history .sr-chart-head{align-items:flex-start}.edtech-segment-history .sr-legend{max-width:580px;padding:10px;border:1px solid #373a46;border-radius:10px;background:#171820}
+.segment-chart-note{display:inline-flex;gap:6px;align-items:center;margin:12px 0 2px;padding:8px 11px;border-radius:8px;background:#202632;color:#cbd7e8;font-size:12px}.segment-chart-note b{color:#fff}
+.segment-history-chart{background:linear-gradient(180deg,#111722,#101116);border-color:#414557;overflow:auto}.segment-history-chart svg{min-width:760px}
+.segment-history-chart .sr-axis line{stroke:#343b4d}.segment-history-chart .sr-axis text{fill:#abb4c7;font-weight:600}
+.segment-history-chart .segment-total{fill:#fff;stroke:#101116;stroke-width:5px;paint-order:stroke;font:900 14px Inter,Arial,sans-serif}
+.segment-year-pill{fill:#242936;stroke:#535b70;stroke-width:1}.segment-year{fill:#fff;font:900 15px Inter,Arial,sans-serif}.segment-growth{fill:#75e0a4;font:900 13px Inter,Arial,sans-serif}.segment-growth.down{fill:#ff8190}.segment-bar.forecast{opacity:.72}.segment-bar.forecast rect{stroke:#fff8;stroke-width:1.5;stroke-dasharray:5 4}
+.market-forces{margin-top:34px;padding-top:4px}.force-title{display:flex;align-items:center;gap:10px;margin:24px 0 9px}.force-title:after{content:'';height:1px;flex:1;background:#343640}
+.force-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start;gap:13px}
+details.force-card{padding:0;overflow:hidden;border:1px solid #334455;border-top:4px solid #5bbcff;background:linear-gradient(145deg,#172b3b,#17181d 70%);transition:border-color .2s,transform .2s,box-shadow .2s}
+details.force-card.barrier{border-color:#55333b;border-top-color:#ff6678;background:linear-gradient(145deg,#362029,#17181d 70%)}
+details.force-card:hover{transform:translateY(-2px);border-color:#6ec6ff;box-shadow:0 13px 35px #0005}details.force-card.barrier:hover{border-color:#ff7f8d}
+details.force-card>summary{list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:16px;cursor:pointer}details.force-card>summary::-webkit-details-marker{display:none}
+.force-num{padding-top:4px}.force-heading{display:block;min-width:0}.force-heading b{display:block;color:#fff;font-size:16px;line-height:1.25}.force-heading small{display:block;margin-top:7px;color:#c6d0de;font-size:12.5px;line-height:1.45}
+.force-open{align-self:center;color:#8dccff;font-size:11px;font-weight:800;white-space:nowrap}.force-open:after{content:' ＋'}details[open] .force-open:after{content:' −'}details.force-card.barrier .force-open{color:#ff9eaa}
+.force-body{border-top:1px solid #364553;padding:3px 17px 18px;background:#141920}.barrier .force-body{border-top-color:#51333a;background:#1c1518}.force-body p{margin:12px 0;color:#e0e2e8;font-size:13.5px;line-height:1.58}.force-body h4{margin:15px 0 6px;font-size:12px;color:#fff;text-transform:uppercase;letter-spacing:.08em}.force-body ul{margin:5px 0 12px;padding-left:19px;color:#c7ccd6;font-size:12.5px}.force-body li{margin:4px 0}.force-links{font-size:12px;line-height:1.65}.force-links a{color:#8dccff}.barrier .force-links a{color:#ff9eaa}
+@media(max-width:720px){.market-history-redesign,.edtech-segment-history{padding:15px}.history-controls{grid-template-columns:1fr}.history-reading{display:block}.history-reading b{display:block;margin-bottom:4px}.force-grid{grid-template-columns:1fr}details.force-card>summary{grid-template-columns:auto 1fr}.force-open{grid-column:2}.sr-chart-head .sr-legend{max-width:100%}}
