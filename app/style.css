@@ -31,6 +31,8 @@
 .sr-bar.forecast rect{fill:#5e9fe0;fill-opacity:.42;stroke:#8dc0ef;stroke-width:1.5;stroke-dasharray:5 4}
 .sr-bar:hover rect{fill:#8dc0ef}
 .sr-bar-label{fill:#f1f1f5;font:700 12px Arial,sans-serif}
+.sr-bar-growth{fill:#9fe0b5;font:700 10px Arial,sans-serif}
+.sr-bar-growth.down{fill:#ff979d}
 .sr-top-line{fill:none;stroke:#ffd166;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .sr-top-point circle{fill:#16171c;stroke:#ffd166;stroke-width:2.5}
 .sr-line-label{fill:#ffd166;font:700 12px Arial,sans-serif}
@@ -64,6 +66,30 @@
 .sr-card dd{margin:0;color:#e2e2e8}
 .sr-links{font-size:12px;margin-top:8px;padding-top:8px;border-top:1px solid #33333a}
 .sr-links a{color:#f0b2bb}
+.structure-chart{margin:14px 0 10px}
+.structure-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#c9c9d2;margin-bottom:7px}
+.structure-bar{display:flex;height:42px;border:1px solid #3b3b42;border-radius:8px;overflow:hidden;background:#202024}
+.structure-bar i{display:flex;align-items:center;justify-content:center;min-width:4px;border-right:1px solid #101014;font:800 10px/1 Arial,sans-serif;color:#111;font-style:normal;overflow:hidden;white-space:nowrap}
+.structure-bar i:last-child{border-right:0}
+.structure-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px;font-size:12px;color:#cfcfd8;margin:10px 0}
+.structure-legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--key);margin:0 6px 1px 0}
+.structure-legend b{color:#fff;font-weight:700}
+.edtech-segment-history{margin:32px 0 24px}
+.edtech-segment-history .sr-legend span:before{background:var(--key)!important}
+.segment-total{fill:#f4f4f7;font:800 12px Arial,sans-serif}
+.segment-growth{fill:#9fe0b5;font:700 11px Arial,sans-serif}
+.segment-growth.down{fill:#ff979d}
+.segment-bar.forecast rect{opacity:.68}
+.market-forces{margin:28px 0 16px}
+.force-title{font-size:20px;margin:20px 0 4px}
+.force-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:11px;margin:10px 0 20px}
+.force-card{position:relative;border-top:3px solid #78bdf1;background:linear-gradient(145deg,#1b2933,#18181b 68%);padding:15px 15px 16px}
+.force-card.barrier{border-top-color:#ff7786;background:linear-gradient(145deg,#322026,#18181b 68%)}
+.force-num{display:inline-flex;font:800 11px/1 Arial,sans-serif;color:#8dc0ef;letter-spacing:.08em;margin-bottom:4px}
+.force-card.barrier .force-num{color:#ff979d}
+.force-card h3{font-size:16px;line-height:1.22;margin:2px 0 7px}
+.force-card p{font-size:13px;line-height:1.48;color:#c9c9d2;margin:0}
+@media(max-width:620px){.structure-legend{grid-template-columns:1fr}.structure-bar{height:36px}.structure-bar i span{display:none}.force-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.sr-head{padding-right:36px}.sr-card dl{grid-template-columns:70px 1fr}.sr-chart-foot{font-size:11px}.sr-summary{font-size:12px}}
 .new-badge{display:inline-flex;align-items:center;vertical-align:middle;margin:0 4px 0 2px;padding:2px 7px;border-radius:20px;background:#c70f21;color:#fff;font:800 10px/1.35 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:.06em;box-shadow:0 0 0 1px #ff6b73 inset}
 

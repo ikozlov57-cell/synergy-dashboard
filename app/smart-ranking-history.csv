@@ -15,7 +15,7 @@ top100;2021;73000.0;False;Smart Ranking;Выручка топ-100, +70% к 2020 
 top100;2022;87800.0;False;Smart Ranking;Выручка топ-100, +17,4% к 2021 году;https://edtechs.ru/indeks/
 top100;2023;119330.0;False;Smart Ranking;Выручка топ-100, +32% к 2022 году;https://edtechs.ru/indeks/
 top100;2024;144500.0;False;Smart Ranking;Выручка топ-100, +19% к 2023 году;https://edtechs.ru/indeks/
-top100;2025;154000.0;False;Smart Ranking;Выручка топ-100, +12% к 2024 году;https://edtechs.ru/indeks/
+top100;2025;146205.0;False;Smart Ranking;Выручка топ-100 по данным Smart Ranking Data API;https://smartranking.ru/ru/data/api/
 top100;2026;172000.0;True;Smart Ranking / сценарий дашборда;Прогноз на 2026 год, консистентен с разделом EdTech;https://edtechs.ru/indeks/
 index_market;2020;42051.0;False;Smart Ranking · индекс рынка;Сумма четырёх кварталов индекса;https://edtechs.ru/indeks/
 index_market;2021;100030.0;False;Smart Ranking · индекс рынка;Сумма четырёх кварталов индекса;https://edtechs.ru/indeks/

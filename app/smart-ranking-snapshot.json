@@ -2,10 +2,10 @@
   "provider": "Smart Ranking",
   "api": "https://edtechs.ru/api/edtech/",
   "index_url": "https://edtechs.ru/indeks/",
-  "updated": "2026-12-11T12:29:51+00:00",
-  "period": "3 кв. 2025/3 кв. 2026",
+  "updated": "2026-12-11T13:32:56+00:00",
+  "period": "3 кв. 2026",
   "current": {
-    "period": "3 кв. 2025/3 кв. 2026",
+    "period": "3 кв. 2026",
     "companies": [
       {
         "id": 19,
@@ -25,6 +25,10 @@
         "profile_url": "https://edtechs.ru/company/19/",
         "logo_url": "https://edtechs.ru/media/filer_public/cc/cc/cccc06f3-d9fb-4bb9-8a17-35a47f185860/sinergiia_logo.png",
         "locked": false,
+        "prev_revenue_mln": 6920.0,
+        "estimate": false,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/19.png"
       },
       {
@@ -45,6 +49,10 @@
         "profile_url": "https://edtechs.ru/company/154/",
         "logo_url": "https://edtechs.ru/media/filer_public/dc/28/dc28d9e0-8d54-45aa-902e-1c54d8f3e330/skyengnew.png",
         "locked": false,
+        "prev_revenue_mln": 2656.0,
+        "estimate": true,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/154.png"
       },
       {
@@ -65,6 +73,10 @@
         "profile_url": "https://edtechs.ru/company/9/",
         "logo_url": "https://edtechs.ru/media/filer_public/6a/f9/6af98e7b-42d0-44dc-bb16-56736d347110/width_1600.png",
         "locked": false,
+        "prev_revenue_mln": 2500.0,
+        "estimate": true,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/9.png"
       },
       {
@@ -85,6 +97,10 @@
         "profile_url": "https://edtechs.ru/company/84/",
         "logo_url": "https://edtechs.ru/media/filer_public/84/43/84434f87-99af-4022-a6fa-6e175aed9cd9/foksford.png",
         "locked": false,
+        "prev_revenue_mln": 1892.0,
+        "estimate": false,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/84.png"
       },
       {
@@ -105,6 +121,10 @@
         "profile_url": "https://edtechs.ru/company/232/",
         "logo_url": "https://edtechs.ru/media/filer_public/5f/82/5f82e0e0-1458-44b3-8bd6-49407a6384d7/uchi_ru_tetrika_logo_2026.png",
         "locked": false,
+        "prev_revenue_mln": 1800.0,
+        "estimate": true,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/232.png"
       },
       {
@@ -120,11 +140,15 @@
         "owners": "",
         "founders": "Дмитрий Данилов",
         "ceo": "Дмитрий Данилов",
-        "revenue_mln": null,
-        "growth_pct": null,
+        "revenue_mln": 1900.0,
+        "growth_pct": 18.75,
         "profile_url": "https://edtechs.ru/company/109/",
         "logo_url": "https://edtechs.ru/media/filer_public/4a/63/4a631cb7-5ef2-4354-863a-2dd237a7cb8b/logo_tsvet_2.png",
         "locked": true,
+        "prev_revenue_mln": 1600.0,
+        "estimate": true,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/109.png"
       },
       {
@@ -145,6 +169,10 @@
         "profile_url": "https://edtechs.ru/company/124/",
         "logo_url": "https://edtechs.ru/media/filer_public/d6/c9/d6c9d38b-3764-4916-8621-42a80a7d93c2/skillbox.png",
         "locked": false,
+        "prev_revenue_mln": 1800.0,
+        "estimate": true,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/124.png"
       },
       {
@@ -160,11 +188,15 @@
         "owners": "Матвей Калачев, Тимур Каримбаев, Марат Нигаметзянов, Дмитрий Останин, Сергей Михайлов, Яна Останина",
         "founders": "Марат Нигаметзянов",
         "ceo": "Ольга Лугинина",
-        "revenue_mln": null,
-        "growth_pct": null,
+        "revenue_mln": 1590.0,
+        "growth_pct": -3.58,
         "profile_url": "https://edtechs.ru/company/5/",
         "logo_url": "https://edtechs.ru/media/filer_public/d5/f0/d5f04c7f-c8e9-4fc4-9e8e-9728e1117d5d/getcourse.png",
         "locked": true,
+        "prev_revenue_mln": 1649.0,
+        "estimate": true,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/5.png"
       },
       {
@@ -180,11 +212,15 @@
         "owners": "Павел Специан",
         "founders": "Павел Специан",
         "ceo": "Павел Специан",
-        "revenue_mln": null,
-        "growth_pct": null,
+        "revenue_mln": 1340.0,
+        "growth_pct": 6.01,
         "profile_url": "https://edtechs.ru/company/136/",
         "logo_url": "https://edtechs.ru/media/filer_public/d9/14/d914fd12-5c98-4b52-adb5-4451656878b1/imgonline-com-ua-resize-kdk0dla9ulc8kn.png",
         "locked": true,
+        "prev_revenue_mln": 1264.0,
+        "estimate": true,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/136.png"
       },
       {
@@ -200,11 +236,15 @@
         "owners": "",
         "founders": "",
         "ceo": "Эрик Ковалев",
-        "revenue_mln": null,
-        "growth_pct": null,
+        "revenue_mln": 1069.0,
+        "growth_pct": 84.31,
         "profile_url": "https://edtechs.ru/company/213/",
         "logo_url": "https://edtechs.ru/media/filer_public/d1/7b/d17b4270-5ffe-4891-8974-ffeb6d6f96cd/logo_100b.png",
         "locked": true,
+        "prev_revenue_mln": 580.0,
+        "estimate": true,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/213.png"
       },
       {
@@ -225,6 +265,10 @@
         "profile_url": "https://edtechs.ru/company/11/",
         "logo_url": "https://edtechs.ru/media/filer_public/56/fa/56fa4c0b-ac61-47ca-ab6a-bef2f3253cfd/360-e1602511626926.png",
         "locked": false,
+        "prev_revenue_mln": 1104.0,
+        "estimate": false,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/11.png"
       },
       {
@@ -245,6 +289,10 @@
         "profile_url": "https://edtechs.ru/company/7/",
         "logo_url": "https://edtechs.ru/media/filer_public/79/70/79700f1a-d178-408b-9f05-b7971f40b9e8/unnamed.png",
         "locked": false,
+        "prev_revenue_mln": 953.0,
+        "estimate": false,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/7.png"
       },
       {
@@ -260,11 +308,15 @@
         "owners": "",
         "founders": "",
         "ceo": "Максим Коваль",
-        "revenue_mln": null,
-        "growth_pct": null,
+        "revenue_mln": 890.0,
+        "growth_pct": 43.09,
         "profile_url": "https://edtechs.ru/company/228/",
         "logo_url": "https://edtechs.ru/media/filer_public/1a/5a/1a5a5f47-e453-4298-b4c5-bc662b1fcea0/shkolkovo_logo.png",
         "locked": true,
+        "prev_revenue_mln": 622.0,
+        "estimate": true,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/228.png"
       },
       {
@@ -280,11 +332,15 @@
         "owners": "Михаил Мягков",
         "founders": "Михаил Мягков",
         "ceo": "Михаил Мягков",
-        "revenue_mln": null,
-        "growth_pct": null,
+        "revenue_mln": 850.0,
+        "growth_pct": 28.59,
         "profile_url": "https://edtechs.ru/company/10/",
         "logo_url": "https://edtechs.ru/media/filer_public/74/4c/744c8290-c44d-4715-882d-e84503e2cf53/imgonline-com-ua-resize-xappwx8v2ie7.png",
         "locked": true,
+        "prev_revenue_mln": 661.0,
+        "estimate": true,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/10.png"
       },
       {
@@ -300,11 +356,15 @@
         "owners": "",
         "founders": "Антон Осмоловский, Аким Гираев",
         "ceo": "Аким Гираев",
-        "revenue_mln": null,
-        "growth_pct": null,
+        "revenue_mln": 768.0,
+        "growth_pct": 94.92,
         "profile_url": "https://edtechs.ru/company/209/",
         "logo_url": "https://edtechs.ru/media/filer_public/a1/d3/a1d3131e-24ae-450f-884e-18308f13fd2d/logotype.png",
         "locked": true,
+        "prev_revenue_mln": 394.0,
+        "estimate": false,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/209.png"
       },
       {
@@ -320,11 +380,15 @@
         "owners": "",
         "founders": "",
         "ceo": "",
-        "revenue_mln": null,
-        "growth_pct": null,
+        "revenue_mln": 650.0,
+        "growth_pct": 16.07,
         "profile_url": "https://edtechs.ru/company/260/",
         "logo_url": "",
-        "locked": true
+        "locked": true,
+        "prev_revenue_mln": 560.0,
+        "estimate": true,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/"
       },
       {
         "id": 18,
@@ -344,6 +408,10 @@
         "profile_url": "https://edtechs.ru/company/18/",
         "logo_url": "https://edtechs.ru/media/filer_public/c0/c4/c0c4a815-3afa-4614-b55d-bb498cf8866a/infourok.png",
         "locked": false,
+        "prev_revenue_mln": 495.0,
+        "estimate": false,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/18.png"
       },
       {
@@ -359,11 +427,15 @@
         "owners": "IT-холдинг TalentTech (входит в структуру «Севергрупп»)",
         "founders": "Максим Спиридонов, Юлия Спиридонова-Микеда",
         "ceo": "Марианна Снигирева",
-        "revenue_mln": null,
-        "growth_pct": null,
+        "revenue_mln": 630.0,
+        "growth_pct": -10.0,
         "profile_url": "https://edtechs.ru/company/3/",
         "logo_url": "https://edtechs.ru/media/filer_public/b2/d1/b2d1941c-81ff-4b37-a34e-08782bc352e8/netology_logosvg.png",
         "locked": true,
+        "prev_revenue_mln": 700.0,
+        "estimate": true,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/3.png"
       },
       {
@@ -384,6 +456,10 @@
         "profile_url": "https://edtechs.ru/company/187/",
         "logo_url": "https://edtechs.ru/media/filer_public/0c/27/0c27786d-b8aa-4eb6-b501-f339ce74022d/logo_01_chernyi.png",
         "locked": false,
+        "prev_revenue_mln": 490.0,
+        "estimate": false,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/187.png"
       },
       {
@@ -399,11 +475,15 @@
         "owners": "",
         "founders": "Елена Масолова",
         "ceo": "Кристина Новожилова",
-        "revenue_mln": null,
-        "growth_pct": null,
+        "revenue_mln": 502.0,
+        "growth_pct": -2.14,
         "profile_url": "https://edtechs.ru/company/48/",
         "logo_url": "https://edtechs.ru/media/filer_public/0b/00/0b0052be-27a9-4825-b119-98f02fa5daa6/logo-opengraph-square-a162680c8caa31c0b045892afab6de514b1512b4591200fc67c329410445b977.png",
         "locked": true,
+        "prev_revenue_mln": 513.0,
+        "estimate": false,
+        "revenue_period": "3 кв. 2026",
+        "revenue_source": "https://smartranking.ru/ru/data/api/",
         "logo_local": "app/logos/smart-ranking/48.png"
       }
     ]
@@ -903,11 +983,11 @@
     },
     {
       "year": 2025,
-      "revenue_mln": 154000.0,
+      "revenue_mln": 146205.0,
       "forecast": false,
       "basis": "Smart Ranking",
-      "note": "Выручка топ-100, +12% к 2024 году",
-      "source": "https://edtechs.ru/indeks/"
+      "note": "Выручка топ-100 по данным Smart Ranking Data API",
+      "source": "https://smartranking.ru/ru/data/api/"
     },
     {
       "year": 2026,
@@ -976,12 +1056,44 @@
       "source": "https://edtechs.ru/indeks/"
     }
   ],
-  "methodology": "Карточки конкурентов и квартальная выручка — публичный API Smart Ranking. Закрытые значения (locked) не оцениваются и показываются как «не раскрыто». 10-летний ряд рынка собран из публичных оценок EduMarket, «Ведомостей», TAdviser и BusinesStat; линия топ-100 — из публикаций Smart Ranking. Это разные методики, поэтому ряды показаны раздельно.",
+  "methodology": "Карточки конкурентов и квартальная выручка — публичный API Smart Ranking с уточнением из подписки Smart Ranking Data. Суммы с пометкой «оценка» — официальная оценка Smart Ranking (is_estimate=true); закрытые значения не достраиваются вручную. 10-летний ряд рынка собран из публичных оценок EduMarket, «Ведомостей», TAdviser и BusinesStat; линия топ-100 — из публикаций Smart Ranking. Это разные методики, поэтому ряды показаны раздельно.",
   "sources": {
     "smart_ranking_index": "https://edtechs.ru/indeks/",
     "smart_ranking_api": "https://edtechs.ru/api/edtech/",
     "smart_ranking_periods": "https://edtechs.ru/api/proceeds/",
     "tadviser_market": "https://www.tadviser.ru/index.php/Статья:Онлайн-образование_(рынок_России)",
-    "businesstat_market": "https://businesstat.ru/news/edtech/"
+    "businesstat_market": "https://businesstat.ru/news/edtech/",
+    "smart_ranking_data": "https://smartranking.ru/ru/data/api/"
+  },
+  "live": {
+    "provider": "Smart Ranking Data API",
+    "period": "2026-Q3",
+    "period_label": "3 кв. 2026",
+    "synced_at": "2026-12-11T13:30:07.272913+00:00",
+    "summary": {
+      "companies_count": 163,
+      "total_revenue": 44434000000,
+      "total_prev_revenue": 39957000000,
+      "total_growth_pct": 11.2,
+      "growth_base_count": 163,
+      "median_growth_pct": 8.11,
+      "estimates_count": 113
+    },
+    "summary_all": {
+      "companies_count": 163,
+      "total_revenue": 44434000000,
+      "total_prev_revenue": 39957000000,
+      "total_growth_pct": 11.2,
+      "growth_base_count": 163,
+      "median_growth_pct": 8.11,
+      "estimates_count": 113
+    },
+    "companies_updated": 20,
+    "source": "https://smartranking.ru/ru/data/api/",
+    "annual_2025": {
+      "revenue_mln": 146205.0,
+      "period": "2025",
+      "source": "Smart Ranking Data API"
+    }
   }
 }
