@@ -120,16 +120,16 @@ const smartRatingChange=c=>{
 function smartRankingKpis(){
  const d=smartRanking(),companies=d?.current?.companies||[],own=companies.find(c=>c.id===19)||companies[0];
  const index=d?.index?.hero||{},liveSummary=d?.live?.summary_all||d?.live?.summary||{},disclosed=companies.filter(c=>c.revenue_mln!=null),estimated=companies.filter(c=>c.estimate);
- const marketTotal=liveSummary.total_revenue?liveSummary.total_revenue/1_000_000_000:disclosed.reduce((sum,c)=>sum+(c.revenue_mln||0),0)/1000;
+ const indexVolume=Number(index.volume??43.472),indexGrowth=Number(index.yoy??11.6);
+ const liveTotal=liveSummary.total_revenue?liveSummary.total_revenue/1_000_000_000:null,liveGrowth=liveSummary.total_growth_pct??null;
  const top20Total=disclosed.reduce((sum,c)=>sum+(c.revenue_mln||0),0)/1000;
- const marketGrowth=liveSummary.total_growth_pct??index.yoy;
  const growth=disclosed.filter(c=>c.growth_pct!=null).map(c=>c.growth_pct).sort((a,b)=>a-b);
  const median=growth.length?growth[Math.floor(growth.length/2)]:null;
  return '<div class="stats">'+
   card('Рынок EdTech · 2026',N(172,1)+' <small>млрд ₽</small>','прогноз · сценарий Smart Ranking',L(d?.index_url||'https://edtechs.ru/indeks/','Smart Ranking · индекс'))+
-  card('Топ-100 · III кв. 2026',N(marketTotal,2)+' <small>млрд ₽</small>',(marketGrowth!=null?'+'+N(marketGrowth,1)+'% год к году':'год к году'),L(d?.live?.source||d?.index_url||'https://edtechs.ru/indeks/','Smart Ranking Data API'))+
+  card('Топ-100 · III кв. 2026',N(indexVolume,2)+' <small>млрд ₽</small>','+'+N(indexGrowth,1)+'% год к году',L(d?.index_url||'https://edtechs.ru/indeks/','Индекс Smart Ranking'))+
   card('Синергия · III кв. 2026',N((own?.revenue_mln||0)/1000,2)+' <small>млрд ₽</small>','1 место · '+smartGrowth(own?.growth_pct),L(own?.profile_url||'','Профиль Smart Ranking'),true)+
-  '</div><div class="sr-summary"><span><b>'+companies.length+'</b> компаний в топ-20</span><span>Выручка или оценка у <b>'+disclosed.length+'</b></span><span>Официальных оценок <b>'+estimated.length+'</b></span><span>Сумма топ-20 <b>'+N(top20Total,2)+' млрд ₽</b></span><span>Медианный рост <b>'+smartGrowth(median)+'</b></span><span>Период <b>'+E(d?.period||'')+'</b></span></div>';
+  '</div><div class="sr-summary"><span><b>'+companies.length+'</b> компаний в топ-20</span><span>Выручка или оценка у <b>'+disclosed.length+'</b></span><span>Официальных оценок <b>'+estimated.length+'</b></span><span>Сумма топ-20 <b>'+N(top20Total,2)+' млрд ₽</b></span><span>Медианный рост <b>'+smartGrowth(median)+'</b></span><span>Период <b>'+E(d?.period||'')+'</b></span>'+(liveTotal!=null?'<span>Рейтинг EdTech: <b>'+N(liveSummary.companies_count||0,0)+'</b> компании · <b>'+N(liveTotal,2)+' млрд ₽</b>'+(liveGrowth!=null?' · '+smartGrowth(liveGrowth):'')+'</span>':'')+'</div>';
 }
 function smartRankingChart(){
  const d=smartRanking(),market=d?.market_history||[],top=d?.top100_history||[];
