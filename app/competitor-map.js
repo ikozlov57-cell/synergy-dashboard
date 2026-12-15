@@ -1,12 +1,16 @@
 'use strict';
 
-/* Карты позиционирования: российский топ-20 Smart Ranking и 20 зарубежных игроков.
+/* Карты позиционирования: российский рынок (20 EdTech Smart Ranking + 5 вузов + 5 СПО)
+ * и международный бенчмарк (20 зарубежных компаний + Синергия).
  * Выручка РФ — Smart Ranking, 2025; значок ≈ означает официальную оценку.
+ * 5 вузов и 5 колледжей — топ-5 сегментов частного образования из обзора (слайд 3):
+ * их аудитория и средний чек не раскрыты, поэтому круг пунктирный и условного размера.
  * Для круга «студенты» используются открытые / ориентировочные базы учащихся.
  * Синергия: 190 тыс. студентов, средний чек 115 тыс. ₽ и выручка 16,1 млрд ₽ —
  * значения, переданные Корпорацией для сравнительной карты.
- * Зарубежная карта содержит только иностранные компании; выручка — последняя
- * публичная годовая отчётность в USD (пересчёт из BRL/GBP помечен ≈).
+ * Зарубежная карта: 20 иностранных компаний по последней публичной годовой
+ * отчётности в USD (пересчёт из BRL/GBP помечен ≈) и Синергия как ориентир
+ * масштаба (пересчёт из ₽ в USD по курсу ЦБ РФ на 16.12.2026, помечен ≈).
  */
 window.COMPETITOR_MAP = [
   {id:'19',short:'Синергия',name:'Корпорация «Синергия»',segment:'Многопрофильное образование',revenue:16075,growth:26.31,students:190000,check:115000,logo:'app/logos/smart-ranking/19.png',own:true,official:true,source:'https://edtechs.ru/company/19/',note:'Выручка 2025 — Smart Ranking; 190 тыс. студентов и средний чек 115 тыс. ₽ — данные Корпорации.'},
@@ -28,8 +32,32 @@ window.COMPETITOR_MAP = [
   {id:'18',short:'Инфоурок',name:'Инфоурок',segment:'Детское образование',revenue:2151,growth:102.35,students:100000,logo:'app/logos/smart-ranking/18.png',official:true,note:'Smart Ranking Data · 2025. База учащихся — ориентир.'},
   {id:'228',short:'Школково',name:'Школково',segment:'Экзамены',revenue:2100,growth:32.08,students:35000,logo:'app/logos/smart-ranking/228.png',estimate:true,note:'Smart Ranking Data · 2025. База учащихся — ориентир.'},
   {id:'187',short:'Школа №1',name:'Онлайн-школа №1',segment:'Детское образование',revenue:2047,growth:37.38,students:35000,logo:'app/logos/smart-ranking/187.png',official:true,note:'Smart Ranking Data · 2025. База учащихся — ориентир.'},
-  {id:'48',short:'Eduson',name:'Eduson',segment:'ДПО / B2B',revenue:2010,growth:20.43,students:40000,logo:'app/logos/smart-ranking/48.png',official:true,note:'Smart Ranking Data · 2025. База учащихся — ориентир.'}
+  {id:'48',short:'Eduson',name:'Eduson',segment:'ДПО / B2B',revenue:2010,growth:20.43,students:40000,logo:'app/logos/smart-ranking/48.png',official:true,note:'Smart Ranking Data · 2025. База учащихся — ориентир.'},
+  /* 5 конкурентов из сегмента высшего образования (слайд 3 обзора рынка). */
+  {id:'he-mfua',short:'МФЮА',name:'МФЮА',segment:'Высшее образование',revenue:4412,growth:7.6,students:null,logo:'app/logos/position/mfua.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория и средний чек не раскрыты.'},
+  {id:'he-mip',short:'МИП',name:'Московский институт психоанализа',segment:'Высшее образование',revenue:3495,growth:37.6,students:null,logo:'app/logos/position/mip.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория и средний чек не раскрыты.'},
+  {id:'he-ruk',short:'РУК',name:'Российский университет кооперации',segment:'Высшее образование',revenue:3326,growth:16.8,students:null,logo:'app/logos/position/ruk.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория и средний чек не раскрыты.'},
+  {id:'he-innopolis',short:'Иннополис',name:'Университет Иннополис',segment:'Высшее образование',revenue:3260,growth:6.8,students:null,logo:'app/logos/position/innopolis.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория и средний чек не раскрыты.'},
+  {id:'he-mmu',short:'ММУ',name:'Московский международный университет',segment:'Высшее образование',revenue:2726,growth:24.6,students:null,mark:'ММУ',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория и средний чек не раскрыты.'},
+  /* 5 конкурентов из сегмента СПО (колледжи). */
+  {id:'spo-ithub',short:'IThub Group',name:'IThub Group',segment:'СПО / колледжи',revenue:1540,growth:27.6,students:null,logo:'app/logos/position/ithub.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория и средний чек не раскрыты.'},
+  {id:'spo-sodeistvie',short:'Содействие',name:'ХГК «Содействие»',segment:'СПО / колледжи',revenue:1222,growth:74.3,students:null,logo:'app/logos/position/sodeistvie.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория и средний чек не раскрыты.'},
+  {id:'spo-mgok',short:'МГОК',name:'Московский городской открытый колледж',segment:'СПО / колледжи',revenue:694,growth:34.9,students:null,logo:'app/logos/position/mgok.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория и средний чек не раскрыты.'},
+  {id:'spo-kiu',short:'КИУ',name:'Колледж КИУ',segment:'СПО / колледжи',revenue:626,growth:52.7,students:null,logo:'app/logos/position/kiu.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория и средний чек не раскрыты.'},
+  {id:'spo-top',short:'Академия ТОП',name:'Колледж Академии ТОП',segment:'СПО / колледжи',revenue:531,growth:-1.9,students:null,logo:'app/logos/position/top-college.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория и средний чек не раскрыты.'}
 ];
+
+/* Курс ЦБ РФ для сопоставления Синергии с зарубежными компаниями в USD. */
+const WORLD_FX_RUB_PER_USD = 83.3603;
+const WORLD_FX_DATE = '16.12.2026';
+const WORLD_SYNERGY = {
+  id:'19',short:'Синергия',name:'Корпорация «Синергия»',segment:'Многопрофильное образование',
+  revenue:+(16075 / WORLD_FX_RUB_PER_USD).toFixed(1),growth:26.31,students:190000,
+  check:+(115000 / WORLD_FX_RUB_PER_USD).toFixed(1),revenueRub:16075,checkRub:115000,
+  logo:'app/logos/smart-ranking/19.png',own:true,worldOwn:true,fx:true,
+  source:'https://edtechs.ru/company/19/',
+  note:'Ориентир масштаба: выручка 16,1 млрд ₽ и средний чек 115 тыс. ₽ пересчитаны в USD по курсу ЦБ РФ 83,3603 ₽/$ на ' + WORLD_FX_DATE + '. Выручка 2025 — Smart Ranking; 190 тыс. студентов — данные Корпорации.'
+};
 
 const WORLD_POSITION_PEERS = [
   {short:'New Oriental',name:'New Oriental Education',segment:'EdTech',revenue:4918,growth:13,students:8100000,logo:'app/logos/position/new-oriental.png',source:'https://investor.neworiental.org/financial-information/annual-reports',note:'FY2025 (май), USD; число записей на образовательные услуги — ориентир.'},
@@ -51,9 +79,11 @@ const WORLD_POSITION_PEERS = [
   {short:'Afya',name:'Afya',segment:'Медицинское образование',revenue:672,growth:12,students:86025,logo:'app/logos/position/afya.png',fx:true,source:'https://ir.afya.com.br/financial-information/sec-filings',note:'2025, ориентировочный пересчёт из BRL в USD; enrolled students.'},
   {short:'Vitru',name:'Vitru Educação',segment:'Высшее образование',revenue:410,growth:5.5,students:915400,logo:'app/logos/position/vitru.png',fx:true,source:'https://ri.vitru.com.br/en/',note:'2025, ориентировочный пересчёт из BRL в USD; студенческая база.'},
   {short:'Chegg',name:'Chegg',segment:'EdTech',revenue:377,growth:-39,students:3000000,logo:'app/logos/position/chegg.png',source:'https://investor.chegg.com/financials/sec-filings/default.aspx',note:'2025, USD; подписная аудитория — ориентир.'},
-  {short:'Docebo',name:'Docebo',segment:'Корпоративный EdTech',revenue:230,growth:14,students:35000000,logo:'app/logos/position/docebo.png',source:'https://investors.docebo.com/financial-information/sec-filings/default.aspx',note:'2025, USD; пользователи клиентских LMS, не зачисленные студенты.'}
+  {short:'Docebo',name:'Docebo',segment:'Корпоративный EdTech',revenue:230,growth:14,students:35000000,logo:'app/logos/position/docebo.png',source:'https://investors.docebo.com/financial-information/sec-filings/default.aspx',note:'2025, USD; пользователи клиентских LMS, не зачисленные студенты.'},
+  WORLD_SYNERGY
 ];
 window.WORLD_POSITION_PEERS = WORLD_POSITION_PEERS;
+window.WORLD_FX = {rubPerUsd:WORLD_FX_RUB_PER_USD,date:WORLD_FX_DATE};
 
 let compMapSize = 'students';
 let activeCmTip = null;
@@ -65,6 +95,7 @@ const cmColors = {
   'Экзамены':'#bf8cff',
   'ДПО / B2B':'#54d6ac',
   'ДПО / IT':'#54d6ac',
+  'СПО / колледжи':'#ff9f6b',
   'Платформа':'#62d8e7',
   'Высшее образование':'#f7788a',
   'Школьное образование':'#f2c14e',
@@ -79,9 +110,20 @@ const cmEsc = s => typeof E === 'function'
   ? E(s)
   : String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cmNum = (v, d = 1) => v == null || v === '' ? '—' : Number(v).toLocaleString('ru-RU', {maximumFractionDigits:d});
-const cmLink = (u, n) => typeof L === 'function'
-  ? L(u, n)
-  : '<a target="_blank" rel="noopener noreferrer" href="' + cmEsc(u) + '">' + cmEsc(n) + ' ↗</a>';
+const cmLink = (u, n) => {
+  if (!u) return '';
+  const label = cmEsc(n) + ' ↗';
+  if (/^https?:\/\//i.test(u) && typeof L === 'function') return L(u, n);
+  return '<a target="_blank" rel="noopener noreferrer" href="' + cmEsc(u) + '">' + label + '</a>';
+};
+const cmSourceText = (d, world) => d.sourceLabel
+  ? d.sourceLabel.replace(/\s*↗$/, '') + ' · обзор рынка'
+  : (d.source || 'https://edtechs.ru/rating/').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+const cmSourceLinkLabel = (d, world) => {
+  if (d.sourceLabel) return d.sourceLabel.replace(/\s*↗$/, '');
+  if (d.worldOwn) return 'Smart Ranking';
+  return world ? 'Отчёт' : 'Smart Ranking';
+};
 const cmMoney = (v, world) => {
   if (world) return v >= 1000 ? cmNum(v / 1000, 1) + ' млрд $' : '$' + cmNum(v, 0) + ' млн';
   return v >= 1000 ? cmNum(v / 1000, 1) + ' млрд ₽' : cmNum(v, 0) + ' млн ₽';
@@ -93,14 +135,21 @@ const cmAxisMoney = (v, world) => {
 };
 const cmGrowth = v => (v > 0 ? '+' : '') + cmNum(v, 1) + '%';
 const cmAudience = v => {
-  if (!Number.isFinite(v)) return '—';
+  if (!Number.isFinite(v)) return 'Не раскрыто';
   if (v >= 1000000) return cmNum(v / 1000000, 1) + ' млн';
   if (v >= 1000) return cmNum(v / 1000, 0) + ' тыс.';
   return cmNum(v, 0);
 };
-const cmUnitCheck = (v, world) => world
-  ? (v >= 100 ? '$' + cmNum(v, 0) : '$' + cmNum(v, 2))
-  : cmNum(v, 0) + ' ₽';
+const cmUnitCheck = (v, world) => {
+  if (!Number.isFinite(v)) return 'Не раскрыто';
+  return world
+    ? (v >= 100 ? '$' + cmNum(v, 0) : '$' + cmNum(v, 2))
+    : cmNum(v, 0) + ' ₽';
+};
+const cmCheckText = (d, check, world) => {
+  if (!Number.isFinite(check)) return 'Не раскрыто';
+  return (world && d.fx ? '≈ ' : '') + cmUnitCheck(check, world);
+};
 const cmMedian = values => {
   const s = values.slice().sort((a, b) => a - b), m = Math.floor(s.length / 2);
   return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : 0;
@@ -123,18 +172,22 @@ const cmLogoChip = (d, color, alt = '') => {
   const mark = d.mark || (d.short || '?').slice(0, 3).toUpperCase();
   return '<span class="cm-logo cm-logo-mark" style="--c:' + color + '">' + cmEsc(mark) + '</span>';
 };
-const cmCheckOf = d => d.check || d.revenue * 1000000 / Math.max(1, d.students);
+const cmCheckOf = d => {
+  if (Number.isFinite(d.check)) return d.check;
+  if (Number.isFinite(d.students) && d.students > 0) return d.revenue * 1000000 / d.students;
+  return null;
+};
 const cmTipHtml = (d, i, world, color, check) => {
-  const source = (d.source || 'https://edtechs.ru/rating/').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+  const source = cmSourceText(d, world);
   const rev = (world && d.fx ? '≈ ' : '') + cmMoney(d.revenue, world);
+  const extra = d.estimate ? ' <small>≈ оценка</small>' : d.sourceLabel ? ' <small>сегмент · слайд 3</small>' : d.worldOwn ? ' <small>пересчёт в USD</small>' : '';
   return '<div class="cm-tip-head">' + cmLogoChip(d, color, '') +
-    '<div><span class="cm-tip-rank">№' + (i + 1) + ' · ' + cmEsc(d.segment) + '</span><strong>' + cmEsc(d.name) +
-    (d.estimate ? ' <small>≈ оценка</small>' : '') + '</strong></div></div>' +
+    '<div><span class="cm-tip-rank">№' + (i + 1) + ' · ' + cmEsc(d.segment) + '</span><strong>' + cmEsc(d.name) + extra + '</strong></div></div>' +
     '<div class="cm-tip-grid">' +
       '<span><i>Выручка ' + (world ? '2025 / USD' : '2025') + '</i><b>' + rev + '</b></span>' +
       '<span><i>Рост год к году</i><b class="' + (d.growth < 0 ? 'neg' : 'pos') + '">' + cmGrowth(d.growth) + '</b></span>' +
       '<span><i>Аудитория</i><b>' + cmAudience(d.students) + '</b></span>' +
-      '<span><i>' + (world ? 'Выручка на пользователя' : 'Средний чек') + '</i><b>' + cmUnitCheck(check, world) + '</b></span>' +
+      '<span><i>' + (world ? 'Выручка на пользователя' : 'Средний чек') + '</i><b>' + cmCheckText(d, check, world) + '</b></span>' +
     '</div>' +
     '<p>' + cmEsc(d.note || '') + '</p>' +
     '<div class="cm-tip-foot">Источник: ' + cmEsc(source) + '</div>';
@@ -151,8 +204,11 @@ function competitorMap(variant = 'ru') {
   const growths = data.map(d => d.growth);
   const checks = data.map(cmCheckOf);
   const audience = data.map(d => Number.isFinite(d.students) ? d.students : 0);
-  const sizeOf = d => compMapSize === 'students' ? Math.max(0, d.students || 0) : cmCheckOf(d);
-  const sizes = data.map(sizeOf);
+  const sizeOf = d => {
+    const v = compMapSize === 'students' ? d.students : cmCheckOf(d);
+    return Number.isFinite(v) && v > 0 ? v : null;
+  };
+  const sizes = data.map(sizeOf).filter(v => v != null);
   const maxSize = Math.max(1, ...sizes);
 
   const gSpan = Math.max(1, Math.max(...growths) - Math.min(...growths));
@@ -164,12 +220,13 @@ function competitorMap(variant = 'ru') {
   for (let v = minGrowth; v <= maxGrowth + gStep * 0.01; v += gStep) gTicks.push(Math.round(v * 100) / 100);
   const X = g => L + (g - minGrowth) / (maxGrowth - minGrowth) * plotW;
   const Y = v => T + (1 - v / maxRev) * plotH;
+  const UNKNOWN_R = 14;
   const radiusOf = v => 10 + Math.sqrt(Math.max(0, v) / maxSize) * 31;
   const segments = [...new Set(data.map(d => d.segment))];
 
   const layout = data.map((d, i) => {
-    const tx = X(d.growth), ty = Y(d.revenue), r = radiusOf(sizeOf(d));
-    return {d, i, tx, ty, r, x: tx, y: ty, color: cmColors[d.segment] || '#b79bff', check: checks[i]};
+    const tx = X(d.growth), ty = Y(d.revenue), sz = sizeOf(d), r = sz == null ? UNKNOWN_R : radiusOf(sz);
+    return {d, i, tx, ty, r, x: tx, y: ty, color: cmColors[d.segment] || '#b79bff', check: checks[i], unknown: sz == null};
   });
 
   /* Расталкиваем круги, сохраняя привязку к исходной точке через тонкую линию. */
@@ -201,7 +258,7 @@ function competitorMap(variant = 'ru') {
     if (!moved && pass > 8) break;
   }
 
-  const medRev = cmMedian(revenues), medGrowth = cmMedian(growths), medCheck = cmMedian(checks);
+  const medRev = cmMedian(revenues), medGrowth = cmMedian(growths), medCheck = cmMedian(checks.filter(Number.isFinite));
   const totalRev = revenues.reduce((a, b) => a + b, 0);
   const totalAud = audience.reduce((a, b) => a + b, 0);
   const bg = world ? ['#172b4d', '#0c101e', '#080a12'] : ['#351a25', '#15101a', '#0a0a10'];
@@ -221,15 +278,15 @@ function competitorMap(variant = 'ru') {
   }).join('');
 
   const points = layout.map(p => {
-    const {d, i, tx, ty, x, y, r, color} = p;
+    const {d, i, tx, ty, x, y, r, color, unknown} = p;
     const moved = Math.hypot(x - tx, y - ty) > 2;
     const own = !!d.own;
-    const aria = d.name + ': выручка ' + cmMoney(d.revenue, world) + ', рост ' + cmGrowth(d.growth) + ', аудитория ' + cmAudience(d.students);
-    return '<g class="cm-point' + (own ? ' own' : '') + '" data-cm="' + i + '" tabindex="0" role="button" aria-label="' + cmEsc(aria) + '">' +
+    const aria = d.name + ': выручка ' + (world && d.fx ? '≈ ' : '') + cmMoney(d.revenue, world) + ', рост ' + cmGrowth(d.growth) + ', аудитория ' + cmAudience(d.students);
+    return '<g class="cm-point' + (own ? ' own' : '') + (unknown ? ' unknown-size' : '') + '" data-cm="' + i + '" tabindex="0" role="button" aria-label="' + cmEsc(aria) + '">' +
       (moved ? '<line class="cm-leader" x1="' + tx + '" y1="' + ty + '" x2="' + x + '" y2="' + y + '"/><circle class="cm-anchor" cx="' + tx + '" cy="' + ty + '" r="2.5"/>' : '') +
       (own ? '<circle class="cm-own-ring" cx="' + x + '" cy="' + y + '" r="' + (r + 5.5) + '"/>' : '') +
-      '<circle class="cm-bubble" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + color + '"/>' +
-      '<circle class="cm-gloss" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#cm-shine-' + variant + ')"/>' +
+      '<circle class="cm-bubble' + (unknown ? ' cm-bubble-unknown' : '') + '" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + color + '"/>' +
+      '<circle class="cm-gloss' + (unknown ? ' cm-gloss-unknown' : '') + '" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#cm-shine-' + variant + ')"/>' +
       '<text class="cm-number" x="' + x + '" y="' + (y + 3.8) + '" text-anchor="middle">' + (i + 1) + '</text>' +
     '</g>';
   }).join('');
@@ -237,38 +294,46 @@ function competitorMap(variant = 'ru') {
   const ownPoint = layout.find(p => p.d.own);
   let ownTag = '';
   if (ownPoint) {
-    const tagW = 184, tagH = 23;
+    const tagW = world ? 204 : 184, tagH = 23;
+    const ownRev = world ? '≈ ' + cmMoney(ownPoint.d.revenue, true) : cmMoney(ownPoint.d.revenue, false);
     let tagY = ownPoint.y - ownPoint.r - tagH - 8;
     if (tagY < T + 2) tagY = ownPoint.y + ownPoint.r + 9;
     const tagX = Math.max(L + tagW / 2 + 2, Math.min(W - R - tagW / 2 - 2, ownPoint.x));
     ownTag = '<g class="cm-own-tag" transform="translate(' + tagX + ' ' + tagY + ')" pointer-events="none">' +
       '<rect x="' + (-tagW / 2) + '" y="0" width="' + tagW + '" height="' + tagH + '" rx="11.5"/>' +
-      '<text x="0" y="15.5" text-anchor="middle">Синергия · ' + cmEsc(cmMoney(ownPoint.d.revenue, false)) + '</text></g>';
+      '<text x="0" y="15.5" text-anchor="middle">Синергия · ' + cmEsc(ownRev) + '</text></g>';
   }
 
   const synergy = data.find(d => d.own);
-  const ownBanner = synergy ? '<div class="cm-own-banner">' +
-    '<span class="cm-own-logo"><img src="' + cmEsc(synergy.logo || 'app/logos/smart-ranking/19.png') + '" alt="Логотип Синергии"></span>' +
-    '<div><span class="cm-own-kicker">Синергия в сравнительной карте · №1 по выручке</span>' +
-    '<strong>' + cmMoney(synergy.revenue, false) + ' <i>выручка 2025</i> · ' + cmAudience(synergy.students) + ' <i>студентов</i> · ' + cmUnitCheck(synergy.check, false) + ' <i>средний чек</i></strong></div>' +
-    '<span class="cm-own-growth">' + cmGrowth(synergy.growth) + '<i>год к году</i></span></div>' : '';
+  let ownBanner = '';
+  if (synergy) {
+    const ownKicker = world ? 'Синергия в международной карте · ориентир масштаба' : 'Синергия в сравнительной карте · №1 по выручке';
+    const ownStrong = world
+      ? '≈ ' + cmMoney(synergy.revenue, true) + ' <i>выручка 2025 (' + cmMoney(synergy.revenueRub, false) + ')</i> · ' + cmAudience(synergy.students) + ' <i>студентов</i> · ≈ ' + cmUnitCheck(synergy.check, true) + ' <i>средний чек (' + cmUnitCheck(synergy.checkRub, false) + ')</i>'
+      : cmMoney(synergy.revenue, false) + ' <i>выручка 2025</i> · ' + cmAudience(synergy.students) + ' <i>студентов</i> · ' + cmUnitCheck(synergy.check, false) + ' <i>средний чек</i>';
+    ownBanner = '<div class="cm-own-banner">' +
+      '<span class="cm-own-logo"><img src="' + cmEsc(synergy.logo || 'app/logos/smart-ranking/19.png') + '" alt="Логотип Синергии"></span>' +
+      '<div><span class="cm-own-kicker">' + ownKicker + '</span><strong>' + ownStrong + '</strong></div>' +
+      '<span class="cm-own-growth">' + cmGrowth(synergy.growth) + '<i>год к году</i></span></div>';
+  }
 
-  const title = world ? '20 зарубежных компаний: масштаб и динамика' : 'Топ-20 России: выручка, рост и аудитория';
+  const title = world ? '20 зарубежных компаний + Синергия: масштаб и динамика' : 'Россия: 20 лидеров EdTech + 5 вузов + 5 колледжей';
   const explanation = world
-    ? 'Только иностранные компании: российские организации в выборку не включены. По горизонтали — рост выручки, по вертикали — выручка в USD, размер круга — аудитория, цвет — профиль. Методика аудитории различается и указана в карточке.'
-    : '20 крупнейших компаний российского рынка образования по выручке 2025 года. По горизонтали — рост год к году, по вертикали — выручка, размер круга — студенты или пользователи, цвет — профиль. Наведите на круг, чтобы открыть детали.';
+    ? '20 иностранных компаний формируют международный бенчмарк; Синергия добавлена как ориентир масштаба. Выручка в USD: значения Синергии пересчитаны из ₽ по курсу ЦБ РФ 83,36 ₽/$ на 16.12.2026 и помечены ≈. По горизонтали — рост выручки, по вертикали — выручка в USD, размер круга — аудитория, цвет — профиль.'
+    : '20 крупнейших EdTech-компаний Smart Ranking и ещё по 5 конкурентов из сегментов высшего образования и СПО (колледжи) по выручке 2025 года. По горизонтали — рост год к году, по вертикали — выручка, размер круга — студенты или пользователи, цвет — профиль. Пунктирный контур — аудитория и средний чек не раскрыты, размер круга условный.';
 
+  const countLabel = world ? 'компания: 20 зарубежных + Синергия' : 'компаний: 20 EdTech + 5 вузов + 5 СПО';
   const stats = [
-    [String(data.length), 'компаний в выборке'],
+    [String(data.length), countLabel],
     [cmMoney(totalRev, world), 'суммарная выручка'],
     [cmMoney(medRev, world), 'медианная выручка'],
     [cmGrowth(medGrowth), 'медианный рост'],
-    [cmAudience(totalAud), 'аудитория суммарно'],
+    [cmAudience(totalAud), world ? 'аудитория суммарно' : 'аудитория (где раскрыта)'],
     [cmUnitCheck(medCheck, world), world ? 'медиана выручки на пользователя' : 'медианный средний чек']
   ].map(s => '<span><b>' + s[0] + '</b>' + s[1] + '</span>').join('');
 
-  const key = layout.map(({d, i, color}) =>
-    '<div class="cm-key-item' + (d.own ? ' own' : '') + '">' +
+  const key = layout.map(({d, i, color, unknown}) =>
+    '<div class="cm-key-item' + (d.own ? ' own' : '') + (unknown ? ' unknown-size' : '') + '">' +
       '<span class="cm-key-num" style="--c:' + color + '">' + (i + 1) + '</span>' +
       cmLogoChip(d, color, '') +
       '<span class="cm-key-name">' + cmEsc(d.short) + '</span>' +
@@ -278,15 +343,20 @@ function competitorMap(variant = 'ru') {
   const rows = layout.map(({d, i, color, check}) =>
     '<tr><td><div class="cm-co"><span class="cm-index" style="--c:' + color + '">' + (i + 1) + '</span>' +
       cmLogoChip(d, color, '') +
-      '<span><b>' + cmEsc(d.name) + '</b>' + (d.estimate ? '<small>≈ официальная оценка Smart Ranking</small>' : '') + '</span></div></td>' +
+      '<span><b>' + cmEsc(d.name) + '</b>' +
+        (d.estimate ? '<small>≈ официальная оценка Smart Ranking</small>' : '') +
+        (d.sourceLabel ? '<small>топ-5 сегмента · слайд 3</small>' : '') +
+        (d.worldOwn ? '<small>данные Корпорации · 16,1 млрд ₽</small>' : '') +
+      '</span></div></td>' +
       '<td>' + (world && d.fx ? '≈ ' : '') + cmMoney(d.revenue, world) + '</td>' +
       '<td class="' + (d.growth < 0 ? 'cm-neg' : 'cm-pos') + '">' + cmGrowth(d.growth) + '</td>' +
       '<td>' + cmAudience(d.students) + '</td>' +
-      '<td>' + cmUnitCheck(check, world) + '</td>' +
+      '<td>' + cmCheckText(d, check, world) + '</td>' +
       '<td>' + cmEsc(d.segment) + '</td>' +
-      '<td>' + cmLink(d.source || 'https://edtechs.ru/rating/', world ? 'Отчёт ↗' : 'Smart Ranking ↗') + '</td></tr>').join('');
+      '<td>' + cmLink(d.source || 'https://edtechs.ru/rating/', cmSourceLinkLabel(d, world)) + '</td></tr>').join('');
 
-  const legend = segments.map(s => '<span style="--c:' + (cmColors[s] || '#b79bff') + '">' + cmEsc(s) + '</span>').join('');
+  const legend = segments.map(s => '<span style="--c:' + (cmColors[s] || '#b79bff') + '">' + cmEsc(s) + '</span>').join('') +
+    (!world ? '<span class="cm-legend-unknown">Пунктир — аудитория и чек не раскрыты</span>' : '');
 
   return '<section class="comp-map ' + (world ? 'world-map' : 'ru-map') + '" id="competitor-map" data-variant="' + cmEsc(variant) + '">' +
     '<div class="cm-head"><div><span class="cm-kicker">Позиционирование · сравнительная карта</span><h2>' + cmEsc(title) + '</h2>' +
@@ -318,8 +388,8 @@ function competitorMap(variant = 'ru') {
       '<th>№ и компания</th><th>Выручка ' + (world ? '(USD)' : '2025') + '</th><th>Рост</th><th>Аудитория</th><th>' + (world ? 'На пользователя' : 'Средний чек') + '</th><th>Профиль</th><th>Источник</th>' +
     '</tr></thead><tbody>' + rows + '</tbody></table></div></details>' +
     '<p class="small cm-foot">' + (world
-      ? 'Источники: годовые отчёты и разделы Investor Relations перечисленных компаний (2024–2025). Выручка приведена в USD; для компаний из Бразилии и Великобритании — ориентировочный пересчёт (≈). Аудитория — зачисленные студенты, зарегистрированные пользователи или слушатели; эти метрики не полностью сопоставимы.'
-      : 'Источник выручки и роста: Smart Ranking Data, рейтинг EdTech 2025. ≈ — официальная оценка Smart Ranking. Аудитория, кроме Синергии, — ориентир; средний чек рассчитан как выручка на студента.') +
+      ? 'Источники: годовые отчёты и разделы Investor Relations 20 зарубежных компаний (2024–2025); данные Синергии — Smart Ranking и Корпорация. Выручка приведена в USD; для компаний из Бразилии и Великобритании и для Синергии — ориентировочный пересчёт (≈): Синергия пересчитана из ₽ по курсу ЦБ РФ 83,3603 ₽/$ на 16.12.2026. Аудитория — зачисленные студенты, зарегистрированные пользователи или слушатели; эти метрики не полностью сопоставимы.'
+      : 'Источники: 20 компаний — Smart Ranking Data, рейтинг EdTech 2025 (≈ — официальная оценка Smart Ranking); 5 вузов и 5 колледжей — обзор частного рынка образования, слайд 3. Аудитория, кроме Синергии, — ориентир по раскрытым данным; у компаний сегментов высшего образования и СПО аудитория и средний чек не раскрыты, поэтому они исключены из суммы аудитории и медианы чека, а их круги показаны пунктиром условного размера. Средний чек рассчитан как выручка на студента.') +
     '</p></section>';
 }
 
