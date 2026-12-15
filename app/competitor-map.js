@@ -54,7 +54,7 @@ const WORLD_POSITION_PEERS=[
 let compMapSize='students';
 const compMapColors={'Многопрофильное образование':'#f43147','EdTech':'#58a6ff','Детское образование':'#ffbd59','Экзамены':'#bf8cff','ДПО / B2B':'#54d6ac','ДПО / IT':'#54d6ac','Платформа':'#62d8e7','Высшее образование':'#f7788a','Школьное образование':'#f2c14e','Языки':'#9d8bff','Издатель / EdTech':'#e9a5ff','Медицинское образование':'#6ee7b7','Корпоративный EdTech':'#62d8e7','Онлайн-высшее образование':'#ffbd59'};
 const cmRevenue=v=>v>=1000?N(v/1000,2)+' млрд':N(v,0)+' млн';
-const cmGrowth=v=0=>(v>0?'+':'')+N(v,1)+'%';
+const cmGrowth=v=>(v>0?'+':'')+N(v,1)+'%';
 const cmStudents=v=>v>=1000000?N(v/1000000,1)+' млн':N(v/1000,0)+' тыс.';
 const cmCheck=v=>N(v,0)+' ₽';
 const cmMedian=values=>{const s=values.slice().sort((a,b)=>a-b),m=Math.floor(s.length/2);return s.length?s.length%2?s[m]:(s[m-1]+s[m])/2:0};
