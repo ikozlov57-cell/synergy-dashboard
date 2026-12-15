@@ -5995,9 +5995,33 @@ const worldOfferings=[
 ];
 let peerRegion='Все регионы',peerCountry='Все страны';
 function globalPosition(){
-  return hero('Международное','позиционирование','20 зарубежных игроков + Синергия · сопоставление масштаба')+competitorMap('world')+
-    '<p class="position-lead">На карте — 20 иностранных образовательных компаний и Синергия как ориентир масштаба. Выручка Синергии пересчитана из ₽ в USD по курсу ЦБ РФ и помечена ≈.</p>'+
-    '<p class="small">Выручка показана в USD для сопоставимости; пересчёт Синергии выполнен по курсу 83,3603 ₽/$ на 16.12.2026. «Аудитория» зависит от раскрытия компании: это могут быть зачисленные студенты, зарегистрированные слушатели или пользователи платформы — точная методика указана по наведению и в таблице источников.</p>'+tipHelp+btn('Международные проекты →','page','Международные проекты');
+  const regions=[...new Set(STRATEGY_COUNTRIES.map(c=>c.region))];
+  const eligible=STRATEGY_COUNTRIES.filter(c=>peerRegion==='Все регионы'||c.region===peerRegion).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  const selected=eligible.filter(c=>peerCountry==='Все страны'||c.iso===peerCountry);
+  const filters='<div class="country-choice"><label>Регион<select id="world-region">'+['Все регионы',...regions].map(r=>opt(r,peerRegion)).join('')+'</select></label><label>Страна<select id="world-country">'+opt('Все страны',peerCountry)+eligible.map(c=>'<option value="'+c.iso+'" '+(peerCountry===c.iso?'selected':'')+'>'+E(c.name)+'</option>').join('')+'</select></label></div>';
+  const labels=[],rows=selected.map((c,index)=>{
+    const groups=(WORLD_PEERS[c.iso]||[]).map(([name,note,url])=>[companyPoint(c.iso+'-'+name,name,'<p>'+E(c.name)+' · '+E(note)+'</p>'+L(url,'Источник'))]);
+    const groupsSafe=groups.length?groups:[[]];
+    const offers=new Map();
+    for(const [country,level,name,detail,url] of worldOfferings){
+      if(country!==c.name)continue;
+      if(!offers.has(name))offers.set(name,[]);
+      offers.get(name).push('<p><b>'+E(level)+'</b> · '+E(detail)+' '+L(url,'Источник')+'</p>');
+    }
+    for(const [name,notes] of offers){
+      const point=companyPoint(c.iso+'-'+name,name,notes.join(''),name==='Синергия');
+      if(name==='Синергия')labels[index]='<div>'+point+'</div>';
+      else groupsSafe[0].push(point);
+    }
+    if(!labels[index])labels[index]='<div class="planned">'+companyPoint(c.iso+'-strategy','Синергия','<p><b>Рынок стратегии · '+E(c.scope)+'</b></p><p>'+E(c.context)+'</p><p>Предложение для проверки: '+E(c.project)+'</p>'+c.pages.map(stratRef).join(' · '),true)+'</div>';
+    return [c.name,...groupsSafe.map(g=>g.join(' '))];
+  });
+  return hero('Международное','позиционирование','20 зарубежных игроков + Синергия · '+STRATEGY_COUNTRIES.length+' рынков')+competitorMap('world')+
+    '<p class="position-lead">На карте — 20 иностранных образовательных компаний и Синергия как ориентир масштаба; ниже — матрица по '+STRATEGY_COUNTRIES.length+' рынкам стратегии: у кого абитуриент может получить высшее или управленческое образование. Красная метка Синергии в Дубае открывает действующие программы, контурная метка на остальных рынках — планы из стратегии.</p>'+
+    '<p class="small">Выручка на карте показана в USD для сопоставимости; пересчёт Синергии выполнен по курсу 83,3603 ₽/$ на 16.12.2026 и помечен ≈. «Аудитория» зависит от раскрытия компании: это могут быть зачисленные студенты, зарегистрированные слушатели или пользователи платформы — точная методика указана по наведению и в таблице источников.</p>'+
+    filters+'<p class="small">Показано рынков: '+rows.length+' из '+STRATEGY_COUNTRIES.length+'. Колонки отражают два основания для сравнения. Бизнес-школа может входить в состав университета.</p>'+tipHelp+
+    matrix(['Рынок','Университеты и институты','Бизнес-школы и программы управления'],rows,labels)+
+    btn('Международные проекты →','page','Международные проекты');
 }
 document.addEventListener('change',e=>{
  if(e.target.id==='world-region'){peerRegion=e.target.value;peerCountry='Все страны';render()}
