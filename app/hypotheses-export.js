@@ -8,13 +8,14 @@
 const HYP_EXPORT_COLUMNS = [
   {title: '№', width: 260},
   {title: 'ID', width: 500},
-  {title: 'Гипотеза', width: 1750},
+  {title: 'Гипотеза', width: 1600},
   {title: 'Дата', width: 700},
-  {title: 'Приоритет', width: 620},
-  {title: 'Блок · сегмент', width: 1450},
-  {title: 'Аудитория и площадка', width: 1900},
-  {title: 'Ресурсы', width: 2150},
-  {title: 'Ответственный', width: 1000},
+  {title: 'Приоритет', width: 570},
+  {title: 'RICE', width: 1050},
+  {title: 'Блок · сегмент', width: 1250},
+  {title: 'Аудитория и площадка', width: 1750},
+  {title: 'Ресурсы', width: 1900},
+  {title: 'Ответственный', width: 900},
   {title: 'Проверка · показатель', width: 2300},
   {title: 'Эффект · риски', width: 1800},
   {title: 'Источник', width: 750}
@@ -68,6 +69,10 @@ function hxResources(h) {
     .map(([label, key]) => label + ': ' + scores[key] + '/10')
     .join('\n');
 }
+function hxRice(h) {
+  const r = riceScore(h);
+  return 'RICE: ' + riceFormat(h) + '\nR: ' + N(r.reach, 0) + '/кв.\nI: ' + N(r.impact, 2) + '\nC: ' + N(r.confidence * 100, 0) + '%\nE: ' + N(r.effort, 1) + ' чел.-мес.';
+}
 function hxHypothesisRows(list) {
   return list.map((h, i) => {
     const key = 'h' + h.id;
@@ -90,6 +95,7 @@ function hxHypothesisRows(list) {
       h.title + (isNewHypothesis(h) ? ' [NEW]' : ''),
       date(h.formed),
       h.priority || '—',
+      hxRice(h),
       block,
       audienceSite,
       resources,
@@ -108,7 +114,7 @@ function hxDocumentXml(title, subtitle, list) {
     hxParagraph('Сформировано в дашборде Корпорация Синергия · Рынок образования · ' + date(new Date().toISOString().slice(0, 10)), {size: 16, after: 30, color: '77777F'}) +
     hxParagraph('Гипотез в выгрузке: ' + list.length + ' · из них новых: ' + newCount + '. Новизна определяется по дате формирования и полю new_until (окно 7 дней).', {size: 16, after: 180, color: '33333A'}) +
     hxTable(rows) +
-    hxParagraph('Дата гипотезы — поле «Сформирована». Ответственный и оценка эффекта берутся из рабочей карточки, если они заполнены. Ресурсы показывают оценки 1–10 по специалистам, бюджету, времени и риску: для исходных карточек — из разбора, для новых — по объёму и длительности испытания, описанным в самой гипотезе. Закрытые финансовые значения не оцениваются. Источники и обоснования указаны в карточках банка гипотез.', {size: 14, after: 0, color: '77777F'});
+    hxParagraph('RICE = Reach × Impact × Confidence / Effort. Reach — оценочный квартальный охват; Impact — шкала Intercom 0,25–3; Confidence — качество доступных оснований; Effort — человеко-месяцы. RICE используется для сравнительной приоритизации и не заменяет экспертное решение. Дата гипотезы — поле «Сформирована». Ответственный и оценка эффекта берутся из рабочей карточки, если они заполнены. Ресурсы показывают оценки 1–10 по специалистам, бюджету, времени и риску. Закрытые финансовые значения не оцениваются.', {size: 14, after: 0, color: '77777F'});
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
     '<w:body>' + body +

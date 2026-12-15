@@ -76,6 +76,7 @@ function portfolioKpis(){
     ['Новые · 7 дней',ideas.filter(isNewHypothesis).length,'registry-date','new'],
     ['Высокий приоритет',ideas.filter(h=>h.priority==='Высокий').length,'registry-slice','priority|Высокий'],
     ['Средний приоритет',ideas.filter(h=>h.priority==='Средний').length,'registry-slice','priority|Средний'],
+    ['Средний RICE',N(ideas.reduce((sum,h)=>sum+riceScore(h).score,0)/Math.max(1,ideas.length),0),'registry-tab','Реестр'],
     ['Быстрые внедрения',ideas.filter(h=>['S','XS'].includes(dimValue(h,'effort'))).length,'registry-slice','quick|1'],
     ['Источники разбора',new Set(ideas.map(h=>h.comp)).size,'registry-tab','Источники']
   ];
@@ -157,9 +158,9 @@ function registryResults(){
   ),count='<p aria-live="polite">Показано '+a.length+' из '+D.ideas.length+'</p>';
   if(!a.length)return count+'<p class="note">Совпадений нет. Измените условия поиска или сбросьте фильтры.</p>';
   if(registry.view==='Карточки')return count+a.map(ideaCard).join('');
-  return count+table(['Гипотеза','Сформирована','Блок и источник','Приоритет','Объём работ','Ресурсы · из 10'],a.map(h=>[
+  return count+table(['Гипотеза','Сформирована','Блок и источник','Приоритет','RICE','Объём работ','Ресурсы · из 10'],a.map(h=>[
     btn(h.id+' · '+h.title,'open-registry-idea',h.id)+newBadge(h),date(h.formed),E(dimLabel('block',dimValue(h,'block')))+'<br><small>'+E(archive.sources[h.comp]?.name||'')+'</small>',
-    priorityMark(h.priority),E(dimLabel('effort',dimValue(h,'effort'))),resources(h)
+    priorityMark(h.priority),'<b>'+riceFormat(h)+'</b><br><small>'+E(riceDetail(h))+'</small>',E(dimLabel('effort',dimValue(h,'effort'))),resources(h)
   ]));
 }
 function distribution(key,heading){
