@@ -21,7 +21,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4290.0
   },
   {
    "id": "H-002",
@@ -43,7 +48,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-003",
@@ -65,7 +75,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-004",
@@ -87,7 +102,12 @@
    "comp": "C-001",
    "priority": "Средний",
    "direction": "снизить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1050.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 6.0,
+   "rice_score": 113.75
   },
   {
    "id": "H-005",
@@ -108,7 +128,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-006",
@@ -129,7 +154,12 @@
    "comp": "C-001",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-007",
@@ -152,7 +182,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4290.0
   },
   {
    "id": "H-008",
@@ -174,7 +209,12 @@
    "comp": "C-001",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1050.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1365.0
   },
   {
    "id": "H-009",
@@ -196,7 +236,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-010",
@@ -217,7 +262,12 @@
    "comp": "C-001",
    "priority": "Низкий",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 6.0,
+   "rice_score": 54.166666666666664
   },
   {
    "id": "H-011",
@@ -238,7 +288,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-012",
@@ -259,7 +314,12 @@
    "comp": "C-001",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-013",
@@ -282,7 +342,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 715.0
   },
   {
    "id": "H-014",
@@ -305,7 +370,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4290.0
   },
   {
    "id": "H-015",
@@ -327,7 +397,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-016",
@@ -349,7 +424,12 @@
    "comp": "C-001",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1050.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1365.0
   },
   {
    "id": "H-017",
@@ -372,7 +452,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4290.0
   },
   {
    "id": "H-018",
@@ -393,7 +478,12 @@
    "comp": "C-001",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-019",
@@ -414,7 +504,12 @@
    "comp": "C-001",
    "priority": "Средний",
    "direction": "снизить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-020",
@@ -435,7 +530,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 6.0,
+   "rice_score": 325.0
   },
   {
    "id": "H-021",
@@ -456,7 +556,12 @@
    "comp": "C-001",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-022",
@@ -477,7 +582,12 @@
    "comp": "C-001",
    "priority": "Низкий",
    "direction": "снизить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 650.0
   },
   {
    "id": "H-023",
@@ -498,7 +608,12 @@
    "comp": "C-001",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-024",
@@ -519,7 +634,12 @@
    "comp": "C-001",
    "priority": "Низкий",
    "direction": "снизить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 6.0,
+   "rice_score": 54.166666666666664
   },
   {
    "id": "H-025",
@@ -540,7 +660,12 @@
    "comp": "C-001",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-19"
+   "formed": "2026-05-19",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-026",
@@ -561,7 +686,12 @@
    "comp": "C-002",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-027",
@@ -582,7 +712,12 @@
    "comp": "C-002",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-028",
@@ -603,7 +738,12 @@
    "comp": "C-002",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-029",
@@ -625,7 +765,12 @@
    "comp": "C-002",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-030",
@@ -647,7 +792,12 @@
    "comp": "C-002",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-031",
@@ -668,7 +818,12 @@
    "comp": "C-002",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-032",
@@ -689,7 +844,12 @@
    "comp": "C-002",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-033",
@@ -710,7 +870,12 @@
    "comp": "C-002",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 1950.0
   },
   {
    "id": "H-034",
@@ -731,7 +896,12 @@
    "comp": "C-002",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 216.66666666666666
   },
   {
    "id": "H-035",
@@ -754,7 +924,12 @@
    "comp": "C-002",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4290.0
   },
   {
    "id": "H-036",
@@ -776,7 +951,12 @@
    "comp": "C-003",
    "priority": "Высокий",
    "direction": "измерить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-037",
@@ -797,7 +977,12 @@
    "comp": "C-003",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-038",
@@ -819,7 +1004,12 @@
    "comp": "C-003",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-039",
@@ -841,7 +1031,12 @@
    "comp": "C-003",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1365.0
   },
   {
    "id": "H-040",
@@ -862,7 +1057,12 @@
    "comp": "C-003",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-041",
@@ -883,7 +1083,12 @@
    "comp": "C-003",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-042",
@@ -905,7 +1110,12 @@
    "comp": "C-003",
    "priority": "Высокий",
    "direction": "измерить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 682.5
   },
   {
    "id": "H-043",
@@ -926,7 +1136,12 @@
    "comp": "C-003",
    "priority": "Низкий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 650.0
   },
   {
    "id": "H-044",
@@ -948,7 +1163,12 @@
    "comp": "C-004",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2047.5
   },
   {
    "id": "H-045",
@@ -970,7 +1190,12 @@
    "comp": "C-004",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 227.5
   },
   {
    "id": "H-046",
@@ -991,7 +1216,12 @@
    "comp": "C-004",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 1950.0
   },
   {
    "id": "H-047",
@@ -1012,7 +1242,12 @@
    "comp": "C-004",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-048",
@@ -1033,7 +1268,12 @@
    "comp": "C-004",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 1950.0
   },
   {
    "id": "H-049",
@@ -1054,7 +1294,12 @@
    "comp": "C-004",
    "priority": "Средний",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-050",
@@ -1075,7 +1320,12 @@
    "comp": "C-004",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-051",
@@ -1096,7 +1346,12 @@
    "comp": "C-005",
    "priority": "Высокий",
    "direction": "измерить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 1950.0
   },
   {
    "id": "H-052",
@@ -1117,7 +1372,12 @@
    "comp": "C-005",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 1950.0
   },
   {
    "id": "H-053",
@@ -1138,7 +1398,12 @@
    "comp": "C-005",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 1950.0
   },
   {
    "id": "H-054",
@@ -1159,7 +1424,12 @@
    "comp": "C-005",
    "priority": "Средний",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 650.0
   },
   {
    "id": "H-055",
@@ -1182,7 +1452,12 @@
    "comp": "C-005",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4290.0
   },
   {
    "id": "H-056",
@@ -1203,7 +1478,12 @@
    "comp": "C-005",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 216.66666666666666
   },
   {
    "id": "H-057",
@@ -1225,7 +1505,12 @@
    "comp": "C-006",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-058",
@@ -1247,7 +1532,12 @@
    "comp": "C-006",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 6.0,
+   "rice_score": 341.25
   },
   {
    "id": "H-059",
@@ -1269,7 +1559,12 @@
    "comp": "C-006",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 227.5
   },
   {
    "id": "H-060",
@@ -1290,7 +1585,12 @@
    "comp": "C-006",
    "priority": "Средний",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 6.0,
+   "rice_score": 108.33333333333333
   },
   {
    "id": "H-061",
@@ -1311,7 +1611,12 @@
    "comp": "C-006",
    "priority": "Низкий",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 650.0
   },
   {
    "id": "H-062",
@@ -1332,7 +1637,12 @@
    "comp": "C-007",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 216.66666666666666
   },
   {
    "id": "H-063",
@@ -1353,7 +1663,12 @@
    "comp": "C-007",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 216.66666666666666
   },
   {
    "id": "H-064",
@@ -1374,7 +1689,12 @@
    "comp": "C-007",
    "priority": "Низкий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 108.33333333333333
   },
   {
    "id": "H-065",
@@ -1395,7 +1715,12 @@
    "comp": "C-008",
    "priority": "Низкий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 108.33333333333333
   },
   {
    "id": "H-066",
@@ -1417,7 +1742,12 @@
    "comp": "C-008",
    "priority": "Средний",
    "direction": "измерить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 227.5
   },
   {
    "id": "H-067",
@@ -1439,7 +1769,12 @@
    "comp": "C-008",
    "priority": "Низкий",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1050.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 682.5
   },
   {
    "id": "H-068",
@@ -1460,7 +1795,12 @@
    "comp": "C-009",
    "priority": "Средний",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-069",
@@ -1481,7 +1821,12 @@
    "comp": "C-009",
    "priority": "Средний",
    "direction": "снизить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 216.66666666666666
   },
   {
    "id": "H-070",
@@ -1502,7 +1847,12 @@
    "comp": "C-009",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 216.66666666666666
   },
   {
    "id": "H-071",
@@ -1523,7 +1873,12 @@
    "comp": "C-009",
    "priority": "Средний",
    "direction": "измерить",
-   "formed": "2026-05-20"
+   "formed": "2026-05-20",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 650.0
   },
   {
    "id": "H-072",
@@ -1544,7 +1899,12 @@
    "comp": "C-010",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 650.0
   },
   {
    "id": "H-073",
@@ -1566,7 +1926,12 @@
    "comp": "C-010",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-074",
@@ -1588,7 +1953,12 @@
    "comp": "C-010",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-075",
@@ -1609,7 +1979,12 @@
    "comp": "C-010",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-076",
@@ -1630,7 +2005,12 @@
    "comp": "C-010",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-077",
@@ -1652,7 +2032,12 @@
    "comp": "C-010",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-078",
@@ -1673,7 +2058,12 @@
    "comp": "C-010",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-079",
@@ -1694,7 +2084,12 @@
    "comp": "C-011",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-080",
@@ -1715,7 +2110,12 @@
    "comp": "C-011",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-081",
@@ -1736,7 +2136,12 @@
    "comp": "C-011",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-082",
@@ -1757,7 +2162,12 @@
    "comp": "C-011",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-083",
@@ -1780,7 +2190,12 @@
    "comp": "C-012",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 6.0,
+   "rice_score": 357.5
   },
   {
    "id": "H-084",
@@ -1802,7 +2217,12 @@
    "comp": "C-012",
    "priority": "Высокий",
    "direction": "снизить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-085",
@@ -1823,7 +2243,12 @@
    "comp": "C-012",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 6.0,
+   "rice_score": 108.33333333333333
   },
   {
    "id": "H-086",
@@ -1844,7 +2269,12 @@
    "comp": "C-012",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 216.66666666666666
   },
   {
    "id": "H-087",
@@ -1865,7 +2295,12 @@
    "comp": "C-012",
    "priority": "Низкий",
    "direction": "снизить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 6.0,
+   "rice_score": 54.166666666666664
   },
   {
    "id": "H-088",
@@ -1886,7 +2321,12 @@
    "comp": "C-013",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-089",
@@ -1907,7 +2347,12 @@
    "comp": "C-013",
    "priority": "Низкий",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 650.0
   },
   {
    "id": "H-090",
@@ -1928,7 +2373,12 @@
    "comp": "C-014",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 216.66666666666666
   },
   {
    "id": "H-091",
@@ -1949,7 +2399,12 @@
    "comp": "C-014",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 650.0
   },
   {
    "id": "H-092",
@@ -1970,7 +2425,12 @@
    "comp": "C-014",
    "priority": "Низкий",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 650.0
   },
   {
    "id": "H-093",
@@ -1991,7 +2451,12 @@
    "comp": "C-014",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-094",
@@ -2013,7 +2478,12 @@
    "comp": "C-015",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1050.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 682.5
   },
   {
    "id": "H-095",
@@ -2035,7 +2505,12 @@
    "comp": "C-015",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1050.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1365.0
   },
   {
    "id": "H-096",
@@ -2057,7 +2532,12 @@
    "comp": "C-015",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1050.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 6.0,
+   "rice_score": 113.75
   },
   {
    "id": "H-097",
@@ -2078,7 +2558,12 @@
    "comp": "C-016",
    "priority": "Высокий",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 3900.0
   },
   {
    "id": "H-098",
@@ -2099,7 +2584,12 @@
    "comp": "C-016",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 1300.0
   },
   {
    "id": "H-099",
@@ -2120,7 +2610,12 @@
    "comp": "C-016",
    "priority": "Средний",
    "direction": "повысить",
-   "formed": "2026-05-22"
+   "formed": "2026-05-22",
+   "rice_reach": 1000.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 216.66666666666666
   },
   {
    "id": "H-100",
@@ -2161,7 +2656,12 @@
    "talent": 3,
    "budget": 3,
    "time_score": 3,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-101",
@@ -2202,7 +2702,12 @@
    "talent": 3,
    "budget": 3,
    "time_score": 3,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1050.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4095.0
   },
   {
    "id": "H-102",
@@ -2245,7 +2750,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-103",
@@ -2289,7 +2799,12 @@
    "talent": 8,
    "budget": 7,
    "time_score": 7,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 238.33333333333334
   },
   {
    "id": "H-104",
@@ -2332,7 +2847,12 @@
    "talent": 8,
    "budget": 8,
    "time_score": 7,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 238.33333333333334
   },
   {
    "id": "H-105",
@@ -2375,7 +2895,12 @@
    "talent": 3,
    "budget": 3,
    "time_score": 3,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4290.0
   },
   {
    "id": "H-106",
@@ -2419,7 +2944,12 @@
    "talent": 3,
    "budget": 4,
    "time_score": 3,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4290.0
   },
   {
    "id": "H-107",
@@ -2465,7 +2995,12 @@
    "talent": 5,
    "budget": 6,
    "time_score": 5,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-108",
@@ -2510,7 +3045,12 @@
    "talent": 3,
    "budget": 4,
    "time_score": 3,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4290.0
   },
   {
    "id": "H-109",
@@ -2554,7 +3094,12 @@
    "talent": 5,
    "budget": 6,
    "time_score": 5,
-   "risk_score": 6
+   "risk_score": 6,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 715.0
   },
   {
    "id": "H-110",
@@ -2599,7 +3144,12 @@
    "talent": 8,
    "budget": 8,
    "time_score": 7,
-   "risk_score": 6
+   "risk_score": 6,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 715.0
   },
   {
    "id": "H-111",
@@ -2643,7 +3193,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-112",
@@ -2689,7 +3244,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 715.0
   },
   {
    "id": "H-113",
@@ -2735,7 +3295,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-114",
@@ -2781,7 +3346,12 @@
    "talent": 5,
    "budget": 6,
    "time_score": 5,
-   "risk_score": 6
+   "risk_score": 6,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-115",
@@ -2826,7 +3396,12 @@
    "talent": 6,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 6
+   "risk_score": 6,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-116",
@@ -2870,7 +3445,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-117",
@@ -2916,7 +3496,12 @@
    "talent": 7,
    "budget": 8,
    "time_score": 7,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 715.0
   },
   {
    "id": "H-118",
@@ -2961,7 +3546,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 715.0
   },
   {
    "id": "H-119",
@@ -3007,7 +3597,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 7,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-120",
@@ -3042,7 +3637,12 @@
    "talent": 8,
    "budget": 7,
    "time_score": 7,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 238.33333333333334
   },
   {
    "id": "H-121",
@@ -3077,7 +3677,12 @@
    "talent": 8,
    "budget": 7,
    "time_score": 5,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 238.33333333333334
   },
   {
    "id": "H-122",
@@ -3112,7 +3717,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 7
+   "risk_score": 7,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-123",
@@ -3150,7 +3760,12 @@
    "talent": 8,
    "budget": 7,
    "time_score": 5,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 238.33333333333334
   },
   {
    "id": "H-124",
@@ -3188,7 +3803,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 7
+   "risk_score": 7,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-125",
@@ -3226,7 +3846,12 @@
    "talent": 8,
    "budget": 8,
    "time_score": 5,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 715.0
   },
   {
    "id": "H-126",
@@ -3264,7 +3889,12 @@
    "talent": 8,
    "budget": 7,
    "time_score": 5,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 238.33333333333334
   },
   {
    "id": "H-127",
@@ -3302,7 +3932,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 7
+   "risk_score": 7,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-128",
@@ -3340,7 +3975,12 @@
    "talent": 8,
    "budget": 8,
    "time_score": 5,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 715.0
   },
   {
    "id": "H-129",
@@ -3378,7 +4018,12 @@
    "talent": 8,
    "budget": 7,
    "time_score": 5,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 238.33333333333334
   },
   {
    "id": "H-130",
@@ -3416,7 +4061,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 7
+   "risk_score": 7,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-131",
@@ -3454,7 +4104,12 @@
    "talent": 8,
    "budget": 7,
    "time_score": 5,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 238.33333333333334
   },
   {
    "id": "H-132",
@@ -3492,7 +4147,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 7
+   "risk_score": 7,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-133",
@@ -3530,7 +4190,12 @@
    "talent": 8,
    "budget": 7,
    "time_score": 5,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 238.33333333333334
   },
   {
    "id": "H-134",
@@ -3568,7 +4233,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 7
+   "risk_score": 7,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-135",
@@ -3606,7 +4276,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 7
+   "risk_score": 7,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 2145.0
   },
   {
    "id": "H-136",
@@ -3644,7 +4319,12 @@
    "talent": 8,
    "budget": 8,
    "time_score": 5,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 715.0
   },
   {
    "id": "H-137",
@@ -3682,7 +4362,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 715.0
   },
   {
    "id": "H-138",
@@ -3720,7 +4405,12 @@
    "talent": 8,
    "budget": 8,
    "time_score": 5,
-   "risk_score": 5
+   "risk_score": 5,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 715.0
   },
   {
    "id": "H-139",
@@ -3758,7 +4448,12 @@
    "talent": 5,
    "budget": 5,
    "time_score": 5,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 1.0,
+   "rice_score": 715.0
   },
   {
    "id": "H-140",
@@ -3796,7 +4491,12 @@
    "talent": 7,
    "budget": 8,
    "time_score": 5,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 119.16666666666667
   },
   {
    "id": "H-141",
@@ -3834,7 +4534,12 @@
    "talent": 7,
    "budget": 7,
    "time_score": 7,
-   "risk_score": 6
+   "risk_score": 6,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 238.33333333333334
   },
   {
    "id": "H-142",
@@ -3872,7 +4577,12 @@
    "talent": 4,
    "budget": 3,
    "time_score": 3,
-   "risk_score": 6
+   "risk_score": 6,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4290.0
   },
   {
    "id": "H-143",
@@ -3910,7 +4620,12 @@
    "talent": 7,
    "budget": 8,
    "time_score": 7,
-   "risk_score": 6
+   "risk_score": 6,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 238.33333333333334
   },
   {
    "id": "H-144",
@@ -3948,7 +4663,12 @@
    "talent": 4,
    "budget": 3,
    "time_score": 3,
-   "risk_score": 6
+   "risk_score": 6,
+   "rice_reach": 1100.0,
+   "rice_impact": 3.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 4290.0
   },
   {
    "id": "H-145",
@@ -3986,7 +4706,12 @@
    "talent": 7,
    "budget": 8,
    "time_score": 7,
-   "risk_score": 6
+   "risk_score": 6,
+   "rice_reach": 1100.0,
+   "rice_impact": 1.0,
+   "rice_confidence": 0.65,
+   "rice_effort": 3.0,
+   "rice_score": 238.33333333333334
   },
   {
    "id": "H-146",
@@ -4024,7 +4749,12 @@
    "talent": 3,
    "budget": 4,
    "time_score": 5,
-   "risk_score": 4
+   "risk_score": 4,
+   "rice_reach": 1100.0,
+   "rice_impact": 0.5,
+   "rice_confidence": 0.65,
+   "rice_effort": 0.5,
+   "rice_score": 715.0
   }
  ],
  "focus": [
