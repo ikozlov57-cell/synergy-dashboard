@@ -65,8 +65,8 @@ function russiaPosition(){
     }
     return [segment.name,...cells.map(c=>c.join(' '))];
   });
-  return hero('Позиционирование','в России','Частное образование · 2025')+competitorMap('ru')+
-    '<p class="position-lead">С кем Синергия пересекается по сегментам и каков масштаб этих компаний.</p>'+
+  return hero('Позиционирование','в России','Топ-20 EdTech · 2025')+competitorMap('ru')+
+    '<p class="position-lead">После карты топ-20 — детализация пересечений Синергии с конкурентами по сегментам частного образования.</p>'+
     tipHelp+matrix(['Сегмент','1-е место в выборке','2–3-е места','4–5-е места'],rows,labels)+
     '<p class="small">Компании упорядочены по годовой выручке внутри каждого сегмента. Место относится к пяти компаниям из презентации. Диапазон по Синергии рассчитан из оценки её доли. Выручка относится ко всей компании; названия могут повторяться в нескольких сегментах. '+slideLink(3)+'</p>'+businessPosition();
 }
@@ -88,30 +88,9 @@ const worldOfferings=[
 ];
 let peerRegion='Все регионы',peerCountry='Все страны';
 function globalPosition(){
-  const regions=[...new Set(STRATEGY_COUNTRIES.map(c=>c.region))];
-  const eligible=STRATEGY_COUNTRIES.filter(c=>peerRegion==='Все регионы'||c.region===peerRegion).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
-  const selected=eligible.filter(c=>peerCountry==='Все страны'||c.iso===peerCountry);
-  const filters='<div class="country-choice"><label>Регион<select id="world-region">'+['Все регионы',...regions].map(r=>opt(r,peerRegion)).join('')+'</select></label><label>Страна<select id="world-country">'+opt('Все страны',peerCountry)+eligible.map(c=>'<option value="'+c.iso+'" '+(peerCountry===c.iso?'selected':'')+'>'+E(c.name)+'</option>').join('')+'</select></label></div>';
-  const labels=[],rows=selected.map((c,index)=>{
-    const groups=WORLD_PEERS[c.iso].map(([name,note,url],j)=>[companyPoint(c.iso+'-'+j,name,'<p>'+E(c.name)+' · '+E(note)+'</p>'+L(url,'Источник'))]);
-    const offers=new Map();
-    for(const [country,level,name,detail,url] of worldOfferings){
-      if(country!==c.name)continue;
-      if(!offers.has(name))offers.set(name,[]);
-      offers.get(name).push('<p><b>'+E(level)+'</b> · '+E(detail)+' '+L(url,'Источник')+'</p>');
-    }
-    for(const [name,notes] of offers){
-      const point=companyPoint(c.iso+'-'+name,name,notes.join(''),name==='Синергия');
-      if(name==='Синергия')labels[index]='<div>'+point+'</div>';
-      else groups[0].push(point);
-    }
-    if(!labels[index])labels[index]='<div class="planned">'+companyPoint(c.iso+'-strategy','Синергия','<p><b>Рынок стратегии · '+E(c.scope)+'</b></p><p>'+E(c.context)+'</p><p>Предложение для проверки: '+E(c.project)+'</p>'+c.pages.map(stratRef).join(' · '),true)+'</div>';
-    return [c.name,...groups.map(g=>g.join(' '))];
-  });
-  return hero('Международное','позиционирование','Страны стратегии экспансии')+competitorMap('world')+
-    '<p class="position-lead">У кого абитуриент может получить высшее или управленческое образование на каждом из 45 рынков. Красная метка Синергии в Дубае открывает действующие программы. Контурная метка на остальных рынках открывает планы из стратегии.</p>'+filters+
-    '<p class="small">Показано рынков: '+rows.length+' из 45. Колонки отражают два основания для сравнения. Бизнес-школа может входить в состав университета.</p>'+tipHelp+
-    matrix(['Рынок','Университеты и институты','Бизнес-школы и программы управления'],rows,labels)+btn('Международные проекты →','page','Международные проекты');
+  return hero('Международное','позиционирование','20 зарубежных игроков · сопоставление масштаба')+competitorMap('world')+
+    '<p class="position-lead">На карте собраны только иностранные образовательные компании. Российские организации, включая Синергию, намеренно исключены: это международный бенчмарк для оценки масштаба и моделей зарубежных игроков.</p>'+
+    '<p class="small">Выручка показана в USD для сопоставимости. «Аудитория» зависит от раскрытия компании: это могут быть зачисленные студенты, зарегистрированные слушатели или пользователи платформы — точная методика указана по наведению и в таблице источников.</p>'+tipHelp+btn('Международные проекты →','page','Международные проекты');
 }
 document.addEventListener('change',e=>{
  if(e.target.id==='world-region'){peerRegion=e.target.value;peerCountry='Все страны';render()}

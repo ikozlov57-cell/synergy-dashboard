@@ -150,7 +150,7 @@
 .cm-axis-title{fill:#c9c9d3;font:12px Arial,sans-serif}
 .cm-point circle{fill-opacity:.78;stroke-width:2;transition:fill-opacity .15s,stroke-width .15s}
 .cm-point:hover circle{fill-opacity:1;stroke-width:3;stroke:#fff}
-.cm-point text{fill:#111116;font:800 11px Arial,sans-serif;pointer-events:none}
+.cm-point text{fill:#111116;font:800 11px Arial,sans-serif;pointer-events:none}.cm-point .cm-number{fill:#f4f6fb;stroke:#0b0c11;stroke-width:3px;paint-order:stroke;font:900 11px Arial,sans-serif}.cm-point.own{filter:drop-shadow(0 0 8px #f4314799)}.cm-point image{pointer-events:none}.cm-monogram{fill:#fff;stroke:#10131b;stroke-width:3px;paint-order:stroke;font:900 11px Arial,sans-serif}.cm-point:hover{filter:brightness(1.2) drop-shadow(0 5px 8px #0009)}.world-map .cm-chart{background:#0b0d13;border-color:#354962}.world-map .cm-head h2{color:#dcb9ff}.ru-map .cm-head h2{color:#ff9da7}.cm-table small{color:#e8c878}.cm-table a{white-space:nowrap}
 .cm-point.own circle{fill-opacity:.96}
 .cm-own-ring{fill:none!important;stroke:#fff!important;stroke-width:1.5!important;stroke-dasharray:4 4;opacity:.75;pointer-events:none}
 .cm-size-legend circle{fill:none;stroke:#7b7b88;stroke-width:1;stroke-dasharray:3 3}
