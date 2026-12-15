@@ -8,17 +8,16 @@
 const HYP_EXPORT_COLUMNS = [
   {title: '№', width: 260},
   {title: 'ID', width: 500},
-  {title: 'Гипотеза', width: 1600},
+  {title: 'Гипотеза', width: 1900},
   {title: 'Дата', width: 700},
   {title: 'Приоритет', width: 570},
   {title: 'RICE', width: 1050},
-  {title: 'Блок · сегмент', width: 1250},
-  {title: 'Аудитория и площадка', width: 1750},
+  {title: 'Блок · сегмент', width: 1500},
+  {title: 'Аудитория и площадка', width: 1950},
   {title: 'Ресурсы', width: 1900},
   {title: 'Ответственный', width: 900},
-  {title: 'Проверка · показатель', width: 2300},
-  {title: 'Эффект · риски', width: 1800},
-  {title: 'Источник', width: 750}
+  {title: 'Проверка · показатель', width: 3100},
+  {title: 'Источник', width: 850}
 ];
 
 const hxPlainBrand = value => String(value ?? '').replace(/[«“"]Синерги([яиюеё])[»”"]/g, 'Синерги$1');
@@ -58,11 +57,6 @@ function hxValue(value) {
   if (value == null || value === '') return '—';
   return String(value);
 }
-function hxMoney(value) {
-  if (value == null || value === '') return '';
-  const number = Number(String(value).replace(/[\s\u00a0]/g, '').replace(',', '.'));
-  return Number.isFinite(number) ? N(number, 0) + ' ₽' : String(value);
-}
 function hxResources(h) {
   const scores = hypothesisResourceScores(h);
   return [['Специалисты', 'talent'], ['Бюджет', 'budget'], ['Время', 'time_score'], ['Риск', 'risk_score']]
@@ -78,9 +72,6 @@ function hxHypothesisRows(list) {
     const key = 'h' + h.id;
     const a = (typeof archive === 'object' && archive.fields && archive.fields[h.id]) || {};
     const owner = get(key + 'owner') || h.owner || '—';
-    const money = hxMoney(get(key + 'money'));
-    const effect = money || a.effect || '—';
-    const risks = a.risks || '—';
     const focusText = (h.focus || []).map(n => F(n) + ' · ' + (D.focus[n - 1] || '')).join('; ');
     const blockParts = [dimLabel('block', dimValue(h, 'block')), dimLabel('segment', dimValue(h, 'segment')), focusText ? 'Фокусы: ' + focusText : ''].filter(v => v && v !== 'Не указано');
     const block = blockParts.length ? blockParts.join(' · ') : (h.group || '—');
@@ -88,7 +79,6 @@ function hxHypothesisRows(list) {
     const resources = hxResources(h);
     const source = [h.archive, h.url, h.reportFile].filter(Boolean).join(' · ');
     const check = [h.step, h.metric ? 'Показатель: ' + h.metric : '', a.why ? 'Основание: ' + a.why : '', h.review ? 'Пересмотр: ' + h.review : ''].filter(Boolean).join('\n');
-    const effectRisks = ['Эффект: ' + effect, 'Риски: ' + risks, h.assessment ? 'Сверка: ' + h.assessment : ''].join('\n');
     return [
       String(i + 1),
       h.id,
@@ -101,7 +91,6 @@ function hxHypothesisRows(list) {
       resources,
       owner,
       check,
-      effectRisks,
       source || '—'
     ];
   });
