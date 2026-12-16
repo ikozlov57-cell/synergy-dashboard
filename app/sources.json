@@ -288,6 +288,12 @@
     "group": "Международные данные"
   },
   {
+    "name": "Всемирный банк · чистый охват начальным образованием",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.NENR?format=json&mrnev=1&per_page=400",
+    "kind": "wb-ner",
+    "group": "Международные данные"
+  },
+  {
     "name": "ЮНЕСКО · признание квалификаций",
     "url": "https://www.unesco.org/en/higher-education/global-convention/states-parties",
     "kind": "unesco-parties",
