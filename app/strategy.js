@@ -50,8 +50,19 @@ function spendingIndicator(c){
    '<p class="small">'+(diff==null?'Сравнение с медианой недоступно.':(diff>=0?'Выше':'Ниже')+' медианы по странам стратегии на '+N(Math.abs(diff),1)+' п.п. (медиана '+N(median,1)+'% ВВП).')+' '+L(sourceUrl,'World Bank · SE.XPD.TOTL.GD.ZS')+'</p>';
 }
 function enrollmentFor(c){return source('wb-enrol').data?.countries?.[c.iso]}
+function indicatorFor(key,c){return window.EDUCATION_INDICATORS?.indicators?.[key]?.countries?.[c.iso]||null}
+function indicatorSourceUrl(key){return window.EDUCATION_INDICATORS?.indicators?.[key]?.source_url||''}
+function enrollmentValues(){return STRATEGY_COUNTRIES.map(c=>indicatorFor('tertiaryGer',c)).filter(x=>typeof x?.value==='number').map(x=>x.value)}
+function enrollmentMedian(){
+ const values=enrollmentValues().sort((a,b)=>a-b),middle=Math.floor(values.length/2);
+ return values.length?(values.length%2?values[middle]:(values[middle-1]+values[middle])/2):null;
+}
+function primaryOutOfSchoolSummary(){
+ const values=STRATEGY_COUNTRIES.map(c=>indicatorFor('primaryOutOfSchool',c)).filter(x=>typeof x?.value==='number').map(x=>x.value).sort((a,b)=>a-b),middle=Math.floor(values.length/2);
+ return {values,median:values.length?(values.length%2?values[middle]:(values[middle-1]+values[middle])/2):null};
+}
 function marketIndicator(c){
- const data=source('wb-enrol').data?.countries?.[c.iso];
+ const data=indicatorFor('tertiaryGer',c)||enrollmentFor(c);
  if(!data)return '<p>По выбранному показателю Всемирного банка числовое наблюдение не найдено.</p>';
  return '<p>Валовой охват высшим образованием — <b>'+N(data.value)+'%</b> ('+data.year+' г.). '+L('https://data.worldbank.org/indicator/SE.TER.ENRR?locations='+data.code,'Всемирный банк')+'</p>'+
  '<small>Численность студентов всех возрастов относительно населения соответствующей возрастной группы. Значение может превышать 100%.</small>';
@@ -116,17 +127,14 @@ function regulatoryChecklist(c){
  return '<div class="reg-checklist">'+items.map(([title,text])=>'<div><b>'+E(title)+'</b><p>'+E(text)+'</p></div>').join('')+'</div>';
 }
 function regulatorySummary(){
- const values=STRATEGY_COUNTRIES.map(spendingValue).filter(v=>v!=null);
- const median=spendingMedian();
- const missing=STRATEGY_COUNTRIES.length-values.length;
- const localCount=STRATEGY_COUNTRIES.filter(c=>localChecks[c.iso]).length;
- const unescoCount=STRATEGY_COUNTRIES.filter(c=>treatyRecord(c).found).length;
+ const indicatorMedian=key=>{const values=STRATEGY_COUNTRIES.map(c=>indicatorFor(key,c)).filter(x=>typeof x?.value==='number').map(x=>x.value).sort((a,b)=>a-b),middle=Math.floor(values.length/2);return values.length?(values.length%2?values[middle]:(values[middle-1]+values[middle])/2):null};
+ const gerMedian=indicatorMedian('tertiaryGer')??enrollmentMedian(),nerMedian=indicatorMedian('primaryNer'),out=primaryOutOfSchoolSummary();
  return '<div class="reg-summary">'+
   card('Страны в контуре',STRATEGY_COUNTRIES.length,'Стратегия экспансии и географический перечень','')+
-  card('Расходы на образование',median==null?'—':N(median,1)+'%','Медиана · % ВВП · World Bank',L(window.EDUCATION_SPENDING?.source_url,'Источник'),true)+
-  card('Национальная проверка',localCount,'Есть отдельный регуляторный источник','')+
-  card('Нет данных о расходах',missing,'Оценку не подставляем', '')+
-  card('Запись ЮНЕСКО',unescoCount,'Срез перечня участников','')+
+  card('Расходы на образование',spendingMedian()==null?'—':N(spendingMedian(),1)+'%','Медиана · % ВВП · World Bank',L(window.EDUCATION_SPENDING?.source_url,'Источник'))+
+  card('Валовой охват · GER',gerMedian==null?'—':N(gerMedian,1)+'%','Медиана охвата высшим образованием',L(indicatorSourceUrl('tertiaryGer')||'https://data.worldbank.org/indicator/SE.TER.ENRR','World Bank'),true)+
+  card('Чистый охват · NER',nerMedian==null?'—':N(nerMedian,1)+'%','Медиана охвата начальным образованием',L(indicatorSourceUrl('primaryNer'),'World Bank'))+
+  card('Дети вне школы',out.median==null?'—':N(out.median,1)+'%','Медианная доля младшего школьного возраста',L(indicatorSourceUrl('primaryOutOfSchool'),'World Bank'))+
  '</div>';
 }
 function spendingComparison(){
@@ -196,7 +204,7 @@ function countryScreen(reg){
  const c=countryBy(strategyView.iso);
  const head=reg?hero('Регуляторные','сигналы','Страны стратегии · проверка перед запуском'):hero('Международные','проекты','Стратегия экспансии · география и продукты');
  const domestic=reg?'<details><summary>Россия · правила приёма</summary><p>'+E(lawNote)+' '+L(official,'Официальное разъяснение')+'</p></details>':'';
- const lead=reg?'45 стран стратегии. Для каждой страны: отдельный регуляторный рыночный инсайт, чек-лист, три регуляторные гипотезы, партнёры и новости. Коммерческие гипотезы и проекты запуска вынесены во вкладку «Международные проекты». Данные о расходах — последнее доступное наблюдение World Bank; отсутствующие значения не подставляются.':'45 стран стратегии. Для каждой страны: отдельный рыночный инсайт, гипотезы под её стратегию входа, проекты запуска, партнёры и новости рынка. Регуляторные гипотезы и чек-листы вынесены во вкладку «Регулирование».';
+ const lead=reg?'45 стран стратегии. Для каждой страны: отдельный регуляторный рыночный инсайт, чек-лист, три регуляторные гипотезы, партнёры и новости. Сводка показывает расходы на образование, валовой и чистый охват, а также долю детей вне школы по открытым данным World Bank; в каждом случае используется последнее доступное наблюдение. Коммерческие гипотезы и проекты запуска вынесены во вкладку «Международные проекты».':'45 стран стратегии. Для каждой страны: отдельный рыночный инсайт, гипотезы под её стратегию входа, проекты запуска, партнёры и новости рынка. Регуляторные гипотезы и чек-листы вынесены во вкладку «Регулирование».';
  return head+'<p class="position-lead">'+lead+'</p>'+
  (reg?regulatorySummary():'')+countryChooser()+(reg?worldRiskMap()+spendingComparison():'')+countryCard(c,reg)+domestic;
 }

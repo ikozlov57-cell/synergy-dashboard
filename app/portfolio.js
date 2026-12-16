@@ -142,7 +142,7 @@ function registryControls(){
   const dateRange=registry.date==='range'?'<div class="registry-date-range"><label>С даты<input type="date" data-registry-date="from" value="'+E(registry.dateFrom)+'"></label><label>По дату<input type="date" data-registry-date="to" value="'+E(registry.dateTo)+'"></label></div>':'';
   const riceActive=registry.riceFrom!==''||registry.riceTo!=='';
   const riceSortOptions=[['asc','RICE: от меньшего к большему'],['desc','RICE: от большего к меньшему'],['default','Сначала новые']];
-  const riceControls='<div class="registry-rice" aria-label="Фильтр и сортировка RICE"><label>RICE от<input type="number" min="0" step="10" inputmode="decimal" data-registry-rice="from" value="'+E(registry.riceFrom)+'" placeholder="0"></label><label>до<input type="number" min="0" step="10" inputmode="decimal" data-registry-rice="to" value="'+E(registry.riceTo)+'" placeholder="∞"></label><label>Сортировка RICE<select data-registry-rice-sort>'+riceSortOptions.map(([val,text])=>'<option value="'+val+'" '+(registry.riceSort===val?'selected':'')+'>'+text+'</option>').join('')+'</select></label></div>';
+  const riceControls='<section class="registry-rice" aria-label="Фильтр и сортировка RICE"><div class="registry-rice-title"><b>Приоритизация RICE</b><small>Отберите диапазон или измените порядок карточек</small></div><div class="registry-rice-fields"><label>Значение от<input type="number" min="0" step="10" inputmode="decimal" data-registry-rice="from" value="'+E(registry.riceFrom)+'" placeholder="0"></label><label>Значение до<input type="number" min="0" step="10" inputmode="decimal" data-registry-rice="to" value="'+E(registry.riceTo)+'" placeholder="∞"></label><label>Порядок карточек<select data-registry-rice-sort>'+riceSortOptions.map(([val,text])=>'<option value="'+val+'" '+(registry.riceSort===val?'selected':'')+'>'+text+'</option>').join('')+'</select></label></div></section>';
   return '<div class="registry-toolbar"><input type="search" id="iq" aria-label="Поиск гипотез" placeholder="Название, номер, эффект или риск" value="'+E(q)+'">'+
     btn('Сбросить фильтры','registry-reset','')+'<span class="push"></span>'+['Карточки','Таблица'].map(v=>btn(v,'registry-view',v,registry.view===v?'on':'')).join('')+'</div>'+
     '<div class="registry-selects">'+selection('Приоритет','priority',['Высокий','Средний','Низкий'].map(v=>[v,v]),priority)+
@@ -225,8 +225,8 @@ document.addEventListener('change',ev=>{
   const t=ev.target;
   if(t.id==='annual-company-segment'){marketView.segment=+t.value;render();return}
   if(t.dataset.registryDate){registry[t.dataset.registryDate==='from'?'dateFrom':'dateTo']=t.value;render();return}
-  if(t.dataset.registryRice){registry[t.dataset.registryRice==='from'?'riceFrom':'riceTo']=t.value;render();return}
-  if(t.dataset.registryRiceSort){registry.riceSort=t.value;render();return}
+  if(t.hasAttribute('data-registry-rice')){registry[t.dataset.registryRice==='from'?'riceFrom':'riceTo']=t.value;render();return}
+  if(t.hasAttribute('data-registry-rice-sort')){registry.riceSort=t.value;render();return}
   const key=t.dataset.registryFilter;
   if(!key)return;
   if(key==='focus')focus=t.value;

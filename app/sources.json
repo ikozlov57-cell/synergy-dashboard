@@ -282,6 +282,12 @@
     "group": "Международные данные"
   },
   {
+    "name": "Всемирный банк · дети вне школы",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.UNER.ZS?format=json&mrnev=1&per_page=400",
+    "kind": "wb-out-school",
+    "group": "Международные данные"
+  },
+  {
     "name": "ЮНЕСКО · признание квалификаций",
     "url": "https://www.unesco.org/en/higher-education/global-convention/states-parties",
     "kind": "unesco-parties",
