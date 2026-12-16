@@ -130,7 +130,11 @@
 .registry-date-range{display:flex;gap:10px;flex-wrap:wrap;margin:-6px 0 12px}
 .registry-date-range label{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
 .registry-date-range input{width:150px;padding:6px 8px}
-@media(max-width:700px){.spending-panel{align-items:flex-start}.spending-bars{min-width:72px}.registry-date-range label{width:100%}.registry-date-range input{flex:1;width:auto}}
+.registry-rice{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:-4px 0 12px;padding:10px 12px;border:1px solid #2c3f52;border-radius:8px;background:#141c25}
+.registry-rice label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.registry-rice input{width:120px;padding:6px 8px}
+.registry-rice select{min-width:230px;padding:6px 8px}
+@media(max-width:700px){.spending-panel{align-items:flex-start}.spending-bars{min-width:72px}.registry-date-range label{width:100%}.registry-date-range input{flex:1;width:auto}.registry-rice label{width:100%}.registry-rice input,.registry-rice select{width:100%;flex:1}}
 
 /* Positioning comparator map */
 .comp-map{position:relative;border:1px solid #363645;border-radius:20px;padding:22px;margin:10px 0 28px;min-width:0;overflow:hidden;color:#f4f4f8;box-shadow:0 24px 60px #0005}

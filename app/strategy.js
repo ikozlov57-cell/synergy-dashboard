@@ -77,21 +77,26 @@ function countryNews(c){
  }
  return items;
 }
-function countryHypotheses(c){
- const partner=(typeof WORLD_PEERS!=='undefined'&&WORLD_PEERS[c.iso]?.[0]?.[0])||'местным вузом или колледжем';
- return [
-  {label:'Спрос и канал',text:c.hyp,metric:'Заявки → оплаты на одной посадочной странице',when:'14 дней'},
-  {label:'Партнёрская модель',text:'Если запустить один совместный модуль с '+partner+' и разделить набор, стоимость привлечения и срок выхода на первую группу окажутся ниже, чем при прямой рекламе.',metric:'Стоимость заявки, доля оплат и срок до первой группы',when:'30 дней'},
-  {label:'Корпоративный заказ',text:'Если упаковать «'+c.project+'» как короткий модуль для 2–3 местных работодателей, появится подтверждённый бюджет до запуска массового набора.',metric:'Число подтверждённых бюджетов и средний чек',when:'45 дней'}
- ];
+const countryDetails=c=>(typeof STRATEGY_DETAILS!=='undefined'&&STRATEGY_DETAILS[c.iso])||{};
+function countryHypotheses(c,reg=false){
+ const d=countryDetails(c),angles=reg?d.regAngles:d.angles;
+ if(Array.isArray(angles)&&angles.length===3){
+  const labels=reg?['Допуск и модель входа','Документ и признание','Договор, данные и оплата']:['Спрос и продукт','Партнёрский канал','Следующий шаг'];
+  const metrics=reg?['Письменное подтверждение допуска и перечень разрешений','Подтверждённый статус программы, документа и полномочий сторон','Согласованный договор, правила данных, оплаты и возврата']:['Квалифицированные заявки, завершение и переход к следующему шагу','Заявки партнёра, срок до первой группы и стоимость контакта','Подтверждённые намерения, бюджет или запрос на продолжение'];
+  const horizon=reg?['14–21 день','до 30 дней','до 21 дня']:['14 дней','30 дней','30–45 дней'];
+  return angles.map((text,i)=>({label:labels[i],text,metric:metrics[i],when:horizon[i]}));
+ }
+ return [{label:reg?'Регуляторная проверка':'Спрос и канал',text:reg?c.risk:c.hyp,metric:reg?'Письменное заключение и перечень разрешений':'Заявки → оплаты на одной посадочной странице',when:'14 дней'}];
 }
 function countryProjects(c){
- const partner=(typeof WORLD_PEERS!=='undefined'&&WORLD_PEERS[c.iso]?.[0]?.[0])||'местный вуз или колледж';
- return [
-  {name:c.project,format:'Быстрый пилот',audience:'Первая группа в стране или онлайн',check:'Проверить спрос и готовность платить до затрат на площадку.'},
-  {name:'Совместная программа с '+partner,format:'Партнёрский запуск',audience:'Студенты и выпускники партнёра',check:'Согласовать программу, документ и распределение ролей.'},
-  {name:'Корпоративный модуль для местных работодателей',format:'B2B-пилот',audience:'2–3 компании из отрасли из контекста страны',check:'Получить заказ или бюджет на пилот до набора массовой группы.'}
- ];
+ const d=countryDetails(c),projects=d.projects;
+ if(Array.isArray(projects)&&projects.length===3){
+  const formats=['Быстрый пилот','Партнёрский запуск','Следующий этап'];
+  const audiences=['Первая целевая группа выбранной страны','Аудитория местного образовательного партнёра','Кандидаты, подтвердившие следующий шаг'];
+  const checks=['Проверить содержательный спрос до затрат на постоянную площадку.','Согласовать роли, результат программы и канал набора.','Получить оплату, бюджет или письменное намерение до масштабирования.'];
+  return projects.map((name,i)=>({name,format:formats[i],audience:audiences[i],check:checks[i]}));
+ }
+ return [{name:c.project,format:'Быстрый пилот',audience:'Первая группа в стране или онлайн',check:'Проверить спрос до затрат на площадку.'}];
 }
 function countryPartners(c){
  const peers=(typeof WORLD_PEERS!=='undefined'&&WORLD_PEERS[c.iso])||[];
@@ -99,8 +104,9 @@ function countryPartners(c){
  return '<div class="partner-grid">'+peers.map(([name,note,url])=>'<div><b>'+E(name)+'</b><p>'+E(note)+'</p>'+L(url,'Сайт партнёра')+'</div>').join('')+'</div>';
 }
 function regulatoryChecklist(c){
- const local=localChecks[c.iso],t=treatyRecord(c);
+ const local=localChecks[c.iso],t=treatyRecord(c),d=countryDetails(c);
  const items=[
+  ['Страновой регуляторный инсайт',d.regInsight||'Модель входа требует отдельной проверки у национального регулятора и местного партнёра.'],
   ['Юрлицо и разрешение',local?local[0]+'. '+local[1]:'Уточнить, нужна ли местная лицензия, аккредитация площадки или достаточно партнёрской модели.'],
   ['Программа и квалификация',t.found?'Проверить, как конкретная программа и документ соотносятся с участием страны в Глобальной конвенции.':'Проверить признание документа и требования местного регулятора: страна не указана в доступном перечне ЮНЕСКО.'],
   ['Признание документа',t.available?(t.found?'Есть запись в перечне ЮНЕСКО; это не отменяет проверку конкретного диплома и профессии.':'Записи в перечне нет; до запуска нужна отдельная консультация с регулятором.'):'Перечень ЮНЕСКО сейчас недоступен; использовать последний сохранённый срез и национальный источник.'],
@@ -139,24 +145,27 @@ function countryChooser(){
  '<label>Страна<select id="strategy-country">'+STRATEGY_COUNTRIES.filter(c=>strategyView.region==='Все регионы'||strategyView.region===c.region).sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(c=>'<option value="'+c.iso+'" '+(c.iso===strategyView.iso?'selected':'')+'>'+E(c.name)+'</option>').join('')+'</select></label></div>';
 }
 function countryCard(c,reg){
- const t=treatyRecord(c),local=localChecks[c.iso];
+ const t=treatyRecord(c),local=localChecks[c.iso],d=countryDetails(c);
  const signal=t.available?(t.found?'Страна указана среди участников Глобальной конвенции о признании квалификаций высшего образования.':'В опубликованном перечне участников Глобальной конвенции страна не указана.'):'Перечень участников сейчас недоступен.';
  const legal='<div class="legal-note"><h3>Признание и разрешения</h3><p>'+signal+' '+(t.period?'Срез перечня: '+E(t.period)+'. ':'')+t.link+'</p>'+
  '<p class="small">Участие в конвенции не заменяет проверку конкретного диплома или разрешения на работу площадки.</p>'+
  (local?'<p><b>'+E(local[0])+'.</b> '+E(local[1])+' '+L(local[2],'Национальный источник')+sourceStatus(local[2])+'</p>':'<p><b>Следующая проверка.</b> '+E(c.risk)+'</p>')+'</div>';
- const insights='<div class="brief-grid">'+briefBox('Возможность',opportunities[c.iso],'opportunity')+
- briefBox('Гипотеза для проверки',c.hyp,'hypothesis')+briefBox('Риск перед запуском',c.risk,'risk')+
- briefBox('Проект для первого запуска',c.project,'launch')+'</div>';
- const hypotheses=countryHypotheses(c),projects=countryProjects(c),news=countryNews(c);
- const hypothesisHtml='<div class="country-hypotheses">'+hypotheses.map((x,i)=>'<article class="country-hyp"><small>'+E(x.label)+'</small><b>'+E(x.text)+'</b><div class="fields">'+field('Что измеряем',E(x.metric))+field('Горизонт',E(x.when))+'</div></article>').join('')+'</div>';
+ const projects=countryProjects(c),hypotheses=countryHypotheses(c,reg),news=countryNews(c);
+ const insightText=reg?(d.regInsight||c.risk):(d.insight||opportunities[c.iso]);
+ const insights='<div class="brief-grid">'+briefBox(reg?'Регуляторный рыночный инсайт':'Рыночный инсайт',insightText,'opportunity')+
+ briefBox('Контекст стратегии',c.context,'hypothesis')+briefBox('Риск перед запуском',c.risk,'risk')+
+ briefBox(reg?'Модель входа для проверки':'Первый проект',projects[0]?.name||c.project,'launch')+'</div>';
+ const hypothesisHtml='<div class="country-hypotheses">'+hypotheses.map(x=>'<article class="country-hyp"><small>'+E(x.label)+'</small><b>'+E(x.text)+'</b><div class="fields">'+field('Что измеряем',E(x.metric))+field('Горизонт',E(x.when))+'</div></article>').join('')+'</div>';
  const projectHtml='<div class="country-projects">'+projects.map(x=>'<article class="country-project"><small>'+E(x.format)+'</small><h3>'+E(x.name)+'</h3><p>'+E(x.audience)+'</p><p class="small">'+E(x.check)+'</p></article>').join('')+'</div>';
  const newsHtml=news.length?feedList(news):'<p class="muted">В текущей ленте нет публикаций по стране и региону. Добавьте местный источник в мониторинг.</p>';
+ const hypothesesTitle=reg?'Регуляторные гипотезы для проверки':'Гипотезы международного проекта';
+ const hypothesesNote=reg?'Три отдельные проверки допуска, документа и договорной модели. Они не дублируют коммерческие гипотезы раздела «Международные проекты».':'Три гипотезы сформированы под стратегию именно этой страны. Это планы проверки, а не подтверждённые факты рынка.';
+ const launchBlock=reg?'':'<h2>Возможные проекты для запуска</h2>'+projectHtml;
  return '<article class="country-card" id="country-card"><small>'+E(c.region)+' · '+E(c.scope)+'</small><h2>'+E(c.name)+'</h2><p>'+E(c.context)+'</p>'+
  '<div class="country-data-grid"><div>'+spendingIndicator(c)+'</div><div>'+marketIndicator(c)+'</div></div>'+
  '<p class="small">'+c.pages.map(stratRef).join(' · ')+'</p>'+
  (reg?legal+regulatoryChecklist(c):'')+insights+
- '<h2>Гипотезы для проверки</h2><p class="small">Три проверяемые гипотезы: спрос, партнёрский канал и корпоративный заказ. Это не факты о рынке, а планы проверки.</p>'+hypothesisHtml+
- '<h2>Возможные проекты для запуска</h2>'+projectHtml+
+ '<h2>'+hypothesesTitle+'</h2><p class="small">'+hypothesesNote+'</p>'+hypothesisHtml+launchBlock+
  '<h2>Партнёры для входа</h2>'+countryPartners(c)+
  '<h2>Новости рынка образования</h2><p class="small">Страновой фокус, региональные сигналы и общие рыночные публикации. Если страновых новостей мало, показаны релевантные сигналы из текущей ленты.</p>'+newsHtml+
  '<p>'+btn(reg?'Международный проект →':'На карте регулирования →','strategy-cross',reg?'Международные проекты':'Регулирование')+'</p></article>';
@@ -187,7 +196,7 @@ function countryScreen(reg){
  const c=countryBy(strategyView.iso);
  const head=reg?hero('Регуляторные','сигналы','Страны стратегии · проверка перед запуском'):hero('Международные','проекты','Стратегия экспансии · география и продукты');
  const domestic=reg?'<details><summary>Россия · правила приёма</summary><p>'+E(lawNote)+' '+L(official,'Официальное разъяснение')+'</p></details>':'';
- const lead=reg?'45 стран стратегии. Для каждой страны: расходы на образование от ВВП, регуляторный чек-лист, три гипотезы, три возможных проекта, партнёры и новости рынка. Данные о расходах — последнее доступное наблюдение World Bank; отсутствующие значения не подставляются.':'45 стран стратегии. Для каждой страны: рыночный контекст, расходы на образование, гипотезы, возможные проекты, партнёры и новости рынка.';
+ const lead=reg?'45 стран стратегии. Для каждой страны: отдельный регуляторный рыночный инсайт, чек-лист, три регуляторные гипотезы, партнёры и новости. Коммерческие гипотезы и проекты запуска вынесены во вкладку «Международные проекты». Данные о расходах — последнее доступное наблюдение World Bank; отсутствующие значения не подставляются.':'45 стран стратегии. Для каждой страны: отдельный рыночный инсайт, гипотезы под её стратегию входа, проекты запуска, партнёры и новости рынка. Регуляторные гипотезы и чек-листы вынесены во вкладку «Регулирование».';
  return head+'<p class="position-lead">'+lead+'</p>'+
  (reg?regulatorySummary():'')+countryChooser()+(reg?worldRiskMap()+spendingComparison():'')+countryCard(c,reg)+domestic;
 }

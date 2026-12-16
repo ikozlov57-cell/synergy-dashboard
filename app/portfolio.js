@@ -2,7 +2,7 @@
 
 const marketView = { year: '2025', segment: 0 };
 const archive = RESEARCH_ARCHIVE;
-const registry = { tab: 'Реестр', view: 'Карточки', filters: {}, date: 'all', dateFrom: '', dateTo: '' };
+const registry = { tab: 'Реестр', view: 'Карточки', filters: {}, date: 'all', dateFrom: '', dateTo: '', riceFrom: '', riceTo: '', riceSort: 'asc' };
 const slideLink = page => '<a target="_blank" rel="noopener" title="Слайды Рынок образования · страница '+page+'" href="app/reference/education-market.pdf#page='+page+'">Слайд '+page+' ↗</a>';
 const growthLabel = value => (value > 0 ? '+' : '') + N(value) + '%';
 const growthCell = value => '<span class="'+(value < 0 ? 'negative' : '')+'">'+growthLabel(value)+'</span>';
@@ -45,15 +45,10 @@ function fullMarket() {
 
 const dimensions = {
   block: ['Блок анализа',{'HR / оргструктура':'Кадры и структура','IT / продукт':'Технологии и продукт','CRM и аналитика':'Работа с клиентами и аналитика'}],
-  comp: ['Источник разбора',{}],
   effort: ['Объём работ',{XS:'Минимальный (XS)',S:'Малый (S)',M:'Средний (M)',L:'Большой (L)',XL:'Очень большой (XL)'}],
-  segment: ['Сегмент',{any:'Универсальный',school:'Школа',spo:'Среднее профессиональное',vo:'Высшее образование и наука',dpo:'Дополнительное профессиональное',corporate:'Обучение компаний',language:'Языки'}],
-  audience: ['Аудитория',{any:'Универсальная',children:'Дети и школьники',teens:'Подростки',b2c:'Частные клиенты',b2b:'Компании',b2g:'Государственные организации'}],
-  format: ['Формат',{any:'Любой формат',online:'Онлайн',hybrid:'Смешанный',offline:'Очный'}],
-  status: ['Решение',{}]
+  segment: ['Сегмент',{any:'Универсальный',school:'Школа',spo:'Среднее профессиональное',vo:'Высшее образование и наука',dpo:'Дополнительное профессиональное',corporate:'Обучение компаний',language:'Языки'}]
 };
 function dimValue(h,key){
-  if(key==='status')return get('h'+h.id+'status','К рассмотрению');
   return key==='comp'?h.comp:(archive.fields[h.id]||{})[key];
 }
 function dimLabel(key,value){
@@ -62,7 +57,7 @@ function dimLabel(key,value){
   }
   return dimensions[key]?.[1][value]||value||'Не указано';
 }
-function resetRegistry(){registry.filters={};registry.date='all';registry.dateFrom='';registry.dateTo='';q=focus=priority=''}
+function resetRegistry(){registry.filters={};registry.date='all';registry.dateFrom='';registry.dateTo='';registry.riceFrom='';registry.riceTo='';registry.riceSort='asc';q=focus=priority=''}
 function filterRegistry(key,value){
   resetRegistry(); registry.tab='Реестр';
   if(key==='priority')priority=value;
@@ -123,6 +118,9 @@ function registryMatches(){
   return D.ideas.filter(h=>{
     const a=archive.fields[h.id]||{};
     if(!registryDateMatches(h))return false;
+    const rScore=riceScore(h).score;
+    if(registry.riceFrom!==''&&rScore<Number(registry.riceFrom))return false;
+    if(registry.riceTo!==''&&rScore>Number(registry.riceTo))return false;
     if(focus&&!h.focus.includes(+focus)||priority&&h.priority!==priority)return false;
     for(const [key,value] of Object.entries(registry.filters)){
       if(!value)continue;
@@ -142,20 +140,27 @@ function registryControls(){
   });
   const dateOptions=[['all','Все даты'],['new','Только новые · NEW'],['today','Сформированы сегодня'],['7','За 7 дней'],['30','За 30 дней'],['range','Выбрать период']];
   const dateRange=registry.date==='range'?'<div class="registry-date-range"><label>С даты<input type="date" data-registry-date="from" value="'+E(registry.dateFrom)+'"></label><label>По дату<input type="date" data-registry-date="to" value="'+E(registry.dateTo)+'"></label></div>':'';
+  const riceActive=registry.riceFrom!==''||registry.riceTo!=='';
+  const riceSortOptions=[['asc','RICE: от меньшего к большему'],['desc','RICE: от большего к меньшему'],['default','Сначала новые']];
+  const riceControls='<div class="registry-rice" aria-label="Фильтр и сортировка RICE"><label>RICE от<input type="number" min="0" step="10" inputmode="decimal" data-registry-rice="from" value="'+E(registry.riceFrom)+'" placeholder="0"></label><label>до<input type="number" min="0" step="10" inputmode="decimal" data-registry-rice="to" value="'+E(registry.riceTo)+'" placeholder="∞"></label><label>Сортировка RICE<select data-registry-rice-sort>'+riceSortOptions.map(([val,text])=>'<option value="'+val+'" '+(registry.riceSort===val?'selected':'')+'>'+text+'</option>').join('')+'</select></label></div>';
   return '<div class="registry-toolbar"><input type="search" id="iq" aria-label="Поиск гипотез" placeholder="Название, номер, эффект или риск" value="'+E(q)+'">'+
     btn('Сбросить фильтры','registry-reset','')+'<span class="push"></span>'+['Карточки','Таблица'].map(v=>btn(v,'registry-view',v,registry.view===v?'on':'')).join('')+'</div>'+
     '<div class="registry-selects">'+selection('Приоритет','priority',['Высокий','Средний','Низкий'].map(v=>[v,v]),priority)+
     selection('Дата гипотезы','date',dateOptions,registry.date)+
-    selection('Стратегический фокус','focus',D.focus.map((v,i)=>[i+1,F(i+1)+' · '+v]),focus)+selectors.join('')+'</div>'+dateRange+
+    selection('Стратегический фокус','focus',D.focus.map((v,i)=>[i+1,F(i+1)+' · '+v]),focus)+selectors.join('')+'</div>'+dateRange+riceControls+
+    (riceActive?'<p class="small">Фильтр RICE: '+(registry.riceFrom!==''?'от '+E(registry.riceFrom)+' ':'')+(registry.riceTo!==''?'до '+E(registry.riceTo)+' ':'')+'· сортировка: '+(registry.riceSort==='asc'?'по возрастанию':registry.riceSort==='desc'?'по убыванию':'сначала новые')+'.</p>':'')+
     (registry.filters.quick?'<p class="small">Выбраны быстрые внедрения · минимальный или малый объём работ.</p>':'')+
     (registry.date==='new'?'<p class="small">Показаны только новые гипотезы со значком NEW. Новизна определяется по дате формирования и полю new_until.</p>':'');
 }
 function registryResults(){
-  const a=registryMatches().slice().sort((x,y)=>
-    (isNewHypothesis(y)?1:0)-(isNewHypothesis(x)?1:0)||
-    (y.formed||'').localeCompare(x.formed||'')||
-    x.id.localeCompare(y.id)
-  ),count='<p aria-live="polite">Показано '+a.length+' из '+D.ideas.length+'</p>';
+  const a=registryMatches().slice().sort((x,y)=>{
+    const rx=riceScore(x).score,ry=riceScore(y).score;
+    if(registry.riceSort==='asc'&&rx!==ry)return rx-ry;
+    if(registry.riceSort==='desc'&&rx!==ry)return ry-rx;
+    return (isNewHypothesis(y)?1:0)-(isNewHypothesis(x)?1:0)||
+      (y.formed||'').localeCompare(x.formed||'')||
+      x.id.localeCompare(y.id);
+  }),count='<p aria-live="polite">Показано '+a.length+' из '+D.ideas.length+(registry.riceSort==='asc'?', RICE по возрастанию':registry.riceSort==='desc'?', RICE по убыванию':'')+'</p>';
   if(!a.length)return count+'<p class="note">Совпадений нет. Измените условия поиска или сбросьте фильтры.</p>';
   if(registry.view==='Карточки')return count+a.map(ideaCard).join('');
   return count+table(['Гипотеза','Сформирована','Блок и источник','Приоритет','RICE','Объём работ','Ресурсы · из 10'],a.map(h=>[
@@ -220,6 +225,8 @@ document.addEventListener('change',ev=>{
   const t=ev.target;
   if(t.id==='annual-company-segment'){marketView.segment=+t.value;render();return}
   if(t.dataset.registryDate){registry[t.dataset.registryDate==='from'?'dateFrom':'dateTo']=t.value;render();return}
+  if(t.dataset.registryRice){registry[t.dataset.registryRice==='from'?'riceFrom':'riceTo']=t.value;render();return}
+  if(t.dataset.registryRiceSort){registry.riceSort=t.value;render();return}
   const key=t.dataset.registryFilter;
   if(!key)return;
   if(key==='focus')focus=t.value;
