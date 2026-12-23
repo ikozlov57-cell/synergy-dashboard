@@ -1,18 +1,19 @@
 {
-  "state": "done",
-  "requested_at": "2026-12-22T11:20:18.823Z",
-  "started_at": "2026-12-22T18:25:10.824868+00:00",
-  "finished_at": "2026-12-22T18:26:58.346449+00:00",
-  "updated_at": "2026-12-22T18:26:58.385459+00:00",
-  "message": "Обновление завершено. Новых гипотез: 2.",
-  "new_hypotheses": [
-    "H-162",
-    "H-163"
-  ],
-  "hypothesis_count": 2,
-  "deploy_url": "https://ikozlov57-cell.github.io/synergy-dashboard/",
-  "checked": "2026-12-22T18:25:18+00:00",
+  "state": "running",
+  "requested_at": "2026-12-23T06:51:22.144Z",
+  "started_at": "2026-12-23T11:02:30.208588+00:00",
+  "finished_at": null,
+  "updated_at": "2026-12-23T11:02:30.515688+00:00",
+  "message": "ИИ-агент обновляет источники, добавляет 1–2 гипотезы и публикует дашборд…",
+  "new_hypotheses": [],
+  "hypothesis_count": 0,
+  "deploy_url": "",
+  "checked": null,
   "partial": false,
-  "outcome": "done",
-  "publication_state": "pending"
+  "outcome": "running",
+  "publication_state": "pending",
+  "publication_provider": "github",
+  "publication_url": "https://ikozlov57-cell.github.io/synergy-dashboard/",
+  "canonical_url": "https://ikozlov57-cell.github.io/synergy-dashboard/",
+  "fallback_used": false
 }
