@@ -23,9 +23,11 @@ function showPoint(button){
   const tip=document.createElement('aside');
   tip.id='position-tip';tip.setAttribute('aria-label','Сведения о компании');tip.innerHTML='<strong>'+E(item.name)+'</strong>'+item.facts;
   document.body.append(tip);button.setAttribute('aria-expanded','true');button.setAttribute('aria-describedby',tip.id);
-  const a=button.getBoundingClientRect(),b=tip.getBoundingClientRect(),padding=8;
-  const top=a.bottom+b.height+padding<innerHeight?a.bottom+3:Math.max(padding,a.top-b.height-3);
-  tip.style.top=top+'px';tip.style.left=Math.max(padding,Math.min(innerWidth-b.width-padding,a.left))+'px';
+  const z=parseFloat(getComputedStyle(document.body).zoom)||1;
+  const a=button.getBoundingClientRect(),bw=tip.offsetWidth,bh=tip.offsetHeight,padding=8;
+  const vw=innerWidth/z,vh=innerHeight/z,left=a.left/z,topEdge=a.top/z,bottomEdge=a.bottom/z;
+  const top=bottomEdge+bh+padding<vh?bottomEdge+3:Math.max(padding,topEdge-bh-3);
+  tip.style.top=top+'px';tip.style.left=Math.max(padding,Math.min(vw-bw-padding,left))+'px';
   tip.addEventListener('pointerenter',()=>clearTimeout(tipTimer));tip.addEventListener('pointerleave',delayClose);
 }
 document.addEventListener('pointerover',e=>{const b=e.target.closest('[data-point]');if(b && e.pointerType!=='touch')showPoint(b)});

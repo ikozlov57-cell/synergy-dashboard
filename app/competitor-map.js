@@ -405,11 +405,13 @@ function hideCmTip() {
 
 function placeCmTip(el, tip) {
   const r = el.getBoundingClientRect();
+  const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
   const tw = tip.offsetWidth, th = tip.offsetHeight;
-  let left = r.left + r.width / 2 - tw / 2;
-  left = Math.max(8, Math.min(innerWidth - tw - 8, left));
-  let top = r.top - th - 12;
-  if (top < 8) top = Math.min(innerHeight - th - 8, r.bottom + 12);
+  const vw = innerWidth / z, vh = innerHeight / z;
+  let left = r.left / z + r.width / z / 2 - tw / 2;
+  left = Math.max(8, Math.min(vw - tw - 8, left));
+  let top = r.top / z - th - 12;
+  if (top < 8) top = Math.min(vh - th - 8, r.bottom / z + 12);
   tip.style.left = left + 'px';
   tip.style.top = Math.max(8, top) + 'px';
 }
