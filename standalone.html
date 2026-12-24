@@ -6516,7 +6516,7 @@ function hxHypothesisRows(list) {
     const resources = hxResources(h);
     const source = [h.archive, h.url, h.reportFile].filter(Boolean).join(' · ');
     const essence = typeof hypothesisEssence === 'function' ? hypothesisEssence(h) : '';
-    const check = [essence ? 'Суть гипотезы: ' + essence : '', h.step, h.metric ? 'Показатель: ' + h.metric : '', a.why ? 'Основание: ' + a.why : '', h.review ? 'Пересмотр: ' + h.review : ''].filter(Boolean).join('\n');
+    const check = [essence, h.step, h.metric ? 'Показатель: ' + h.metric : '', a.why ? 'Основание: ' + a.why : '', h.review ? 'Пересмотр: ' + h.review : ''].filter(Boolean).join('\n');
     return [
       String(i + 1),
       h.id,
