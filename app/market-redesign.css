@@ -31,3 +31,82 @@ details.force-card>summary{list-style:none;display:grid;grid-template-columns:au
 .force-open{align-self:center;color:#8dccff;font-size:11px;font-weight:800;white-space:nowrap}.force-open:after{content:' ＋'}details[open] .force-open:after{content:' −'}details.force-card.barrier .force-open{color:#ff9eaa}
 .force-body{border-top:1px solid #364553;padding:3px 17px 18px;background:#141920}.barrier .force-body{border-top-color:#51333a;background:#1c1518}.force-body p{margin:12px 0;color:#e0e2e8;font-size:13.5px;line-height:1.58}.force-body h4{margin:15px 0 6px;font-size:12px;color:#fff;text-transform:uppercase;letter-spacing:.08em}.force-body ul{margin:5px 0 12px;padding-left:19px;color:#c7ccd6;font-size:12.5px}.force-body li{margin:4px 0}.force-links{font-size:12px;line-height:1.65}.force-links a{color:#8dccff}.barrier .force-links a{color:#ff9eaa}
 @media(max-width:720px){.market-history-redesign,.edtech-segment-history{padding:15px}.history-controls{grid-template-columns:1fr}.history-reading{display:block}.history-reading b{display:block;margin-bottom:4px}.force-grid{grid-template-columns:1fr}details.force-card>summary{grid-template-columns:auto 1fr}.force-open{grid-column:2}.sr-chart-head .sr-legend{max-width:100%}}
+
+/* Единый масштаб дашборда: крупнее текст, графики и карточки */
+body{zoom:1.15}
+@media(max-width:720px){body{zoom:1.06}}
+
+/* График «Рынок EdTech»: значения на всех столбцах и на линии */
+.sr-chart-block .sr-axis text{font:14px Inter,Arial,sans-serif;fill:#cfd3df}
+.sr-chart-block .sr-axis .sr-year-label{font:800 15px Inter,Arial,sans-serif;fill:#f2f3f7}
+.sr-chart-block .sr-bar-label{fill:#fff;font:800 15px Inter,Arial,sans-serif;stroke:#16171c;stroke-width:4px;paint-order:stroke;letter-spacing:-.01em}
+.sr-chart-block .sr-line-label{fill:#ffd166;font:800 15px Inter,Arial,sans-serif;stroke:#101116;stroke-width:5px;paint-order:stroke;letter-spacing:.01em}
+.sr-chart-block .sr-bar-growth{font:700 13px Inter,Arial,sans-serif}
+.sr-chart-block .sr-top-point.forecast circle{stroke-dasharray:3 2}
+.sr-chart-block .sr-top-point.forecast .sr-line-label{fill:#ffe2a1}
+
+/* Структура выручки топ-100: интерактивная круговая диаграмма */
+.structure-chart{margin:16px 0 12px}
+.structure-chart .structure-head{font-size:13px;color:#d8dbe6;margin-bottom:10px}
+.structure-chart .structure-head span:last-child{color:#9aa3b7}
+.pie-layout{display:grid;grid-template-columns:minmax(300px,430px) minmax(0,1fr);gap:26px;align-items:center}
+.pie-figure{min-width:0;padding:8px;border:1px solid #343848;border-radius:20px;background:radial-gradient(circle at 50% 45%,#242a3b 0,#14161d 70%)}
+.pie-figure svg{display:block;width:100%;height:auto;overflow:visible}
+.donut-slice-group{cursor:pointer;outline:none}
+.donut-slice{stroke:#121318;stroke-width:2.5;transition:filter .18s ease,opacity .2s ease}
+.donut-slice-group:hover .donut-slice{filter:brightness(1.14)}
+.donut-slice-group:focus-visible .donut-slice{stroke:#fff;stroke-width:3}
+.donut-slice-group:not(.is-selected) .donut-slice{opacity:.86}
+.donut-slice-group.is-selected .donut-slice{filter:drop-shadow(0 4px 10px #000a)}
+.donut-share-label{font:800 13.5px Inter,Arial,sans-serif;fill:#15161b;pointer-events:none;letter-spacing:-.02em}
+.donut-share-label.light{fill:#fff}
+.donut-center-kicker{font:800 11px Inter,Arial,sans-serif;fill:#98a2b8;letter-spacing:.12em}
+.donut-center-value{font:900 46px Inter,Arial,sans-serif;fill:#fff;letter-spacing:-.04em}
+.donut-center-sub{font:800 19px Inter,Arial,sans-serif;fill:#e7e9f1}
+.donut-center-name{font:600 13px Inter,Arial,sans-serif;fill:#b9bfd0}
+.pie-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:9px;align-content:center}
+.pie-legend-item{display:grid;grid-template-columns:auto 1fr auto;gap:3px 9px;align-items:center;text-align:left;width:100%;padding:11px 13px;border:1px solid #3a3d4c;border-radius:12px;background:#1a1c25;color:#eef0f6;cursor:pointer;transition:background .15s,border-color .15s}
+.pie-legend-item:hover{background:#232634;border-color:#5a6079}
+.pie-legend-item.is-selected{background:color-mix(in srgb,var(--key) 18%,#1c1f29);border-color:var(--key);box-shadow:inset 4px 0 var(--key)}
+.pie-swatch{width:15px;height:15px;border-radius:4px;background:var(--key);box-shadow:0 0 0 1px #ffffff22 inset}
+.pie-legend-name{font-size:14px;font-weight:750;line-height:1.25;color:#fff}
+.pie-legend-num{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums;color:#fff}
+.pie-legend-sub{grid-column:2/-1;font-size:12.5px;color:#aeb5c7;line-height:1.3}
+.pie-growth{font-weight:800}.pie-growth.up{color:#8fe3b0}.pie-growth.down{color:#ff979d}
+.pie-hint{margin:4px 2px 0;line-height:1.5}
+.pie-detail{margin-top:20px;padding:20px 22px;border:1px solid #3c4152;border-radius:16px;background:linear-gradient(140deg,#1b2030,#14151b 65%);box-shadow:0 12px 30px #0004}
+.pie-detail-head{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.pie-detail-head>div:first-child{flex:1 1 380px;min-width:0}
+.pie-detail-head small{display:block;color:#9aa5bd;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.pie-detail h3{margin:4px 0 8px;font-size:25px;line-height:1.15;color:#fff;letter-spacing:-.02em}
+.pie-detail-head p{margin:0;color:#d5d9e4;font-size:14px;line-height:1.55}
+.pie-detail-stats{display:flex;gap:9px;flex-wrap:wrap}
+.pie-detail-stats>div{min-width:118px;padding:10px 13px;border:1px solid #373c4d;border-radius:11px;background:#11141c}
+.pie-detail-stats small{font-size:10.5px;letter-spacing:.06em;color:#8f9ab1;margin-bottom:4px}
+.pie-detail-stats b{display:block;font-size:19px;font-weight:850;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pie-detail-stats b.up{color:#8fe3b0}.pie-detail-stats b.down{color:#ff979d}
+.pie-subs{margin-top:14px;padding-top:13px;border-top:1px solid #2e3342}
+.pie-subs>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+.pie-sub{display:inline-flex;gap:7px;align-items:baseline;padding:6px 11px;border:1px solid #3b4153;border-radius:999px;background:#181b25;font-size:12.5px;color:#dfe3ee}
+.pie-sub b{color:#fff}
+.pie-detail-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;margin-top:16px;padding-top:15px;border-top:1px solid #2e3342}
+.pie-detail h4{margin:0 0 10px;color:#fff;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase}
+.pie-players{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px}
+.pie-player{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:baseline;padding:10px 12px;border:1px solid #373c4b;border-radius:11px;background:#141720}
+.pie-player b{font-size:13.5px;color:#fff;line-height:1.3}
+.pie-player-rev{font-size:13px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pie-player em{font-style:normal;font-size:12.5px;font-weight:850;justify-self:end}
+.pie-player em.up{color:#8fe3b0}.pie-player em.down{color:#ff979d}
+.pie-player small{grid-column:1/-1;color:#97a1b8;font-size:11.5px;line-height:1.35}
+.pie-trends{margin:0;padding:0 0 0 18px;color:#d6dae5;font-size:13.5px;line-height:1.55}
+.pie-trends li{margin:0 0 8px}
+.pie-trends li::marker{color:#ff7786}
+.pie-detail-foot{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:15px;padding-top:12px;border-top:1px solid #2e3342;color:#929db5;font-size:11.5px;line-height:1.5}
+.pie-detail-foot span:first-child{flex:1 1 420px}
+.pie-detail-foot a{color:#ffb0b8}
+@media(max-width:900px){.pie-layout{grid-template-columns:1fr;gap:16px}.pie-figure{max-width:420px;margin:0 auto;width:100%}.pie-detail-grid{grid-template-columns:1fr}}
+
+/* Банк гипотез: раскрытая суть гипотезы */
+details .essence-card{display:block;margin:2px 0 14px;padding:13px 15px 14px;border:1px solid #41506b;border-left:4px solid #5e9fe0;border-radius:10px;background:linear-gradient(135deg,#16283a,#151820 70%)}
+details .essence-card b{display:block;margin-bottom:6px;color:#9fd3ff;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+details .essence-card p{margin:0;color:#eef2f9;font-size:15px;line-height:1.62}

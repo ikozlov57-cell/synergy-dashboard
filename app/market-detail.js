@@ -136,7 +136,7 @@ function smartRankingKpis(){
 }
 function smartRankingChart(){
  const d=smartRanking(),market=d?.market_history||[],top=d?.top100_history||[];
- const years=market.map(x=>x.year),max=200,width=980,height=380,left=62,right=18,topPad=26,bottom=78;
+ const years=market.map(x=>x.year),max=200,width=1040,height=470,left=66,right=24,topPad=44,bottom=88;
  const plotW=width-left-right,plotH=height-topPad-bottom;
  const X=i=>left+(years.length<2?0:i*plotW/(years.length-1));
  const Y=v=>topPad+plotH-(v/max)*plotH;
@@ -144,20 +144,19 @@ function smartRankingChart(){
  const growthAt=i=>i>0&&market[i-1].volume_mln>0?(market[i].volume_mln/market[i-1].volume_mln-1)*100:null;
  const grid=[0,50,100,150,200].map(v=>'<line x1="'+left+'" x2="'+(width-right)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text x="'+(left-10)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>').join('');
  const bars=market.map((m,i)=>{
-  const value=m.volume_mln/1000,barW=Math.min(42,plotW/years.length*.58),x=X(i)-barW/2,y=Y(value),h=Y(0)-y,g=growthAt(i);
-  const label=[2016,2019,2021,2025,2026].includes(m.year)?'<text class="sr-bar-label" x="'+X(i)+'" y="'+(y-7)+'" text-anchor="middle">'+N(value,0)+'</text>':'';
-  const growth='<text class="sr-bar-growth'+(g!=null&&g<0?' down':'')+'" x="'+X(i)+'" y="'+(height-8)+'" text-anchor="middle">'+(g==null?'—':(g>0?'+':'')+N(g,1)+'%')+'</text>';
+  const value=m.volume_mln/1000,barW=Math.min(46,plotW/years.length*.56),x=X(i)-barW/2,y=Y(value),h=Y(0)-y,g=growthAt(i);
+  const label='<text class="sr-bar-label" x="'+X(i)+'" y="'+(y-9)+'" text-anchor="middle">'+N(value,1)+'</text>';
+  const growth='<text class="sr-bar-growth'+(g!=null&&g<0?' down':'')+'" x="'+X(i)+'" y="'+(height-10)+'" text-anchor="middle">'+(g==null?'—':(g>0?'+':'')+N(g,1)+'%')+'</text>';
   return '<g class="sr-bar'+(m.forecast?' forecast':'')+'"><rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+h+'" rx="3"><title>'+E(m.year+' · '+N(value,1)+' млрд ₽ · '+(m.forecast?'прогноз':'факт')+(g==null?'':' · год к году '+N(g,1)+'%')+' · '+m.basis)+'</title></rect>'+label+'</g>'+growth;
  }).join('');
  const points=top.map(t=>{
   const i=years.indexOf(t.year);if(i<0)return '';
-  return '<g class="sr-top-point"><circle cx="'+X(i)+'" cy="'+Y(t.revenue_mln/1000)+'" r="4.5"><title>'+E('Топ-100 · '+t.year+' · '+N(t.revenue_mln/1000,1)+' млрд ₽'+(t.forecast?' · прогноз':''))+'</title></circle></g>';
+  const v=t.revenue_mln/1000,x=X(i),y=Y(v);
+  return '<g class="sr-top-point'+(t.forecast?' forecast':'')+'"><circle cx="'+x+'" cy="'+y+'" r="5.5"><title>'+E('Топ-100 · '+t.year+' · '+N(v,1)+' млрд ₽'+(t.forecast?' · прогноз':''))+'</title></circle><text class="sr-line-label" x="'+x+'" y="'+(y+21)+'" text-anchor="middle">'+N(v,1)+'</text></g>';
  }).join('');
  const polyline=top.map(t=>{const i=years.indexOf(t.year);return i<0?'':X(i)+','+Y(t.revenue_mln/1000)}).filter(Boolean).join(' ');
- const lastTop=top[top.length-1],lastIndex=years.indexOf(lastTop?.year);
- const lastLabel=lastTop&&lastIndex>=0?'<text class="sr-line-label" x="'+(X(lastIndex)+8)+'" y="'+(Y(lastTop.revenue_mln/1000)-8)+'" text-anchor="end">'+N(lastTop.revenue_mln/1000,0)+'</text>':'';
  return '<section class="sr-chart-block"><div class="sr-chart-head"><div><span class="kicker">10 лет роста</span><h2>Рынок EdTech: от 20,7 до 186 млрд ₽</h2><p class="small">Столбцы — широкий рынок образовательных технологий (BusinesStat и ранние оценки). Под каждым столбиком — годовой темп к предыдущему году. Линия — выручка топ-100 Smart Ranking. 2026 год — прогноз. KPI выше — сценарий Smart Ranking для сегмента EdTech (172 млрд ₽), а не широкая оценка рынка.</p></div><div class="sr-legend"><span class="market">Широкий рынок</span><span class="top100">Топ-100 Smart Ranking</span></div></div>'+
-  '<div class="sr-chart"><svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Рост рынка EdTech за 2016–2026 годы и годовой темп"><g class="sr-axis">'+grid+years.map((year,i)=>'<text x="'+X(i)+'" y="'+(height-40)+'" text-anchor="middle">'+year+'</text>').join('')+'</g>'+bars+'<polyline class="sr-top-line" points="'+polyline+'"/>'+points+lastLabel+'</svg></div>'+
+  '<div class="sr-chart"><svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Рост рынка EdTech за 2016–2026 годы и годовой темп"><g class="sr-axis">'+grid+years.map((year,i)=>'<text class="sr-year-label" x="'+X(i)+'" y="'+(height-48)+'" text-anchor="middle">'+year+'</text>').join('')+'</g>'+bars+'<polyline class="sr-top-line" points="'+polyline+'"/>'+points+'</svg></div>'+
   '<div class="sr-chart-foot"><span>Источники: EduMarket, «Ведомости», TAdviser, BusinesStat; Smart Ranking. Ряды используют разные методики и показаны раздельно. Годовой темп рассчитан по соседним столбцам.</span><span>'+L(d?.sources?.businesstat_market||'https://businesstat.ru/news/edtech/','BusinesStat')+' · '+L(d?.index_url||'https://edtechs.ru/indeks/','Smart Ranking')+' · <a href="app/smart-ranking-history.csv" download>CSV ↗</a></span></div>'+
   '<details><summary>Числа по годам и методика</summary>'+table(['Год','Рынок, млрд ₽','Год к году','Характер','Топ-100, млрд ₽','Основание'],market.map((m,i)=>{const t=lineByYear.get(m.year),g=growthAt(i);return [E(m.year),N(m.volume_mln/1000,1),g==null?'—':(g>0?'+':'')+N(g,1)+'%',m.forecast?'прогноз':'факт',t?N(t.revenue_mln/1000,1):'—',E(m.basis)]}))+'<p class="small">Рынок: 2016–2019 — оценки разных исследователей, 2020–2025 — BusinesStat, 2026 — прогноз при сохранении темпа +12%. Топ-100: публикации Smart Ranking; 2026 — сценарий 172 млрд ₽, использованный в дашборде. Суммы с пометкой «оценка» — официальные оценки Smart Ranking; закрытые значения не достраиваются.</p></details></section>';
 }
@@ -174,18 +173,83 @@ function smartRankingCards(){
  }).join('');
  return '<section class="sr-competitors"><div class="sr-section-head"><div><span class="kicker">Конкурентный срез</span><h2>20 карточек конкурентов EdTech</h2><p class="small">'+period+' · выручка за квартал, не годовая. «Оценка Smart Ranking» — официальная оценка подписки (is_estimate), ручные допущения не используются.</p></div><div class="sr-section-actions">'+L(d?.live?.source||'https://smartranking.ru/ru/data/api/','Smart Ranking Data API')+' · '+L(d?.index_url||'https://edtechs.ru/indeks/','Индекс Smart Ranking')+' · <a href="app/smart-ranking-history.csv" download>CSV ↗</a></div></div><div class="sr-grid">'+cards+'</div></section>';
 }
-function top100Structure(t){
- const rows=(t||[]).slice(1).filter(r=>r?.[0]&&!String(r[0]).startsWith('в т.ч.')).map(r=>({name:String(r[0]),value:numberCell(r[1]),share:numberCell(r[2]),growth:String(r[3]||'')})).filter(r=>r.value!=null&&r.value>0);
- if(!rows.length)return '';
- const colors=['#ff7786','#78bdf1','#80d2b7','#d2a4ff','#f4bd6f','#9ca9ff','#777781'];
- const reportTotal=rows.reduce((s,r)=>s+r.value,0);
- const indexTotal=Number(smartRanking()?.index?.hero?.volume||0)*1000;
- if(indexTotal>reportTotal+1)rows.push({name:'Прочее / не разнесено',value:indexTotal-reportTotal,share:(indexTotal-reportTotal)/indexTotal*100,growth:'расчёт',residual:true});
- const total=rows.reduce((s,r)=>s+r.value,0);
- const bar=rows.map((r,i)=>'<i style="width:'+r.share+'%;background:'+colors[i%colors.length]+'" title="'+E(r.name+' · '+N(r.value,0)+' млн ₽ · '+N(r.share,1)+'% · '+r.growth)+'"><span>'+N(r.share,1)+'%</span></i>').join('');
- const legend=rows.map((r,i)=>'<span style="--key:'+colors[i%colors.length]+'"><b>'+E(r.name)+'</b> '+N(r.value,0)+' млн ₽ · '+E(r.growth)+'</span>').join('');
- return '<div class="structure-chart"><div class="structure-head"><span>III кв. 2026 · '+N(total,0)+' млн ₽</span><span>доля топ-100</span></div><div class="structure-bar" role="img" aria-label="Структура выручки топ-100 EdTech по сегментам">'+bar+'</div><div class="structure-legend">'+legend+'</div><p class="small">«Прочее / не разнесено» — расчётная разница между итогом топ-100 и суммой строк отчёта; не является оценкой отдельного сегмента. В таблице ниже сохранены подстроки «в т.ч.» для детального разбора.</p></div>';
+const top100Profiles=[
+ {match:/детск/i,color:'#ff7786',summary:'Крупнейший сегмент топ-100: на детское образование приходится более трети выручки первой сотни. В III квартале 2026 года сегмент вырос на 31,3% год к году — быстрее рынка; главные драйверы — подготовка к экзаменам и хоумскулинг.',trends:['Подготовка к экзаменам (+35,2%) и хоумскулинг (+37,3%) растут быстрее сегмента и поддерживают его динамику.','Ниша программирования для детей охлаждается: интерес снижается на фоне развития ИИ-инструментов, а детский сегмент в целом в 2025 году вырос на 10% против 32% годом ранее.','Конкуренция высокая: устойчивее удерживаются продукты с диагностикой уровня, регулярной обратной связью родителю и видимым прогрессом ученика.'],players:[['Фоксфорд + Алгоритмика','2 421,7 млн ₽','+28,0%','выручка группы · III кв. 2026'],['Учи.ру (вкл. Тетрика)','2 300 млн ₽','+27,8%','оценка Smart Ranking'],['Умскул','1 900 млн ₽','+18,8%','оценка Smart Ranking'],['100балльный репетитор','1 069,2 млн ₽','+84,3%','самый быстрый рост в топ-10'],['Школково','890 млн ₽','+43,1%','оценка Smart Ranking']],sources:[['https://smartranking.ru/ru/analytics/edtechs/edtech-rynok-vyros-v-2025-godu-na-12/','Smart Ranking · итоги EdTech 2025'],['https://smartranking.ru/ru/analytics/edtechs/detskoe-onlajn-obrazovanie-obognalo-vzrosloe-po-vyruchke/','Smart Ranking · детское онлайн-образование'],['https://edtechs.ru/rating/','EdTech-рейтинг']]},
+ {match:/ВО и СПО|высш|СПО|средн/i,color:'#80d2b7',summary:'Высшее и среднее профессиональное образование — второй по доле сегмент топ-100 (19,8%). В 2025 году формальное образование было главным драйвером рынка, но в III квартале 2026 года его рост нормализовался до +4,4% год к году.',trends:['В 2025 году ВО и СПО обеспечили почти весь прирост выручки крупнейших игроков: сегмент рос примерно на 47% в III квартале 2025 года.','Игроки запускают собственные колледжи и вузы, развивают онлайн-бакалавриат, магистратуру и СПО, усиливают партнёрства с университетами.','Спрос поддерживает восприятие диплома как долгосрочной инвестиции; в 2026 году темпы вернулись к умеренным после эффекта низкой базы.'],players:[['Корпорация «Синергия»','7 177,0 млн ₽','+3,7%','вся группа; онлайн-бакалавриат, магистратура и СПО в 2025 году +29%'],['Компьютерная академия TOP','1 340 млн ₽','+6,0%','оценка Smart Ranking'],['Московский институт психоанализа','650 млн ₽','+16,1%','оценка Smart Ranking'],['ММУ','490 млн ₽','+16,7%','оценка Smart Ranking'],['IThub group','451 млн ₽','−19,0%','в 2025 году выручка росла на 27%']],sources:[['https://smartranking.ru/ru/analytics/edtechs/formalnoe-obrazovanie-vytyagivaet-rynok/','Smart Ranking · формальное образование'],['https://smartranking.ru/ru/analytics/edtechs/igroki-zapuskayut-sobstvennye-kolledzhi-i-vuzy/','Smart Ranking · собственные колледжи и вузы'],['https://smartranking.ru/ru/analytics/edtechs/edtech-rynok-vyros-v-2025-godu-na-12/','Smart Ranking · итоги EdTech 2025']]},
+ {match:/ДПО|дополнительн/i,color:'#78bdf1',summary:'Дополнительное профессиональное образование взрослых формирует четверть выручки топ-100 (25,2%), но сегмент почти остановился: +1,8% в III квартале 2026 года после +6% за весь 2025 год (52,5 млрд ₽).',trends:['Классические ИТ-курсы стагнируют: высокая ключевая ставка удорожает рассрочки, низкая безработица снижает мотивацию к переобучению, а ИИ меняет требования к стартовым позициям и сокращает спрос на джуниоров.','Точка роста — ИИ-навыки: рынок обучения нейросетям вырос с 4,5 млрд ₽ в 2024 году до ожидаемых не менее 5,6 млрд ₽ в 2025-м; в «Яндекс Практикуме» ИИ-курсы росли в три раза быстрее остальных.','Спрос смещается к коротким практикумам, подпискам и прикладным навыкам под конкретную рабочую задачу; конкуренция в ИИ-курсах растёт, а средний чек падает.'],players:[['Яндекс Практикум','2 550 млн ₽','+2,0%','оценка Smart Ranking'],['Skillbox Holding','1 850 млн ₽','+2,8%','оценка Smart Ranking'],['Актион Университет','1 050 млн ₽','−4,9%','выручка за III кв. 2026'],['Нетология','630 млн ₽','−10,0%','оценка Smart Ranking'],['Eduson','502 млн ₽','−2,1%','выручка за III кв. 2026']],sources:[['https://smartranking.ru/ru/analytics/edtechs/segment-dpo-zamedlilsya-do-6/','Smart Ranking · ДПО замедлился до 6%'],['https://smartranking.ru/ru/analytics/edtechs/rynok-obucheniya-nejrosetyam-prevysit-5-mlrd-rublej-v-2025-godu/','Smart Ranking · обучение нейросетям'],['https://smartranking.ru/ru/analytics/edtechs/chislo-shkol-po-ii-utroilos-a-srednij-chek-upal-na-tret/','Smart Ranking · школы по ИИ в 2026 году']]},
+ {match:/разработчик|платформ/i,color:'#d2a4ff',summary:'Платформы и разработчики образовательных курсов, вебинаров и ПО занимают 10,2% выручки топ-100. Это единственный сегмент с отрицательной динамикой: −0,5% в III квартале 2026 года.',trends:['Замедление связано прежде всего со снижением выручки GetCourse — крупнейшей платформы для онлайн-школ и инфобизнеса.','Корпоративные заказчики сокращают бюджеты на обучение и приостанавливают проекты; это давит на LMS- и контент-платформы.','Онлайн-школы переносят видео и инфраструктуру на российские решения, а конкуренция смещается в сторону ИИ-инструментов и готовых экосистем.'],players:[['GetCourse','1 590 млн ₽','−3,6%','оценка Smart Ranking'],['iSpring','920 млн ₽','−3,5%','выручка за III кв. 2026'],['Websoft','220 млн ₽','−2,2%','оценка Smart Ranking']],sources:[['https://smartranking.ru/ru/analytics/edtechs/edtech-rynok-vyros-v-2025-godu-na-12/','Smart Ranking · итоги EdTech 2025'],['https://smartranking.ru/ru/analytics/edtechs/onlajn-shkoly-uskorili-perenos-video-na-rossijskie-platformy/','Smart Ranking · перенос видео на российские платформы'],['https://edtechs.ru/rating/','EdTech-рейтинг']]},
+ {match:/язык/i,color:'#f4bd6f',summary:'Иностранные языки — самый небольшой из выделенных сегментов (4,2% выручки топ-100), но он растёт быстрее рынка: +11,4% в III квартале 2026 года против +11,2% у топ-100 в целом.',trends:['Сегмент растёт опережающими темпами за счёт гибких онлайн-форматов и устойчивого спроса на языковые навыки.','Ключевой игрок — ГК Skyeng: выручка группы за III квартал 2026 года составила 3,12 млрд ₽ (+17,5%), значительная часть приходится на языковое направление.','По сравнению с ДПО сегмент меньше зависит от длинных карьерных программ, но конкуренция здесь высокая, а барьер входа ниже.'],players:[['ГК Skyeng (Skyeng, Skysmart, Skypro)','3 120 млн ₽','+17,5%','оценка Smart Ranking; выручка всей группы']],sources:[['https://edtechs.ru/rating/','EdTech-рейтинг · III кв. 2026'],['https://edtechs.ru/indeks/','Индекс EdTech']]},
+ {match:/прочее|не разнесено/i,color:'#777781',residual:true,summary:'«Прочее / не разнесено» — расчётная разница между итогом топ-100 по индексу Smart Ranking и суммой строк квартального отчёта. Это не отдельный сегмент рынка и не его оценка: значения выручки, доли и годового темпа для него не рассчитываются.',trends:['Остаток может включать округления и направления, которые не выделены в квартальном отчёте отдельной строкой.','В таблице ниже сохранены подстроки «в т.ч.» для детального разбора сегментов.'],players:[],sources:[['https://edtechs.ru/indeks/','Индекс EdTech'],['https://edtechs.ru/rating/','EdTech-рейтинг']]}
+];
+function top100Profile(name){return top100Profiles.find(p=>p.match.test(String(name)))||null;}
+let structureRowsCache=[],structureFocus='';
+function donutArc(cx,cy,R,r,a0,a1){
+ const large=(a1-a0)>Math.PI?1:0,p=(rad,a)=>[(cx+rad*Math.cos(a)).toFixed(2),(cy+rad*Math.sin(a)).toFixed(2)];
+ const [x1,y1]=p(R,a0),[x2,y2]=p(R,a1),[x3,y3]=p(r,a1),[x4,y4]=p(r,a0);
+ return 'M'+x1+' '+y1+'A'+R+' '+R+' 0 '+large+' 1 '+x2+' '+y2+'L'+x3+' '+y3+'A'+r+' '+r+' 0 '+large+' 0 '+x4+' '+y4+'Z';
 }
+function signedGrowth(g){const s=String(g||'');const v=numberCell(s);return Number.isFinite(v)&&v>0&&!s.startsWith('+')?'+'+s:s;}
+function top100Structure(t){
+ const parsed=[];let last=null;
+ for(const raw of (t||[]).slice(1)){
+  const name=String(raw?.[0]||'').trim();if(!name)continue;
+  const value=numberCell(raw[1]),share=numberCell(raw[2]),growth=String(raw[3]||'');
+  if(name.toLowerCase().startsWith('в т.ч.')){if(last&&value!=null&&value>0)last.subs.push({name:name.replace(/^в т\.ч\.\s*/i,''),value,share,growth});continue;}
+  if(value==null||value<=0)continue;
+  last={key:'s'+parsed.length,name,value,share,growth,subs:[]};parsed.push(last);
+ }
+ if(!parsed.length)return '';
+ const reportTotal=parsed.reduce((s,r)=>s+r.value,0);
+ const indexTotal=Number(smartRanking()?.index?.hero?.volume||0)*1000;
+ if(indexTotal>reportTotal+1){const rv=indexTotal-reportTotal;parsed.push({key:'other',name:'Прочее / не разнесено',value:rv,share:rv/indexTotal*100,growth:'расчёт',residual:true,subs:[]});}
+ const total=parsed.reduce((s,r)=>s+r.value,0);
+ const palette=['#ff7786','#78bdf1','#80d2b7','#d2a4ff','#f4bd6f','#9ca9ff'];
+ const rows=parsed.map((r,i)=>{const prof=top100Profile(r.name)||{};return {...r,color:prof.color||palette[i%palette.length],profile:prof,shareCalc:r.value/total*100};});
+ structureRowsCache=rows;
+ if(!rows.some(r=>r.key===structureFocus))structureFocus=rows[0].key;
+ return renderTop100Structure(rows,total);
+}
+function renderTop100Structure(rows,total){
+ const sel=rows.find(r=>r.key===structureFocus)||rows[0],prof=sel.profile||{},cx=220,cy=220,R=178,rIn=110;
+ let acc=0;
+ const slices=rows.map((r,i)=>{
+  const frac=i===rows.length-1?1-acc:r.value/total;const a0=-Math.PI/2+acc*Math.PI*2;acc+=frac;const a1=-Math.PI/2+acc*Math.PI*2;
+  const pad=Math.min(.018,(a1-a0)*.10),rs=r===sel?R+9:R;
+  const mid=(a0+a1)/2,rm=(rs+rIn)/2,lx=cx+rm*Math.cos(mid),ly=cy+rm*Math.sin(mid)+4.5;
+  const label=r.shareCalc>=3.8?'<text class="donut-share-label'+(prof.residual?' light':'')+'" x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle">'+N(r.shareCalc,1)+'%</text>':'';
+  return '<g class="donut-slice-group'+(r===sel?' is-selected':'')+'" data-act="structure-segment" data-val="'+E(r.key)+'" role="button" tabindex="0" aria-label="'+E(r.name+': '+N(r.shareCalc,1)+'%, '+N(r.value,0)+' млн ₽')+'"><path class="donut-slice'+(r===sel?' is-selected':'')+'" d="'+donutArc(cx,cy,rs,rIn,a0+pad,a1-pad)+'" fill="'+r.color+'"><title>'+E(r.name+' · '+N(r.value,0)+' млн ₽ · '+N(r.shareCalc,1)+'%'+(r.residual?' · расчётная разница':' · год к году '+signedGrowth(r.growth)))+'</title></path>'+label+'</g>';
+ }).join('');
+ const gv=sel.residual?null:numberCell(sel.growth),gClass=gv==null?'':gv<0?' down':' up';
+ const legend=rows.map(r=>'<button type="button" class="pie-legend-item'+(r===sel?' is-selected':'')+'" style="--key:'+r.color+'" data-act="structure-segment" data-val="'+E(r.key)+'" aria-pressed="'+(r===sel)+'"><span class="pie-swatch" aria-hidden="true"></span><span class="pie-legend-name">'+E(r.name)+'</span><span class="pie-legend-num">'+N(r.shareCalc,1)+'%</span><span class="pie-legend-sub">'+N(r.value,0)+' млн ₽ · '+(r.residual?'расчётная разница':'<span class="pie-growth'+((numberCell(r.growth)<0)?' down':' up')+'">'+E(signedGrowth(r.growth))+'</span>')+'</span></button>').join('');
+ const subs=(sel.subs||[]).map(s=>'<span class="pie-sub"><b>'+E(s.name)+'</b> '+N(s.value,0)+' млн ₽ · '+E(signedGrowth(s.growth))+'</span>').join('');
+ const players=(prof.players||[]).map(p=>'<div class="pie-player"><b>'+E(p[0])+'</b><span class="pie-player-rev">'+E(p[1])+'</span><em class="'+(String(p[2]).startsWith('−')||String(p[2]).startsWith('-')?'down':'up')+'">'+E(p[2])+'</em><small>'+E(p[3])+'</small></div>').join('');
+ const trends=(prof.trends||[]).map(t=>'<li>'+E(t)+'</li>').join('');
+ const sources=(prof.sources||[]).map(s=>L(s[0],s[1])).join(' · ');
+ const detail='<div class="pie-detail" aria-live="polite"><div class="pie-detail-head"><div><small>Выбранный сегмент</small><h3>'+E(sel.name)+'</h3><p>'+E(prof.summary||'')+'</p></div><div class="pie-detail-stats"><div><small>Выручка</small><b>'+N(sel.value,0)+' млн ₽</b></div><div><small>Доля топ-100</small><b>'+N(sel.shareCalc,1)+'%</b></div><div><small>Год к году</small><b class="'+gClass.trim()+'">'+(sel.residual?'расчёт':E(signedGrowth(sel.growth)))+'</b></div></div></div>'+
+  (subs?'<div class="pie-subs"><small>Внутри сегмента</small><div>'+subs+'</div></div>':'')+
+  (players||trends?'<div class="pie-detail-grid">'+(players?'<div><h4>Ключевые игроки</h4><div class="pie-players">'+players+'</div></div>':'')+(trends?'<div><h4>Тренды и драйверы</h4><ul class="pie-trends">'+trends+'</ul></div>':'')+'</div>':'')+
+  '<div class="pie-detail-foot"><span>Выручка игроков — за III кв. 2026 г., по группе целиком: компании могут работать в нескольких сегментах. «Оценка Smart Ranking» — официальная оценка, а не раскрытая отчётность.</span><span>'+sources+'</span></div></div>';
+ return '<div class="structure-chart" id="top100-structure"><div class="structure-head"><span>III кв. 2026 · '+N(total,0)+' млн ₽</span><span>доля топ-100 · нажмите на сектор или сегмент в списке</span></div>'+
+  '<div class="pie-layout"><div class="pie-figure"><svg viewBox="0 0 440 440" role="img" aria-label="Круговая диаграмма структуры выручки топ-100 EdTech по сегментам">'+slices+'<text class="donut-center-kicker" x="'+cx+'" y="'+(cy-64)+'" text-anchor="middle">ДОЛЯ ТОП-100</text><text class="donut-center-value" x="'+cx+'" y="'+(cy+2)+'" text-anchor="middle">'+N(sel.shareCalc,1)+'%</text><text class="donut-center-sub" x="'+cx+'" y="'+(cy+44)+'" text-anchor="middle">'+N(sel.value,0)+' млн ₽</text><text class="donut-center-name" x="'+cx+'" y="'+(cy+72)+'" text-anchor="middle">'+E(sel.name)+'</text></svg></div><div class="pie-legend" role="group" aria-label="Сегменты структуры выручки">'+legend+'<p class="small pie-hint">Нажмите на сектор диаграммы или на строку сегмента, чтобы увидеть рост, ключевых игроков и тренды. «Прочее / не разнесено» — расчётная разница между итогом топ-100 и суммой строк отчёта; не является оценкой отдельного сегмента.</p></div></div>'+detail+'</div>';
+}
+function setStructureSegment(key){
+ structureFocus=key;
+ const box=document.getElementById('top100-structure');if(!box||!structureRowsCache.length)return;
+ const total=structureRowsCache.reduce((s,r)=>s+r.value,0);
+ box.outerHTML=renderTop100Structure(structureRowsCache,total);
+ const fresh=document.getElementById('top100-structure');
+ const active=fresh?.querySelector('.pie-legend-item.is-selected');if(active)active.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act="structure-segment"]');if(!b)return;
+ e.preventDefault();setStructureSegment(b.dataset.val);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'&&e.key!==' ')return;
+ const b=e.target.closest&&e.target.closest('[data-act="structure-segment"]');
+ if(!b||b.tagName==='BUTTON')return;
+ e.preventDefault();setStructureSegment(b.dataset.val);
+});
 let edtechSegmentFocus=-1;
 function edtechSegmentHistory(){
  const s=(typeof PRIVATE_EDUCATION!=='undefined'?PRIVATE_EDUCATION.segments:[]).find(x=>x.name==='EdTech');

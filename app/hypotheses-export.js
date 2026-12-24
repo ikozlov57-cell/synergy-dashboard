@@ -78,7 +78,8 @@ function hxHypothesisRows(list) {
     const audienceSite = h.sample || '—';
     const resources = hxResources(h);
     const source = [h.archive, h.url, h.reportFile].filter(Boolean).join(' · ');
-    const check = [h.step, h.metric ? 'Показатель: ' + h.metric : '', a.why ? 'Основание: ' + a.why : '', h.review ? 'Пересмотр: ' + h.review : ''].filter(Boolean).join('\n');
+    const essence = typeof hypothesisEssence === 'function' ? hypothesisEssence(h) : '';
+    const check = [essence ? 'Суть гипотезы: ' + essence : '', h.step, h.metric ? 'Показатель: ' + h.metric : '', a.why ? 'Основание: ' + a.why : '', h.review ? 'Пересмотр: ' + h.review : ''].filter(Boolean).join('\n');
     return [
       String(i + 1),
       h.id,
