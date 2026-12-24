@@ -3,7 +3,7 @@
   "requested_at": "2026-12-23T06:51:22.144Z",
   "started_at": "2026-12-23T11:02:30.208588+00:00",
   "finished_at": "2026-12-23T11:13:07.927490+00:00",
-  "updated_at": "2026-12-23T11:13:07.954676+00:00",
+  "updated_at": "2026-12-23T11:14:08.881297+00:00",
   "message": "Обновление завершено. Новых гипотез: 2.",
   "new_hypotheses": [
     "H-164",
@@ -14,7 +14,7 @@
   "checked": "2026-12-23T11:02:43+00:00",
   "partial": false,
   "outcome": "done",
-  "publication_state": "pending",
+  "publication_state": "ready",
   "publication_provider": "github",
   "publication_url": "https://ikozlov57-cell.github.io/synergy-dashboard/",
   "canonical_url": "https://ikozlov57-cell.github.io/synergy-dashboard/",
