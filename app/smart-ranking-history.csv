@@ -10,12 +10,12 @@ market;2023;123000.0;False;BusinesStat;Оценка рынка образова�
 market;2024;149000.0;False;BusinesStat;Оценка рынка образовательных цифровых технологий;https://businesstat.ru/news/edtech/
 market;2025;166000.0;False;BusinesStat;Оценка рынка образовательных цифровых технологий;https://businesstat.ru/news/edtech/
 market;2026;186000.0;True;BusinesStat;Прогноз: сохранён темп +12% к 2025 году;https://businesstat.ru/news/edtech/
-top100;2020;43000.0;False;Smart Ranking;Выручка топ-100, восстановлена из темпа 2020 года;https://edtechs.ru/indeks/
-top100;2021;73000.0;False;Smart Ranking;Выручка топ-100, +70% к 2020 году;https://edtechs.ru/indeks/
-top100;2022;87800.0;False;Smart Ranking;Выручка топ-100, +17,4% к 2021 году;https://edtechs.ru/indeks/
-top100;2023;119330.0;False;Smart Ranking;Выручка топ-100, +32% к 2022 году;https://edtechs.ru/indeks/
-top100;2024;144500.0;False;Smart Ranking;Выручка топ-100, +19% к 2023 году;https://edtechs.ru/indeks/
-top100;2025;146205.0;False;Smart Ranking;Выручка топ-100 по данным Smart Ranking Data API;https://smartranking.ru/ru/data/api/
+top100;2020;43800.0;False;Smart Ranking;Выручка топ-100, 43,8 млрд ₽;https://edtechs.ru/indeks/
+top100;2021;73000.0;False;Smart Ranking;Выручка топ-100, 73 млрд ₽ (+70% к 2020 году);https://edtechs.ru/indeks/
+top100;2022;87000.0;False;Smart Ranking;Выручка топ-100, около 87 млрд ₽ (+17,9% к 2021 году);https://edtechs.ru/analitika-i-intervyu/edtech-rynok-pribavil-17-po-itogam-2022-goda/
+top100;2023;119000.0;False;Smart Ranking;Выручка топ-100, 119 млрд ₽ (+32% к 2022 году);https://edtechs.ru/analitika-i-intervyu/it-professii-eshe-na-plavu-edtech-rynok-vyros-v-2023-godu-na-32/
+top100;2024;144500.0;False;Smart Ranking;Выручка топ-100, 144,5 млрд ₽ (+19% к 2023 году);https://smartranking.ru/ru/analytics/edtechs/rynok-onlajn-obrazovaniya-zamedlilsya-do-19/
+top100;2025;153900.0;False;Smart Ranking;Выручка топ-100, 153,9 млрд ₽ (в публикациях Smart Ranking — 154 млрд ₽, +12%);https://smartranking.ru/ru/analytics/edtechs/edtech-rynok-vyros-v-2025-godu-na-12/
 top100;2026;172000.0;True;Smart Ranking / сценарий дашборда;Прогноз на 2026 год, консистентен с разделом EdTech;https://edtechs.ru/indeks/
 index_market;2020;42051.0;False;Smart Ranking · индекс рынка;Сумма четырёх кварталов индекса;https://edtechs.ru/indeks/
 index_market;2021;100030.0;False;Smart Ranking · индекс рынка;Сумма четырёх кварталов индекса;https://edtechs.ru/indeks/
