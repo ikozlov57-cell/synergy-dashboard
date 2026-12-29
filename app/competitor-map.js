@@ -3,7 +3,7 @@
 /* Карты позиционирования: российский рынок (20 EdTech Smart Ranking + 5 вузов + 5 СПО)
  * и международный бенчмарк (20 зарубежных компаний + Синергия).
  * Выручка РФ — Smart Ranking, 2025; значок ≈ означает официальную оценку.
- * 5 вузов и 5 колледжей — топ-5 сегментов частного образования из обзора (слайд 3):
+ * 5 вузов и 5 колледжей — топ-5 сегментов частного образования из обзора рынка:
  * аудитория взята из мониторинга Минобрнауки/официальных данных или оценена (≈),
  * средний чек рассчитывается как выручка на студента.
  * Синергия: 190 тыс. студентов, средний чек 115 тыс. ₽ и выручка 16,1 млрд ₽ —
@@ -33,20 +33,20 @@ window.COMPETITOR_MAP = [
   {id:'228',short:'Школково',name:'Школково',segment:'Экзамены',revenue:2100,growth:32.08,students:35000,logo:'app/logos/smart-ranking/228.png',estimate:true,note:'Smart Ranking Data · 2025. База учащихся — ориентир.'},
   {id:'187',short:'Школа №1',name:'Онлайн-школа №1',segment:'Детское образование',revenue:2047,growth:37.38,students:35000,logo:'app/logos/smart-ranking/187.png',official:true,note:'Smart Ranking Data · 2025. База учащихся — ориентир.'},
   {id:'48',short:'Eduson',name:'Eduson',segment:'ДПО / B2B',revenue:2010,growth:20.43,students:40000,logo:'app/logos/smart-ranking/48.png',official:true,note:'Smart Ranking Data · 2025. База учащихся — ориентир.'},
-  /* 5 конкурентов из сегмента высшего образования (слайд 3 обзора рынка).
+  /* 5 конкурентов из сегмента высшего образования (обзор рынка).
    * Аудитория — мониторинг Минобрнауки 2025 (головной вуз + филиалы) или данные вуза;
    * средний чек рассчитывается как выручка / аудитория. */
-  {id:'he-mfua',short:'МФЮА',name:'МФЮА',segment:'Высшее образование',revenue:4412,growth:7.6,students:33801,logo:'app/logos/position/mfua.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — 33 801 студент головного вуза и филиалов по мониторингу Минобрнауки 2025; колледж при МФЮА в оценку не входит.'},
-  {id:'he-mip',short:'МИП',name:'Московский институт психоанализа',segment:'Высшее образование',revenue:3495,growth:37.6,students:9918,logo:'app/logos/position/mip.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — 9 918 студентов по мониторингу Минобрнауки 2025; с программами ДПО институт указывает 17 345 студентов и слушателей.'},
-  {id:'he-ruk',short:'РУК',name:'Российский университет кооперации',segment:'Высшее образование',revenue:3326,growth:16.8,students:23226,logo:'app/logos/position/ruk.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — 23 226 студентов головного вуза и филиалов по мониторингу Минобрнауки 2025.'},
-  {id:'he-innopolis',short:'Иннополис',name:'Университет Иннополис',segment:'Высшее образование',revenue:3260,growth:6.8,students:1860,logo:'app/logos/position/innopolis.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — 1 860 студентов по данным университета на 2025/26 учебный год; выручка включает ДПО и корпоративные программы.'},
-  {id:'he-mmu',short:'ММУ',name:'Московский международный университет',segment:'Высшее образование',revenue:2726,growth:24.6,students:31532,mark:'ММУ',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — 31 532 студента по мониторингу Минобрнауки 2025 (преимущественно заочная и очно-заочная формы).'},
+  {id:'he-mfua',short:'МФЮА',name:'МФЮА',segment:'Высшее образование',revenue:4412,growth:7.6,students:33801,logo:'app/logos/position/mfua.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'Частное высшее образование · топ-5 сегмента по выручке 2025. Аудитория — 33 801 студент головного вуза и филиалов по мониторингу Минобрнауки 2025; колледж при МФЮА в оценку не входит.'},
+  {id:'he-mip',short:'МИП',name:'Московский институт психоанализа',segment:'Высшее образование',revenue:3495,growth:37.6,students:9918,logo:'app/logos/position/mip.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'Частное высшее образование · топ-5 сегмента по выручке 2025. Аудитория — 9 918 студентов по мониторингу Минобрнауки 2025; с программами ДПО институт указывает 17 345 студентов и слушателей.'},
+  {id:'he-ruk',short:'РУК',name:'Российский университет кооперации',segment:'Высшее образование',revenue:3326,growth:16.8,students:23226,logo:'app/logos/position/ruk.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'Частное высшее образование · топ-5 сегмента по выручке 2025. Аудитория — 23 226 студентов головного вуза и филиалов по мониторингу Минобрнауки 2025.'},
+  {id:'he-innopolis',short:'Иннополис',name:'Университет Иннополис',segment:'Высшее образование',revenue:3260,growth:6.8,students:1860,logo:'app/logos/position/innopolis.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'Частное высшее образование · топ-5 сегмента по выручке 2025. Аудитория — 1 860 студентов по данным университета на 2025/26 учебный год; выручка включает ДПО и корпоративные программы.'},
+  {id:'he-mmu',short:'ММУ',name:'Московский международный университет',segment:'Высшее образование',revenue:2726,growth:24.6,students:31532,mark:'ММУ',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'Частное высшее образование · топ-5 сегмента по выручке 2025. Аудитория — 31 532 студента по мониторингу Минобрнауки 2025 (преимущественно заочная и очно-заочная формы).'},
   /* 5 конкурентов из сегмента СПО (колледжи). Аудитория — открытые данные или оценка (≈). */
-  {id:'spo-ithub',short:'IThub Group',name:'IThub Group',segment:'СПО / колледжи',revenue:1540,growth:27.6,students:9000,audienceApprox:true,logo:'app/logos/position/ithub.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — оценка сети: более 9 000 студентов по данным Forbes (2026); выручка включает сеть и франшизу.'},
-  {id:'spo-sodeistvie',short:'Содействие',name:'ХГК «Содействие»',segment:'СПО / колледжи',revenue:1222,growth:74.3,students:73,checkApprox:true,logo:'app/logos/position/sodeistvie.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — 73 студента по сведениям колледжа на 01.09.2025; выручка включает доходы вне образовательных программ, поэтому средний чек 16,7 млн ₽ условен.'},
-  {id:'spo-mgok',short:'МГОК',name:'Московский городской открытый колледж',segment:'СПО / колледжи',revenue:694,growth:34.9,students:5534,audienceApprox:true,logo:'app/logos/position/mgok.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — оценка по справочнику EduNetwork: 5 534 учащихся; официального раскрытия нет.'},
-  {id:'spo-kiu',short:'КИУ',name:'Колледж КИУ',segment:'СПО / колледжи',revenue:626,growth:52.7,students:1264,audienceApprox:true,logo:'app/logos/position/kiu.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — оценка по справочнику EduNetwork: 1 264 учащихся головного колледжа; у колледжа есть филиалы.'},
-  {id:'spo-top',short:'Академия ТОП',name:'Колледж Академии ТОП',segment:'СПО / колледжи',revenue:531,growth:-1.9,students:12000,audienceApprox:true,logo:'app/logos/position/top-college.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — оценка сети: более 12 000 студентов TOP IT College по данным официального сайта; выручка может не охватывать всю сеть, поэтому чек — ориентир.'}
+  {id:'spo-ithub',short:'IThub Group',name:'IThub Group',segment:'СПО / колледжи',revenue:1540,growth:27.6,students:9000,audienceApprox:true,logo:'app/logos/position/ithub.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025. Аудитория — оценка сети: более 9 000 студентов по данным Forbes (2026); выручка включает сеть и франшизу.'},
+  {id:'spo-sodeistvie',short:'Содействие',name:'ХГК «Содействие»',segment:'СПО / колледжи',revenue:1222,growth:74.3,students:73,checkApprox:true,logo:'app/logos/position/sodeistvie.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025. Аудитория — 73 студента по сведениям колледжа на 01.09.2025; выручка включает доходы вне образовательных программ, поэтому средний чек 16,7 млн ₽ условен.'},
+  {id:'spo-mgok',short:'МГОК',name:'Московский городской открытый колледж',segment:'СПО / колледжи',revenue:694,growth:34.9,students:5534,audienceApprox:true,logo:'app/logos/position/mgok.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025. Аудитория — оценка по справочнику EduNetwork: 5 534 учащихся; официального раскрытия нет.'},
+  {id:'spo-kiu',short:'КИУ',name:'Колледж КИУ',segment:'СПО / колледжи',revenue:626,growth:52.7,students:1264,audienceApprox:true,logo:'app/logos/position/kiu.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025. Аудитория — оценка по справочнику EduNetwork: 1 264 учащихся головного колледжа; у колледжа есть филиалы.'},
+  {id:'spo-top',short:'Академия ТОП',name:'Колледж Академии ТОП',segment:'СПО / колледжи',revenue:531,growth:-1.9,students:12000,audienceApprox:true,logo:'app/logos/position/top-college.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025. Аудитория — оценка сети: более 12 000 студентов TOP IT College по данным официального сайта; выручка может не охватывать всю сеть, поэтому чек — ориентир.'}
 ];
 
 /* Курс ЦБ РФ для сопоставления Синергии с зарубежными компаниями в USD. */
@@ -119,10 +119,10 @@ const cmLink = (u, n) => {
   return '<a target="_blank" rel="noopener noreferrer" href="' + cmEsc(u) + '">' + label + '</a>';
 };
 const cmSourceText = (d, world) => d.sourceLabel
-  ? d.sourceLabel.replace(/\s*↗$/, '') + ' · обзор рынка'
+  ? d.sourceLabel
   : (d.source || 'https://edtechs.ru/rating/').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
 const cmSourceLinkLabel = (d, world) => {
-  if (d.sourceLabel) return d.sourceLabel.replace(/\s*↗$/, '');
+  if (d.sourceLabel) return d.sourceLabel;
   if (d.worldOwn) return 'Smart Ranking';
   return world ? 'Отчёт' : 'Smart Ranking';
 };
@@ -185,7 +185,7 @@ const cmCheckOf = d => {
 const cmTipHtml = (d, i, world, color, check) => {
   const source = cmSourceText(d, world);
   const rev = (world && d.fx ? '≈ ' : '') + cmMoney(d.revenue, world);
-  const extra = d.estimate ? ' <small>≈ оценка</small>' : d.sourceLabel ? ' <small>сегмент · слайд 3</small>' : d.worldOwn ? ' <small>пересчёт в USD</small>' : '';
+  const extra = d.estimate ? ' <small>≈ оценка</small>' : d.sourceLabel ? ' <small>сегмент · обзор рынка</small>' : d.worldOwn ? ' <small>пересчёт в USD</small>' : '';
   return '<div class="cm-tip-head">' + cmLogoChip(d, color, '') +
     '<div><span class="cm-tip-rank">№' + (i + 1) + ' · ' + cmEsc(d.segment) + '</span><strong>' + cmEsc(d.name) + extra + '</strong></div></div>' +
     '<div class="cm-tip-grid">' +
@@ -350,7 +350,7 @@ function competitorMap(variant = 'ru') {
       cmLogoChip(d, color, '') +
       '<span><b>' + cmEsc(d.name) + '</b>' +
         (d.estimate ? '<small>≈ официальная оценка Smart Ranking</small>' : '') +
-        (d.sourceLabel ? '<small>топ-5 сегмента · слайд 3</small>' : '') +
+        (d.sourceLabel ? '<small>топ-5 сегмента · обзор рынка</small>' : '') +
         (d.audienceApprox ? '<small>аудитория — оценка</small>' : '') +
         (d.worldOwn ? '<small>данные Корпорации · 16,1 млрд ₽</small>' : '') +
       '</span></div></td>' +
@@ -359,7 +359,7 @@ function competitorMap(variant = 'ru') {
       '<td>' + cmAudienceText(d) + '</td>' +
       '<td>' + cmCheckText(d, check, world) + '</td>' +
       '<td>' + cmEsc(d.segment) + '</td>' +
-      '<td>' + cmLink(d.source || 'https://edtechs.ru/rating/', cmSourceLinkLabel(d, world)) + '</td></tr>').join('');
+      '<td>' + (d.sourceLabel ? cmEsc(cmSourceLinkLabel(d, world)) : cmLink(d.source || 'https://edtechs.ru/rating/', cmSourceLinkLabel(d, world))) + '</td></tr>').join('');
 
   const legend = segments.map(s => '<span style="--c:' + (cmColors[s] || '#b79bff') + '">' + cmEsc(s) + '</span>').join('');
 
@@ -394,7 +394,7 @@ function competitorMap(variant = 'ru') {
     '</tr></thead><tbody>' + rows + '</tbody></table></div></details>' +
     '<p class="small cm-foot">' + (world
       ? 'Источники: годовые отчёты и разделы Investor Relations 20 зарубежных компаний (2024–2025); данные Синергии — Smart Ranking и Корпорация. Выручка приведена в USD; для компаний из Бразилии и Великобритании и для Синергии — ориентировочный пересчёт (≈): Синергия пересчитана из ₽ по курсу ЦБ РФ 83,3603 ₽/$ на 16.12.2026. Аудитория — зачисленные студенты, зарегистрированные пользователи или слушатели; эти метрики не полностью сопоставимы.'
-      : 'Источники: 20 компаний — Smart Ranking Data, рейтинг EdTech 2025 (≈ — официальная оценка Smart Ranking); 5 вузов и 5 колледжей — обзор частного рынка образования, слайд 3. Аудитория вузов: МФЮА, МИП, РУК, ММУ — мониторинг Минобрнауки 2025 (для МФЮА и РУК — головной вуз и филиалы), Иннополис — данные университета. Колледжи: «Содействие» — 73 студента по сведениям колледжа на 01.09.2025, выручка включает доходы вне обучения, поэтому средний чек условен; IThub, МГОК, КИУ и Академия ТОП — открытые оценки аудитории (≈). Аудитория 20 компаний Smart Ranking, кроме Синергии, — ориентир; средний чек рассчитан как выручка на студента.') +
+      : 'Источники: 20 компаний — Smart Ranking Data, рейтинг EdTech 2025 (≈ — официальная оценка Smart Ranking); 5 вузов и 5 колледжей — обзор частного рынка образования. Аудитория вузов: МФЮА, МИП, РУК, ММУ — мониторинг Минобрнауки 2025 (для МФЮА и РУК — головной вуз и филиалы), Иннополис — данные университета. Колледжи: «Содействие» — 73 студента по сведениям колледжа на 01.09.2025, выручка включает доходы вне обучения, поэтому средний чек условен; IThub, МГОК, КИУ и Академия ТОП — открытые оценки аудитории (≈). Аудитория 20 компаний Smart Ranking, кроме Синергии, — ориентир; средний чек рассчитан как выручка на студента.') +
     '</p></section>';
 }
 

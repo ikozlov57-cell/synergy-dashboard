@@ -32,9 +32,9 @@ details.force-card>summary{list-style:none;display:grid;grid-template-columns:au
 .force-body{border-top:1px solid #364553;padding:3px 17px 18px;background:#141920}.barrier .force-body{border-top-color:#51333a;background:#1c1518}.force-body p{margin:12px 0;color:#e0e2e8;font-size:13.5px;line-height:1.58}.force-body h4{margin:15px 0 6px;font-size:12px;color:#fff;text-transform:uppercase;letter-spacing:.08em}.force-body ul{margin:5px 0 12px;padding-left:19px;color:#c7ccd6;font-size:12.5px}.force-body li{margin:4px 0}.force-links{font-size:12px;line-height:1.65}.force-links a{color:#8dccff}.barrier .force-links a{color:#ff9eaa}
 @media(max-width:720px){.market-history-redesign,.edtech-segment-history{padding:15px}.history-controls{grid-template-columns:1fr}.history-reading{display:block}.history-reading b{display:block;margin-bottom:4px}.force-grid{grid-template-columns:1fr}details.force-card>summary{grid-template-columns:auto 1fr}.force-open{grid-column:2}.sr-chart-head .sr-legend{max-width:100%}}
 
-/* Единый масштаб дашборда: крупнее текст, графики и карточки */
-body{zoom:1.15}
-@media(max-width:720px){body{zoom:1.06}}
+/* Единый масштаб дашборда: компактнее примерно на 17% */
+body{zoom:0.95}
+@media(max-width:720px){body{zoom:0.88}}
 
 /* График «Рынок EdTech»: значения на всех столбцах и на линии */
 .sr-chart-block .sr-axis text{font:14px Inter,Arial,sans-serif;fill:#cfd3df}

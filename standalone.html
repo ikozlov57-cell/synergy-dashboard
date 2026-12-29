@@ -427,9 +427,9 @@ details.force-card>summary{list-style:none;display:grid;grid-template-columns:au
 .force-body{border-top:1px solid #364553;padding:3px 17px 18px;background:#141920}.barrier .force-body{border-top-color:#51333a;background:#1c1518}.force-body p{margin:12px 0;color:#e0e2e8;font-size:13.5px;line-height:1.58}.force-body h4{margin:15px 0 6px;font-size:12px;color:#fff;text-transform:uppercase;letter-spacing:.08em}.force-body ul{margin:5px 0 12px;padding-left:19px;color:#c7ccd6;font-size:12.5px}.force-body li{margin:4px 0}.force-links{font-size:12px;line-height:1.65}.force-links a{color:#8dccff}.barrier .force-links a{color:#ff9eaa}
 @media(max-width:720px){.market-history-redesign,.edtech-segment-history{padding:15px}.history-controls{grid-template-columns:1fr}.history-reading{display:block}.history-reading b{display:block;margin-bottom:4px}.force-grid{grid-template-columns:1fr}details.force-card>summary{grid-template-columns:auto 1fr}.force-open{grid-column:2}.sr-chart-head .sr-legend{max-width:100%}}
 
-/* Единый масштаб дашборда: крупнее текст, графики и карточки */
-body{zoom:1.15}
-@media(max-width:720px){body{zoom:1.06}}
+/* Единый масштаб дашборда: компактнее примерно на 17% */
+body{zoom:0.95}
+@media(max-width:720px){body{zoom:0.88}}
 
 /* График «Рынок EdTech»: значения на всех столбцах и на линии */
 .sr-chart-block .sr-axis text{font:14px Inter,Arial,sans-serif;fill:#cfd3df}
@@ -3045,11 +3045,9 @@ function riceDetail(h){
 const marketView = { year: '2025', segment: 0 };
 const archive = RESEARCH_ARCHIVE;
 const registry = { tab: 'Реестр', view: 'Карточки', filters: {}, date: 'all', dateFrom: '', dateTo: '', riceFrom: '', riceTo: '', riceSort: 'asc' };
-const slideLink = page => '<a target="_blank" rel="noopener" title="Слайды Рынок образования · страница '+page+'" href="app/reference/education-market.pdf#page='+page+'">Слайд '+page+' ↗</a>';
 const growthLabel = value => (value > 0 ? '+' : '') + N(value) + '%';
 const growthCell = value => '<span class="'+(value < 0 ? 'negative' : '')+'">'+growthLabel(value)+'</span>';
 const periodLabel = () => marketView.year === '2026' ? 'Прогноз 2026' : 'Итоги 2025';
-const slidePage = () => marketView.year === '2026' ? 2 : 1;
 const periodSwitch = () => '<div class="switches" aria-label="Год">'+['2025','2026'].map((year,i)=>btn(i?'2026 · прогноз':'2025 · итоги','annual-year',year,year===marketView.year?'on':'')).join('')+'</div>';
 function segmentButtons() {
   const segments = PRIVATE_EDUCATION.segments;
@@ -5341,7 +5339,7 @@ function marketHistory(){
  return '<section id="market-history" class="market-history-redesign"><div class="history-title"><div><span class="kicker">Динамика рынка</span><h2>Как менялись объём и доли</h2></div><p>Сначала выберите набор данных, затем переключите показатель: денежный объём или долю каждой линии в сумме выбранных групп.</p></div><div class="history-controls"><div><small>1 · Что сравниваем</small><div class="switches">'+controls(['Организации · 2019–2024','Сегменты · 2024–2026'],'scope')+'</div></div><div><small>2 · В каких единицах</small><div class="switches">'+controls(['млрд ₽','Доля, %'],'unit')+'</div></div></div><div class="history-reading"><b>Как читать график</b><span>'+(
  privateView?'Каждая цветная линия — один из семи рынков образования. 2024 — расчётная база, 2025 — итог, 2026 — сценарий.':'Каждая цветная линия — отдельная группа частных образовательных организаций. Значения подписаны у точек; доля считается только внутри суммы трёх показанных групп.')+'</span></div><p class="small">'+
  (privateView?'Семь сегментов презентации. 2024 год восстановлен по годовому темпу 2025-го, 2025 — итог, 2026 — сценарий.':'Поступления от образовательной деятельности частных организаций России по трём группам, в текущих ценах. В показатель входят средства из всех источников финансирования.')+'</p>'+
- trendChart(privateView?['2024¹','2025','2026²']:years,series,historyState.unit==='Доля, %')+(privateView?'<p class="small">¹ Расчёт. ² Прогноз. '+slideLink(1)+' · '+slideLink(2)+'</p>':'<details><summary>Источники и границы ряда</summary><p>НИУ ВШЭ, «Индикаторы образования». В таблицах использованы строки «Частные организации / Объём средств — всего», колонки «Образовательная деятельность». Состав организаций и охват отличаются от отраслевого обзора из презентации.</p>'+refs+'</details>')+'</section>';
+ trendChart(privateView?['2024¹','2025','2026²']:years,series,historyState.unit==='Доля, %')+(privateView?'<p class="small">¹ Расчёт. ² Прогноз.</p>':'<details><summary>Источники и границы ряда</summary><p>НИУ ВШЭ, «Индикаторы образования». В таблицах использованы строки «Частные организации / Объём средств — всего», колонки «Образовательная деятельность». Состав организаций и охват отличаются от отраслевого обзора из презентации.</p>'+refs+'</details>')+'</section>';
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act^="hist-"]');if(!b)return;
@@ -5364,7 +5362,8 @@ function dossier(id,name,revenue,growth,period,ref){
  const project=p.project&&{title:p.project[0],url:p.project[1]};
  const graph=recent.slice(0,2).map(x=>'<li>'+L(x.url,x.title)+'<small>'+E(x.publisher)+' · '+date(x.date)+'</small></li>').join('');
  const brandSearch='https://news.google.com/search?q='+encodeURIComponent('"'+(p.aliases?.[0]||name)+'"')+'&hl=ru&gl=RU&ceid=RU%3Aru';
- return '<article class="peer-card" data-profile="'+E(id)+'"><h3>'+E(name)+'</h3><div class="peer-fin"><strong>'+E(revenue)+'</strong><span>'+E(growth)+'</span></div><small>'+E(period)+' · '+(ref?.startsWith('app/')?slideLink(3):L(ref,'Источник'))+'</small>'+
+ const sourceRef=ref&&!ref.startsWith('app/')?L(ref,'Источник'):'';
+ return '<article class="peer-card" data-profile="'+E(id)+'"><h3>'+E(name)+'</h3><div class="peer-fin"><strong>'+E(revenue)+'</strong><span>'+E(growth)+'</span></div><small>'+E(period)+(sourceRef?' · '+sourceRef:'')+'</small>'+
  '<dl><dt>Руководитель</dt><dd>'+(head?L(head[2],head[0])+' <small>'+E(head[1])+'</small>':'Директор сети публично не подтверждён.')+'</dd><dt>Ключевые продукты</dt><dd>'+E(p.products)+'</dd><dt>Проекты и запуски</dt><dd>'+(project?L(project.url,project.title):'В проверенных материалах отдельный запуск пока не найден.')+'</dd></dl>'+
  '<h4>Последние публикации</h4>'+(graph?'<ul>'+graph+'</ul>':p.coverage?'<p><small>Публикация об организации</small>'+L(p.coverage[1],p.coverage[0])+'</p>':'<p class="small">Подтверждённая публикация в подборке отсутствует.</p>')+'<small>'+L(brandSearch,'Поиск свежих публикаций в СМИ')+'</small></article>';
 }
@@ -5611,7 +5610,7 @@ function smartRankingEdtech(){
 /* Карты позиционирования: российский рынок (20 EdTech Smart Ranking + 5 вузов + 5 СПО)
  * и международный бенчмарк (20 зарубежных компаний + Синергия).
  * Выручка РФ — Smart Ranking, 2025; значок ≈ означает официальную оценку.
- * 5 вузов и 5 колледжей — топ-5 сегментов частного образования из обзора (слайд 3):
+ * 5 вузов и 5 колледжей — топ-5 сегментов частного образования из обзора рынка:
  * аудитория взята из мониторинга Минобрнауки/официальных данных или оценена (≈),
  * средний чек рассчитывается как выручка на студента.
  * Синергия: 190 тыс. студентов, средний чек 115 тыс. ₽ и выручка 16,1 млрд ₽ —
@@ -5641,20 +5640,20 @@ window.COMPETITOR_MAP = [
   {id:'228',short:'Школково',name:'Школково',segment:'Экзамены',revenue:2100,growth:32.08,students:35000,logo:'app/logos/smart-ranking/228.png',estimate:true,note:'Smart Ranking Data · 2025. База учащихся — ориентир.'},
   {id:'187',short:'Школа №1',name:'Онлайн-школа №1',segment:'Детское образование',revenue:2047,growth:37.38,students:35000,logo:'app/logos/smart-ranking/187.png',official:true,note:'Smart Ranking Data · 2025. База учащихся — ориентир.'},
   {id:'48',short:'Eduson',name:'Eduson',segment:'ДПО / B2B',revenue:2010,growth:20.43,students:40000,logo:'app/logos/smart-ranking/48.png',official:true,note:'Smart Ranking Data · 2025. База учащихся — ориентир.'},
-  /* 5 конкурентов из сегмента высшего образования (слайд 3 обзора рынка).
+  /* 5 конкурентов из сегмента высшего образования (обзор рынка).
    * Аудитория — мониторинг Минобрнауки 2025 (головной вуз + филиалы) или данные вуза;
    * средний чек рассчитывается как выручка / аудитория. */
-  {id:'he-mfua',short:'МФЮА',name:'МФЮА',segment:'Высшее образование',revenue:4412,growth:7.6,students:33801,logo:'app/logos/position/mfua.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — 33 801 студент головного вуза и филиалов по мониторингу Минобрнауки 2025; колледж при МФЮА в оценку не входит.'},
-  {id:'he-mip',short:'МИП',name:'Московский институт психоанализа',segment:'Высшее образование',revenue:3495,growth:37.6,students:9918,logo:'app/logos/position/mip.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — 9 918 студентов по мониторингу Минобрнауки 2025; с программами ДПО институт указывает 17 345 студентов и слушателей.'},
-  {id:'he-ruk',short:'РУК',name:'Российский университет кооперации',segment:'Высшее образование',revenue:3326,growth:16.8,students:23226,logo:'app/logos/position/ruk.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — 23 226 студентов головного вуза и филиалов по мониторингу Минобрнауки 2025.'},
-  {id:'he-innopolis',short:'Иннополис',name:'Университет Иннополис',segment:'Высшее образование',revenue:3260,growth:6.8,students:1860,logo:'app/logos/position/innopolis.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — 1 860 студентов по данным университета на 2025/26 учебный год; выручка включает ДПО и корпоративные программы.'},
-  {id:'he-mmu',short:'ММУ',name:'Московский международный университет',segment:'Высшее образование',revenue:2726,growth:24.6,students:31532,mark:'ММУ',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'Частное высшее образование · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — 31 532 студента по мониторингу Минобрнауки 2025 (преимущественно заочная и очно-заочная формы).'},
+  {id:'he-mfua',short:'МФЮА',name:'МФЮА',segment:'Высшее образование',revenue:4412,growth:7.6,students:33801,logo:'app/logos/position/mfua.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'Частное высшее образование · топ-5 сегмента по выручке 2025. Аудитория — 33 801 студент головного вуза и филиалов по мониторингу Минобрнауки 2025; колледж при МФЮА в оценку не входит.'},
+  {id:'he-mip',short:'МИП',name:'Московский институт психоанализа',segment:'Высшее образование',revenue:3495,growth:37.6,students:9918,logo:'app/logos/position/mip.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'Частное высшее образование · топ-5 сегмента по выручке 2025. Аудитория — 9 918 студентов по мониторингу Минобрнауки 2025; с программами ДПО институт указывает 17 345 студентов и слушателей.'},
+  {id:'he-ruk',short:'РУК',name:'Российский университет кооперации',segment:'Высшее образование',revenue:3326,growth:16.8,students:23226,logo:'app/logos/position/ruk.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'Частное высшее образование · топ-5 сегмента по выручке 2025. Аудитория — 23 226 студентов головного вуза и филиалов по мониторингу Минобрнауки 2025.'},
+  {id:'he-innopolis',short:'Иннополис',name:'Университет Иннополис',segment:'Высшее образование',revenue:3260,growth:6.8,students:1860,logo:'app/logos/position/innopolis.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'Частное высшее образование · топ-5 сегмента по выручке 2025. Аудитория — 1 860 студентов по данным университета на 2025/26 учебный год; выручка включает ДПО и корпоративные программы.'},
+  {id:'he-mmu',short:'ММУ',name:'Московский международный университет',segment:'Высшее образование',revenue:2726,growth:24.6,students:31532,mark:'ММУ',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'Частное высшее образование · топ-5 сегмента по выручке 2025. Аудитория — 31 532 студента по мониторингу Минобрнауки 2025 (преимущественно заочная и очно-заочная формы).'},
   /* 5 конкурентов из сегмента СПО (колледжи). Аудитория — открытые данные или оценка (≈). */
-  {id:'spo-ithub',short:'IThub Group',name:'IThub Group',segment:'СПО / колледжи',revenue:1540,growth:27.6,students:9000,audienceApprox:true,logo:'app/logos/position/ithub.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — оценка сети: более 9 000 студентов по данным Forbes (2026); выручка включает сеть и франшизу.'},
-  {id:'spo-sodeistvie',short:'Содействие',name:'ХГК «Содействие»',segment:'СПО / колледжи',revenue:1222,growth:74.3,students:73,checkApprox:true,logo:'app/logos/position/sodeistvie.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — 73 студента по сведениям колледжа на 01.09.2025; выручка включает доходы вне образовательных программ, поэтому средний чек 16,7 млн ₽ условен.'},
-  {id:'spo-mgok',short:'МГОК',name:'Московский городской открытый колледж',segment:'СПО / колледжи',revenue:694,growth:34.9,students:5534,audienceApprox:true,logo:'app/logos/position/mgok.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — оценка по справочнику EduNetwork: 5 534 учащихся; официального раскрытия нет.'},
-  {id:'spo-kiu',short:'КИУ',name:'Колледж КИУ',segment:'СПО / колледжи',revenue:626,growth:52.7,students:1264,audienceApprox:true,logo:'app/logos/position/kiu.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — оценка по справочнику EduNetwork: 1 264 учащихся головного колледжа; у колледжа есть филиалы.'},
-  {id:'spo-top',short:'Академия ТОП',name:'Колледж Академии ТОП',segment:'СПО / колледжи',revenue:531,growth:-1.9,students:12000,audienceApprox:true,logo:'app/logos/position/top-college.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Слайд 3 ↗',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025 (слайд 3). Аудитория — оценка сети: более 12 000 студентов TOP IT College по данным официального сайта; выручка может не охватывать всю сеть, поэтому чек — ориентир.'}
+  {id:'spo-ithub',short:'IThub Group',name:'IThub Group',segment:'СПО / колледжи',revenue:1540,growth:27.6,students:9000,audienceApprox:true,logo:'app/logos/position/ithub.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025. Аудитория — оценка сети: более 9 000 студентов по данным Forbes (2026); выручка включает сеть и франшизу.'},
+  {id:'spo-sodeistvie',short:'Содействие',name:'ХГК «Содействие»',segment:'СПО / колледжи',revenue:1222,growth:74.3,students:73,checkApprox:true,logo:'app/logos/position/sodeistvie.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025. Аудитория — 73 студента по сведениям колледжа на 01.09.2025; выручка включает доходы вне образовательных программ, поэтому средний чек 16,7 млн ₽ условен.'},
+  {id:'spo-mgok',short:'МГОК',name:'Московский городской открытый колледж',segment:'СПО / колледжи',revenue:694,growth:34.9,students:5534,audienceApprox:true,logo:'app/logos/position/mgok.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025. Аудитория — оценка по справочнику EduNetwork: 5 534 учащихся; официального раскрытия нет.'},
+  {id:'spo-kiu',short:'КИУ',name:'Колледж КИУ',segment:'СПО / колледжи',revenue:626,growth:52.7,students:1264,audienceApprox:true,logo:'app/logos/position/kiu.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025. Аудитория — оценка по справочнику EduNetwork: 1 264 учащихся головного колледжа; у колледжа есть филиалы.'},
+  {id:'spo-top',short:'Академия ТОП',name:'Колледж Академии ТОП',segment:'СПО / колледжи',revenue:531,growth:-1.9,students:12000,audienceApprox:true,logo:'app/logos/position/top-college.png',source:'app/reference/education-market.pdf#page=3',sourceLabel:'Обзор рынка',note:'СПО (колледжи) · топ-5 сегмента по выручке 2025. Аудитория — оценка сети: более 12 000 студентов TOP IT College по данным официального сайта; выручка может не охватывать всю сеть, поэтому чек — ориентир.'}
 ];
 
 /* Курс ЦБ РФ для сопоставления Синергии с зарубежными компаниями в USD. */
@@ -5727,10 +5726,10 @@ const cmLink = (u, n) => {
   return '<a target="_blank" rel="noopener noreferrer" href="' + cmEsc(u) + '">' + label + '</a>';
 };
 const cmSourceText = (d, world) => d.sourceLabel
-  ? d.sourceLabel.replace(/\s*↗$/, '') + ' · обзор рынка'
+  ? d.sourceLabel
   : (d.source || 'https://edtechs.ru/rating/').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
 const cmSourceLinkLabel = (d, world) => {
-  if (d.sourceLabel) return d.sourceLabel.replace(/\s*↗$/, '');
+  if (d.sourceLabel) return d.sourceLabel;
   if (d.worldOwn) return 'Smart Ranking';
   return world ? 'Отчёт' : 'Smart Ranking';
 };
@@ -5793,7 +5792,7 @@ const cmCheckOf = d => {
 const cmTipHtml = (d, i, world, color, check) => {
   const source = cmSourceText(d, world);
   const rev = (world && d.fx ? '≈ ' : '') + cmMoney(d.revenue, world);
-  const extra = d.estimate ? ' <small>≈ оценка</small>' : d.sourceLabel ? ' <small>сегмент · слайд 3</small>' : d.worldOwn ? ' <small>пересчёт в USD</small>' : '';
+  const extra = d.estimate ? ' <small>≈ оценка</small>' : d.sourceLabel ? ' <small>сегмент · обзор рынка</small>' : d.worldOwn ? ' <small>пересчёт в USD</small>' : '';
   return '<div class="cm-tip-head">' + cmLogoChip(d, color, '') +
     '<div><span class="cm-tip-rank">№' + (i + 1) + ' · ' + cmEsc(d.segment) + '</span><strong>' + cmEsc(d.name) + extra + '</strong></div></div>' +
     '<div class="cm-tip-grid">' +
@@ -5958,7 +5957,7 @@ function competitorMap(variant = 'ru') {
       cmLogoChip(d, color, '') +
       '<span><b>' + cmEsc(d.name) + '</b>' +
         (d.estimate ? '<small>≈ официальная оценка Smart Ranking</small>' : '') +
-        (d.sourceLabel ? '<small>топ-5 сегмента · слайд 3</small>' : '') +
+        (d.sourceLabel ? '<small>топ-5 сегмента · обзор рынка</small>' : '') +
         (d.audienceApprox ? '<small>аудитория — оценка</small>' : '') +
         (d.worldOwn ? '<small>данные Корпорации · 16,1 млрд ₽</small>' : '') +
       '</span></div></td>' +
@@ -5967,7 +5966,7 @@ function competitorMap(variant = 'ru') {
       '<td>' + cmAudienceText(d) + '</td>' +
       '<td>' + cmCheckText(d, check, world) + '</td>' +
       '<td>' + cmEsc(d.segment) + '</td>' +
-      '<td>' + cmLink(d.source || 'https://edtechs.ru/rating/', cmSourceLinkLabel(d, world)) + '</td></tr>').join('');
+      '<td>' + (d.sourceLabel ? cmEsc(cmSourceLinkLabel(d, world)) : cmLink(d.source || 'https://edtechs.ru/rating/', cmSourceLinkLabel(d, world))) + '</td></tr>').join('');
 
   const legend = segments.map(s => '<span style="--c:' + (cmColors[s] || '#b79bff') + '">' + cmEsc(s) + '</span>').join('');
 
@@ -6002,7 +6001,7 @@ function competitorMap(variant = 'ru') {
     '</tr></thead><tbody>' + rows + '</tbody></table></div></details>' +
     '<p class="small cm-foot">' + (world
       ? 'Источники: годовые отчёты и разделы Investor Relations 20 зарубежных компаний (2024–2025); данные Синергии — Smart Ranking и Корпорация. Выручка приведена в USD; для компаний из Бразилии и Великобритании и для Синергии — ориентировочный пересчёт (≈): Синергия пересчитана из ₽ по курсу ЦБ РФ 83,3603 ₽/$ на 16.12.2026. Аудитория — зачисленные студенты, зарегистрированные пользователи или слушатели; эти метрики не полностью сопоставимы.'
-      : 'Источники: 20 компаний — Smart Ranking Data, рейтинг EdTech 2025 (≈ — официальная оценка Smart Ranking); 5 вузов и 5 колледжей — обзор частного рынка образования, слайд 3. Аудитория вузов: МФЮА, МИП, РУК, ММУ — мониторинг Минобрнауки 2025 (для МФЮА и РУК — головной вуз и филиалы), Иннополис — данные университета. Колледжи: «Содействие» — 73 студента по сведениям колледжа на 01.09.2025, выручка включает доходы вне обучения, поэтому средний чек условен; IThub, МГОК, КИУ и Академия ТОП — открытые оценки аудитории (≈). Аудитория 20 компаний Smart Ranking, кроме Синергии, — ориентир; средний чек рассчитан как выручка на студента.') +
+      : 'Источники: 20 компаний — Smart Ranking Data, рейтинг EdTech 2025 (≈ — официальная оценка Smart Ranking); 5 вузов и 5 колледжей — обзор частного рынка образования. Аудитория вузов: МФЮА, МИП, РУК, ММУ — мониторинг Минобрнауки 2025 (для МФЮА и РУК — головной вуз и филиалы), Иннополис — данные университета. Колледжи: «Содействие» — 73 студента по сведениям колледжа на 01.09.2025, выручка включает доходы вне обучения, поэтому средний чек условен; IThub, МГОК, КИУ и Академия ТОП — открытые оценки аудитории (≈). Аудитория 20 компаний Smart Ranking, кроме Синергии, — ориентир; средний чек рассчитан как выручка на студента.') +
     '</p></section>';
 }
 
@@ -6129,7 +6128,7 @@ function russiaPosition(){
     const cells=[[],[],[]];
     [...segment.players].sort((a,b)=>b[1]-a[1]).forEach(([name,vol,growth],j)=>{
       const notes='<p>'+E(segment.name)+' · карта конкурентов за 2025 год</p>'+row('Выручка компании',N(vol,3)+' млрд ₽')+
-        row('Изменение за год',growthLabel(growth))+'<p>'+slideLink(3)+'</p>';
+        row('Изменение за год',growthLabel(growth));
       cells[j===0?0:j<3?1:2].push(companyPoint('ru-'+i+'-'+j,name,notes));
     });
     const presence={
@@ -6144,7 +6143,7 @@ function russiaPosition(){
       const note='<p>'+E(segment.name)+' · присутствие подтверждено каталогом программ или рейтингом EdTech.</p>'+
         row('Оценка масштаба за 2025 год',N(range*.0172,1)+'–'+N(range*.0177,1)+' млрд ₽')+
         '<p>Расчёт по доле Синергии 1,72–1,77% в частном рынке. Это ориентир по всей корпорации; выручка по данному сегменту не раскрыта.</p>'+
-        slideLink(1)+' · '+L(...presence[i]);
+        L(...presence[i]);
       labels[i]='<div>'+companyPoint('ru-own-'+i,'Синергия',note,true)+'</div>';
     }
     return [segment.name,...cells.map(c=>c.join(' '))];
@@ -6152,7 +6151,7 @@ function russiaPosition(){
   return hero('Позиционирование','в России','30 компаний · EdTech, вузы и СПО · 2025')+competitorMap('ru')+
     '<p class="position-lead">На карте — 20 лидеров EdTech, 5 конкурентов из сегмента высшего образования и 5 из СПО (колледжи). Ниже — детализация пересечений Синергии с конкурентами по сегментам частного образования.</p>'+
     tipHelp+matrix(['Сегмент','1-е место в выборке','2–3-е места','4–5-е места'],rows,labels)+
-    '<p class="small">Компании упорядочены по годовой выручке внутри каждого сегмента. Место относится к пяти компаниям из презентации. Диапазон по Синергии рассчитан из оценки её доли. Выручка относится ко всей компании; названия могут повторяться в нескольких сегментах. '+slideLink(3)+'</p>'+businessPosition();
+    '<p class="small">Компании упорядочены по годовой выручке внутри каждого сегмента. Место относится к пяти компаниям из презентации. Диапазон по Синергии рассчитан из оценки её доли. Выручка относится ко всей компании; названия могут повторяться в нескольких сегментах.</p>'+businessPosition();
 }
 
 const worldOfferings=[
@@ -6726,7 +6725,7 @@ function briefBox(label,text,kind){return '<section class="brief-block '+kind+'"
 function directionScreen(key){
  const b=directionBriefs[key];
  const refs=[...b.refs,...(b.extra||[])].map(k=>L(U()[k],briefNames[k]));
- if(b.slides)refs.push(...b.slides.map(stratRef));if(b.marketSlide)refs.push(slideLink(b.marketSlide));if(b.forecastSlide)refs.push(slideLink(b.forecastSlide));
+ if(b.slides)refs.push(...b.slides.map(stratRef));
  const matches=D.feed.filter(x=>new RegExp(b.pattern,'i').test(x.title)&&x.date<=D.checked.slice(0,10)).slice(0,3);
  return hero(key,'',b.line)+'<p class="position-lead">'+E(b.intro)+'</p><p class="small">'+refs.join(' · ')+'</p>'+
  '<div class="brief-grid">'+briefBox('Ключевой тренд',b.trend,'trend')+briefBox('Риск',b.risk,'risk')+briefBox('Гипотеза',b.hypothesis,'hypothesis')+briefBox('Проект для запуска',b.project,'launch')+'</div>'+
@@ -7325,7 +7324,7 @@ function competitors(){const all=companies(),matches=all.filter(x=>!seg||x.segme
  const cols=['#ff343f','#7bb9ff','#88dab6','#eab562','#c4a3ff','#e689b1'],tags=[...new Set(all.map(r=>r.segment.split(',')[0]))];
  return hero('Конкуренты','EdTech','Россия · рейтинг Smart Ranking · '+E(rank().period))+'<div class="controls"><select id="seg" aria-label="Сегмент"><option value="">Все сегменты</option>'+[...new Set(all.flatMap(r=>r.segment.split(',').map(x=>x.trim())))].sort().map(x=>opt(x,seg)).join('')+'</select></div>'+panel('Выручка и среднегодовой рост','<p>Выручка за квартал, млн ₽</p><div class="plot">'+[0,.5,1].map(f=>'<span class="axis" style="bottom:'+f*100+'%;right:101%">'+N(maxY*f,0)+'</span>').join('')+[0,.5,1].map(f=>'<span class="axis" style="left:'+f*100+'%;top:101%">'+N(xmin+(xmax-xmin)*f,0)+'%</span>').join('')+dots.map(r=>'<button class="point" data-act="company" data-val="'+r.id+'" title="'+E(r.name+' · '+N(r.rev)+' млн ₽ · за год '+N(r.growth)+'% · '+r.segment)+'" style="left:'+((r.cagr-xmin)/(xmax-xmin)*100)+'%;bottom:'+(r.rev/maxY*100)+'%;background:'+cols[tags.indexOf(r.segment.split(',')[0])%cols.length]+'"></button>').join('')+'</div><p style="text-align:center;margin-top:24px">Среднегодовой рост за пять лет, %</p>'+tags.map((t,i)=>'<span class="tag" style="border-left:3px solid '+cols[i%cols.length]+'">'+E(t)+'</span>').join('')+'<p class="muted">На карте '+dots.length+' из '+matches.length+' компаний с двумя сопоставимыми кварталами. Цвет обозначает первое направление в рейтинге. Изменения состава групп могут влиять на сравнение.</p>'+L(rank().history?.url,'Данные для расчёта'))+'<h2>'+matches.length+' компаний в выборке</h2>'+matches.map(r=>'<details id="co'+r.id+'"><summary><small>'+r.place+'</small>'+E(r.name)+' <span class="tag">'+(r.rev!=null?N(r.rev)+' млн ₽':'Выручка не раскрыта')+'</span></summary>'+compInfo(r)+input('co'+r.id,'Следующее действие')+'</details>').join('')}
 function markets(){const rep=report(),t=rep?.tables.find(t=>t[0]?.[0]==='Сегмент')||[];
-return hero('Доли','EdTech','Структура, динамика и факторы российского рынка')+panel('Частный рынок образования России',btn('Структура семи сегментов и прогноз','page','Обзор')+' · '+slideLink(1)+' · '+slideLink(2))+'<h2>Сегмент EdTech · квартальные данные</h2>'+(t.length?panel('Структура выручки топ-100 EdTech',top100Structure(t)+table(t[0].map(E),t.slice(1).map(r=>r.map(E)))+L(rep.url,'Smart Ranking · квартальный отчёт')):'<p>Для текущего квартала разбивка по сегментам не опубликована.</p>')+'<h2>Сравнение с конкурентами</h2><p>'+btn('Карта России','page','Россия · позиционирование')+' '+btn('Международная карта','page','Мир · позиционирование')+'</p>'}
+return hero('Доли','EdTech','Структура, динамика и факторы российского рынка')+panel('Частный рынок образования России',btn('Структура семи сегментов и прогноз','page','Обзор'))+'<h2>Сегмент EdTech · квартальные данные</h2>'+(t.length?panel('Структура выручки топ-100 EdTech',top100Structure(t)+table(t[0].map(E),t.slice(1).map(r=>r.map(E)))+L(rep.url,'Smart Ranking · квартальный отчёт')):'<p>Для текущего квартала разбивка по сегментам не опубликована.</p>')+'<h2>Сравнение с конкурентами</h2><p>'+btn('Карта России','page','Россия · позиционирование')+' '+btn('Международная карта','page','Мир · позиционирование')+'</p>'}
 function forecast(){return directionScreen('Технологии и навыки')+panel('Что уже предлагают конкуренты',row('Skillbox · несколько программ для разных задач',L(U().skill,'Каталог'))+row('Нетология · вводный курс по нейросетям',L(U().net,'Программа'))+row('Яндекс Практикум · бесплатный курс для начинающих',L(U().ya,'Описание'))+'<small>Открытый каталог подтверждает наличие предложения. Численность пользователей и интенсивность внедрения требуют отдельного замера.</small>')+D.forecastRows.map(([name,body,product,id],i)=>'<details><summary><small>'+(['Тренд','Навык','Технология'][i<8?0:i<16?1:2])+'</small>'+name+'</summary><p>'+body+'</p>'+field('Применение в Синергии',product)+field('Конкурентный контекст',([8,10,12,15].includes(i)?'Проверить глубину учебных заданий на фоне открытых программ трёх компаний выше.':'Для Skillbox, Нетологии и Яндекс Практикума сопоставимые сведения об использовании именно этого решения не подтверждены.'))+'<p>'+goIdea(+id)+' · '+L(ideaBy('H-'+String(id).padStart(3,'0')).url,'Источник контекста')+'</p></details>').join('')}
 function monitoring(){const filtered=D.feed.filter(x=>(x.title+' '+x.source).toLowerCase().includes(feedQ.toLowerCase()));return hero('Мониторинг','рынка','Публикации по дате выхода')+'<input id="feedq" value="'+E(feedQ)+'" placeholder="Источник или тема" aria-label="Поиск публикаций"><p class="muted">Найдено '+filtered.length+'</p>'+feedList(filtered.slice(0,topN))+(filtered.length>topN?btn('Показать ещё','more',''):'')}
 function sources(){const ok=D.sources.filter(x=>x.ok),today=new Date().toISOString().slice(0,10),late=D.ideas.filter(h=>get('h'+h.id+'due')&&get('h'+h.id+'due')<today&&!['Завершено','Отклонить'].includes(get('h'+h.id+'status')));let rows=D.sources.filter(s=>(!srcGroup||s.group===srcGroup)&&(!onlyBad||!s.ok));return hero('Источники','и качество','Журнал обновлений')+'<div class="stats">'+card('Получен ответ с данными',ok.length+' / '+D.sources.length,'Дата обновления · '+dateTime(D.checked),'')+card('Публикации в ленте',D.feed.length,'Повторы удалены по ссылке','')+card('Просроченные решения',late.length,'По введённым срокам','')+'</div><p>Публичные рейтинги, официальные документы, исследования и мнения каналов показаны раздельно. При ошибке сохраняется последний успешный результат. Для СПАРК и Similarweb проверяется доступность справочной страницы; показатели по подписке требуют лицензированного набора данных.</p><div class="controls"><select id="srcgroup" aria-label="Группа источников"><option value="">Все группы</option>'+[...new Set(D.sources.map(s=>s.group))].map(x=>opt(x,srcGroup)).join('')+'</select>'+btn(onlyBad?'Показать все':'Только ошибки','bad','')+'</div>'+table(['Источник','Группа','Результат проверки','Последний успех','Изменение содержимого'],rows.map(s=>[L(s.url,s.name),E(s.group),s.ok?'<span class="ok">Получено</span>':'<span class="warn" title="'+E(s.error)+'">Недоступно · '+E((s.error||'').match(/\b[45]\d\d\b/)?.[0]||'нет данных')+'</span>',dateTime(s.success),date(s.changed)]))+'<h2>Полнота реестра</h2>'+row('Без назначенного владельца',D.ideas.filter(h=>!get('h'+h.id+'owner')).length)+row('Без оценки эффекта в рублях',D.ideas.filter(h=>get('h'+h.id+'money')==='').length)+row('Повторяющиеся названия',D.ideas.length-new Set(D.ideas.map(h=>h.title.toLowerCase())).size)+row('Без следующего действия',D.ideas.filter(h=>!h.step).length)+row('Гипотезы без зафиксированного результата',D.ideas.filter(h=>!get('h'+h.id+'result')).length)}

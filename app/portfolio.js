@@ -3,11 +3,9 @@
 const marketView = { year: '2025', segment: 0 };
 const archive = RESEARCH_ARCHIVE;
 const registry = { tab: 'Реестр', view: 'Карточки', filters: {}, date: 'all', dateFrom: '', dateTo: '', riceFrom: '', riceTo: '', riceSort: 'asc' };
-const slideLink = page => '<a target="_blank" rel="noopener" title="Слайды Рынок образования · страница '+page+'" href="app/reference/education-market.pdf#page='+page+'">Слайд '+page+' ↗</a>';
 const growthLabel = value => (value > 0 ? '+' : '') + N(value) + '%';
 const growthCell = value => '<span class="'+(value < 0 ? 'negative' : '')+'">'+growthLabel(value)+'</span>';
 const periodLabel = () => marketView.year === '2026' ? 'Прогноз 2026' : 'Итоги 2025';
-const slidePage = () => marketView.year === '2026' ? 2 : 1;
 const periodSwitch = () => '<div class="switches" aria-label="Год">'+['2025','2026'].map((year,i)=>btn(i?'2026 · прогноз':'2025 · итоги','annual-year',year,year===marketView.year?'on':'')).join('')+'</div>';
 function segmentButtons() {
   const segments = PRIVATE_EDUCATION.segments;

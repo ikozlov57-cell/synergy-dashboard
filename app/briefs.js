@@ -56,7 +56,7 @@ function briefBox(label,text,kind){return '<section class="brief-block '+kind+'"
 function directionScreen(key){
  const b=directionBriefs[key];
  const refs=[...b.refs,...(b.extra||[])].map(k=>L(U()[k],briefNames[k]));
- if(b.slides)refs.push(...b.slides.map(stratRef));if(b.marketSlide)refs.push(slideLink(b.marketSlide));if(b.forecastSlide)refs.push(slideLink(b.forecastSlide));
+ if(b.slides)refs.push(...b.slides.map(stratRef));
  const matches=D.feed.filter(x=>new RegExp(b.pattern,'i').test(x.title)&&x.date<=D.checked.slice(0,10)).slice(0,3);
  return hero(key,'',b.line)+'<p class="position-lead">'+E(b.intro)+'</p><p class="small">'+refs.join(' · ')+'</p>'+
  '<div class="brief-grid">'+briefBox('Ключевой тренд',b.trend,'trend')+briefBox('Риск',b.risk,'risk')+briefBox('Гипотеза',b.hypothesis,'hypothesis')+briefBox('Проект для запуска',b.project,'launch')+'</div>'+
